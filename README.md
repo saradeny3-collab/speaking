@@ -408,6 +408,13 @@ Voce **Sezione nutrizionale** nel menu, sotto «Schede allenamento» (su smartph
 - Prima di eliminare compare sempre la conferma con nome, atleta e data. Se la scheda ha il link dell’atleta, l’avviso dice che il link smette di funzionare e i carichi segnati vanno persi; per una scheda svolta suggerisce di segnarla come terminata invece di eliminarla.
 - Eliminando una scheda, i piani alimentari collegati restano senza scheda collegata. Eliminando un piano, il suo link viene cancellato. Eliminazione dal dispositivo e dal cloud; non si può annullare (resta il backup JSON).
 
+## Pagina dell’atleta più semplice (nuovo, fase 49)
+Nella pagina della scheda che l’atleta apre dal link non ci sono più:
+- il pulsante «⌚ Carica i dati dell’orologio» con «Come si esportano?», in alto, in «🗓 Le mie attività» e nella tendina «❤️ Cardio della settimana»;
+- il pulsante «⌚ Apple Watch o Garmin» (import dei file, guida dal telefono, automatico ogni sera) e la riga «Orologio automatico attivo»;
+- il riquadro «⚡ Prontezza di oggi» con «Fai il check-in di oggi» e «⌚ Collega lo smartwatch».
+Le serie non si riducono più da sole in base alla prontezza (lo scarico della settimana di deload resta). L’atleta continua a segnare a mano le attività e le uscite di cardio. Lato PT non cambia niente: Diario attività, import Garmin dal PT, check-in e prontezza del PT restano. Dati e regole di Firestore invariati.
+
 ## Pulsante diretto «⌚ Carica i dati dell’orologio» per l’atleta (nuovo, fase 48)
 - Nella pagina della scheda dell’atleta (link), in alto sotto la settimana, il pulsante giallo grande **«⌚ Carica i dati dell’orologio»**: un tocco apre subito la scelta dei file del telefono (CSV, FIT, ZIP, TCX o GPX di Garmin Connect, anche più insieme), senza finestre intermedie. Sotto compare l’esito («✓ Importate N attività…», «Queste attività erano già importate», oppure il motivo se il file non va).
 - Accanto, «Come si esportano?» apre la guida (dal telefono passo passo, automatico con iPhone, guida completa).
