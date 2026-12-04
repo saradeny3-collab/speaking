@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <title>S.peaking</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="S.peaking">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234B0082'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3ES.%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#000;--surface:#101010;--text:#fff;--muted:#d4d4d4;--line:#6b6b6b;--brand:#4B0082;--brand-hi:#B794F6;--brand-ink:#fff;--brand-soft:#241040;--c1:#B794F6;--c2:#ffffff;--c3:#38d0ff;--c4:#ff7a45;--accent:#B794F6;--focus:#B794F6;
@@ -727,6 +733,19 @@ main,.modal{--bg:#f3f3f0;--surface:#fff;--text:#0b0b0b;--muted:#4a4a4a;--line:#c
 main input,main select,main textarea{background-color:#fff;color:#000}
 .urow.term,.stl li.end,.info.termb{background:#fff!important;color:#000!important}.urow.term *,.stl li.end *{color:#000!important}
 }
+
+/* fase 50: cestino, prossimo carico, peso e misure, report, installazione */
+.trl{list-style:none;margin:10px 0;padding:0}.trl li{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.trl li:first-child{border-top:0}.trm{flex:1 1 260px}.trb{display:flex;gap:6px;flex-wrap:wrap}.trlo{color:#ff7a45}
+.trtoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1000;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:min(560px,94vw);background:#1d1d1d;color:#fff;border:1px solid #4B0082;border-left:5px solid #4B0082;border-radius:12px;padding:10px 12px;box-shadow:0 8px 26px rgba(0,0,0,.6);font-size:14px}
+.trtoast button{background:#4B0082;color:#fff;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}.trtoast .trx{background:none;padding:4px 8px;font-size:18px}
+.sttr{margin-top:14px;opacity:.9}
+.avnx{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-left:4px solid #4B0082;background:var(--t-pur-bg,#241040);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}.avnx.up{border-left-color:#2e9b55}.avnx.dn{border-left-color:#c2410c}.avnx span{font-size:13px;opacity:.9}.avnx .btn{align-self:flex-start;margin-top:4px}
+.avbw summary small{font-weight:400;opacity:.8}.avbwb{padding:8px 14px 12px}.avbwf{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.avbwf label{display:flex;flex-direction:column;gap:3px;font-size:13px}.avbwf input{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%}
+.avbwl{list-style:none;margin:8px 0 0;padding:0}.avbwl li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.avbwl li span:nth-child(3){flex:1;opacity:.8;font-size:13px}
+.bwch{width:100%;height:auto;max-height:200px;margin:8px 0;color:var(--text)}.bwch .g{stroke:var(--line);stroke-width:1}.bwch .ln{fill:none;stroke:#B794F6;stroke-width:2.5}.bwch circle{fill:#B794F6}.bwch .tg{stroke:#2e9b55;stroke-width:1.5;stroke-dasharray:6 4}.bwch text{fill:currentColor;font-size:11px}.bwch .tgt{fill:#2e9b55}
+.rep{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}.rep h1{font-size:20px;margin:8px 0 2px}.rep h2{font-size:16px;margin:16px 0 6px;color:var(--brand-hi,#B794F6)}.rept td b{font-size:18px}
+.avpwa{display:flex;flex-direction:column;gap:4px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:14px 0 0;font-size:13.5px}.avpwa .btn{align-self:flex-start}
+@media print{.trtoast,.avnx,.avbw,.avpwa{display:none!important}.rep h2{color:#4B0082}.bwch .ln{stroke:#4B0082}.bwch circle{fill:#4B0082}}
 </style>
 </head>
 <body>
@@ -921,10 +940,10 @@ var Cloud=(function(){
   async function linkR(t,n){if(!user||!F)throw new Error('nocloud');var s=await F.f.getDoc(F.f.doc(fs,'link',String(t),'r',String(n)));if(!s.exists())return null;var x=s.data(),l;try{l=JSON.parse(x.l||'null')}catch(e){l=String(x.l||'')}return {l:l,ts:+x.ts||0}}
   async function linkLog(t){if(!user||!F)throw new Error('nocloud');var s=await F.f.getDoc(logref(t));if(!s.exists())return null;var x=s.data();return {l:JSON.parse(x.l||'{}'),ts:+x.ts||0}}
   function linkSet(t,o){if(!user||!F)return Promise.reject(new Error('nocloud'));return F.f.setDoc(lref(t),Object.assign({},o,{owner:user.uid,t:F.f.serverTimestamp(),ts:Date.now()}))}
-  function linkRm(t){if(!user||!F||!t)return Promise.resolve();return F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','nq')).catch(function(){}).then(function(){return F.f.deleteDoc(lref(t))}).catch(function(){})}
+  function linkRm(t){if(!user||!F||!t)return Promise.resolve();F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','bw')).catch(function(){});return F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','nq')).catch(function(){}).then(function(){return F.f.deleteDoc(lref(t))}).catch(function(){})}
   async function linkDrop(sid){if(!user||!F)return;
     try{var s=await F.f.getDocs(F.f.query(F.f.collection(fs,'link'),F.f.where('owner','==',user.uid))),L=[];s.forEach(function(d){if(String((d.data()||{}).sid)===String(sid))L.push(d.id)});
-      for(var t of L){try{await F.f.deleteDoc(logref(t))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','fb'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','rt'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','ax'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','axs'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','nq'))}catch(e){}try{await F.f.deleteDoc(lref(t))}catch(e){}}}catch(e){}}
+      for(var t of L){try{await F.f.deleteDoc(logref(t))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','fb'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','rt'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','ax'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','axs'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','nq'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','bw'))}catch(e){}try{await F.f.deleteDoc(lref(t))}catch(e){}}}catch(e){}}
   function put(n,o){if(o==null||o.id==null)return;queue(n,o.id,'put');if(!user||!F)return;
     if(n==='gruppi'&&o._sh){track(F.f.setDoc(sref(o.id),shDoc(o,o._sh.o,o._sh.on,o._sh.m)),n,o.id);return}
     ids[n][String(o.id)]=1;
@@ -1062,12 +1081,12 @@ function renderStart(){
    '<div class="ddm" id="elm" role="menu" hidden><button role="menuitem" data-act="elpdf">Stampa / Esporta PDF</button><button role="menuitem" data-act="elxl">Esporta Excel (.xlsx)</button><button role="menuitem" data-act="elcsv">Esporta CSV</button>'+
    '<p class="hint">Tutti gli atleti con i dati anagrafici. Contiene dati personali: conserva e invia il file con cura.</p></div></div>'+
    (!isPT()?'':'<div class="stcell dd"><button class="stb2" data-act="bkmenu" aria-haspopup="true" aria-expanded="false" aria-controls="bkm"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg><span>Backup</span><i aria-hidden="true">▾</i></button>'+
-   '<div class="ddm" id="bkm" role="menu" hidden><button role="menuitem" data-act="exp">Esporta backup (JSON)</button><button role="menuitem" data-act="imp">Importa backup (JSON)</button>'+
+   '<div class="ddm" id="bkm" role="menu" hidden><button role="menuitem" data-act="exp">Esporta backup (JSON)</button><button role="menuitem" data-act="imp">Importa backup (JSON)</button><button role="menuitem" data-tr="open">🗑 Cestino'+(trCount()?' ('+trCount()+')':'')+'</button>'+
    (Cloud.user()?'<button role="menuitem" data-act="cloudup">Carica nel cloud i dati di questo dispositivo</button><button role="menuitem" data-act="logout">Esci ('+esc(Cloud.user().email||'')+')</button><p class="hint" id="cloudst">'+esc(Cloud.status())+'</p>':
    '<p class="hint">Stai lavorando senza cloud: i dati sono salvati solo in questo browser. Per passarli a un altro dispositivo usa Esporta e poi Importa.</p>')+'</div></div>')+
    '<div class="stcell stwide"><button class="stb2" data-act="stgrp" aria-expanded="'+STG+'" aria-controls="stgr"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.8"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M7.5 20c0-3 2-5.2 4.5-5.2s4.5 2.2 4.5 5.2M1.5 19c0-2.4 1.5-4.2 3.5-4.2.9 0 1.7.3 2.3.9M22.5 19c0-2.4-1.5-4.2-3.5-4.2-.9 0-1.7.3-2.3.9"/></svg><span>Allenamento di gruppo o squadre</span>'+(typeof GR!=='undefined'&&GR.length?'<b class="stn">'+GR.length+'</b>':'')+'<i aria-hidden="true">'+(STG?'▴':'▾')+'</i></button>'+
    '<div class="stal" id="stgr"'+(STG?'':' hidden')+'><button class="stb2 styan" data-go="yan">'+(y?'<img src="'+YLOGO+'" alt="">':I.yan)+'<span>Yanagi Academy</span><small>Gruppi e squadre di judo · Esercizi judo · Timer randori</small></button></div></div>'+
-   '</div></div>';
+   '</div>'+(isPT()&&trCount()?'<button class="stall sttr" data-tr="open">🗑 Cestino · '+trCount()+(trCount()===1?' elemento':' elementi')+' ripristinabili per 30 giorni →</button>':'')+'</div>';
   var q=document.getElementById('stq');if(q)q.addEventListener('input',function(e){STQ=e.target.value;stList()});
   stList();cloudBar();
 }
@@ -1088,7 +1107,7 @@ function renderUtenti(){
    '<div class="ddm" id="elm" role="menu" hidden><button role="menuitem" data-act="elpdf">Stampa / Esporta PDF</button><button role="menuitem" data-act="elxl">Esporta Excel (.xlsx)</button><button role="menuitem" data-act="elcsv">Esporta CSV</button>'+
    '<p class="hint">Tutti gli atleti con i dati anagrafici: nome, cognome, codice fiscale, data di nascita, telefono, email, città, certificato medico e stato. Contiene dati personali: conserva e invia il file con cura.</p></div></div>'+
    (!isPT()?'':'<div class="dd"><button class="ddb" data-act="bkmenu" aria-haspopup="true" aria-expanded="false" aria-controls="bkm">Backup <span aria-hidden="true">▾</span></button>'+
-   '<div class="ddm" id="bkm" role="menu" hidden><button role="menuitem" data-act="exp">Esporta backup (JSON)</button><button role="menuitem" data-act="imp">Importa backup (JSON)</button>'+
+   '<div class="ddm" id="bkm" role="menu" hidden><button role="menuitem" data-act="exp">Esporta backup (JSON)</button><button role="menuitem" data-act="imp">Importa backup (JSON)</button><button role="menuitem" data-tr="open">🗑 Cestino'+(trCount()?' ('+trCount()+')':'')+'</button>'+
    (Cloud.user()?'<button role="menuitem" data-act="cloudup">Carica nel cloud i dati di questo dispositivo</button><button role="menuitem" data-act="logout">Esci ('+esc(Cloud.user().email||'')+')</button>'+
    '<p class="hint" id="cloudst">'+esc(Cloud.status())+'</p><p class="hint">I dati sono salvati nel cloud (Firebase) e in una copia su questo dispositivo: li ritrovi entrando con la stessa email da PC e telefono. Il backup JSON resta una copia di sicurezza e contiene dati personali: conservalo con cura.</p>':
    '<p class="hint">Stai lavorando senza cloud: i dati sono salvati solo in questo browser, su questo dispositivo. Per passarli a un altro usa Esporta e poi Importa. Il backup contiene dati personali: conservalo con cura.</p>')+'</div></div>')+'</div>'+
@@ -1900,7 +1919,7 @@ function openUser(id){
   var u=find(id); if(!u)return;
   var j=function(a){return a&&a.length?a.join(', '):''};
   var pm=[u.peso?fnum(u.peso)+' kg':'',u.alt?fnum(u.alt)+' cm':''].filter(Boolean).join(' · ');
-  var rows=[['Età',ageOf(u)!==''?ageOf(u)+' anni':''],['Sesso',u.sx],['Livello',u.liv],['Peso e altezza',pm],['Obiettivi',j(u.ob)],['Gara / sport obiettivo',u.gara],['Gruppi prioritari',j(u.mus)],['Infortuni',injText(u)],['Certificato medico',[u.cert,u.certd?'scade il '+fdate(u.certd):''].filter(Boolean).join(' · ')],['Split preferito',u.split],['Fase stagionale',(function(){var p=macFor(u);return p?macLbl(p)+' (fino al '+fdate(p.a)+')':macOn(u)?'macrociclo attivo, nessuna fase oggi':''})()],['Abbonamento',u.abb&&(u.abb.tipo||u.abb.scad)?[u.abb.tipo,u.abb.scad?'scade il '+fdate(u.abb.scad):''].filter(Boolean).join(' · '):''],['Prossimo check-in',u.ckp?fdate(u.ckp)+(u.ckpo?' alle '+u.ckpo:''):''],['Rivalutazione / test',u.rival?fdate(u.rival):''],['Prontezza',(function(){var r=typeof rtNow==='function'?rtNow(u):null;return r&&r.z?'indice '+r.s+' · '+RTZ[r.z].t+(r.e.d!==todayIso()?' (ieri)':''):''})()],['Telefono',u.t],['Email',u.e],['Ultimo check-in',u.ck?fdate(u.ck):'']];
+  var rows=[['Età',ageOf(u)!==''?ageOf(u)+' anni':''],['Sesso',u.sx],['Livello',u.liv],['Peso e altezza',pm],['Ultimo peso segnato',(function(){var l=typeof bwLast==='function'?bwLast(u):null;return l?fnum(l.kg)+' kg il '+fdate(l.d)+(l.src==='at'?' (dall’atleta)':''):''})()],['Obiettivi',j(u.ob)],['Gara / sport obiettivo',u.gara],['Gruppi prioritari',j(u.mus)],['Infortuni',injText(u)],['Certificato medico',[u.cert,u.certd?'scade il '+fdate(u.certd):''].filter(Boolean).join(' · ')],['Split preferito',u.split],['Fase stagionale',(function(){var p=macFor(u);return p?macLbl(p)+' (fino al '+fdate(p.a)+')':macOn(u)?'macrociclo attivo, nessuna fase oggi':''})()],['Abbonamento',u.abb&&(u.abb.tipo||u.abb.scad)?[u.abb.tipo,u.abb.scad?'scade il '+fdate(u.abb.scad):''].filter(Boolean).join(' · '):''],['Prossimo check-in',u.ckp?fdate(u.ckp)+(u.ckpo?' alle '+u.ckpo:''):''],['Rivalutazione / test',u.rival?fdate(u.rival):''],['Prontezza',(function(){var r=typeof rtNow==='function'?rtNow(u):null;return r&&r.z?'indice '+r.s+' · '+RTZ[r.z].t+(r.e.d!==todayIso()?' (ieri)':''):''})()],['Telefono',u.t],['Email',u.e],['Ultimo check-in',u.ck?fdate(u.ck):'']];
   rows=rows.filter(function(r){return r[1]||['Fase stagionale','Abbonamento','Prossimo check-in','Rivalutazione / test','Prontezza'].indexOf(r[0])<0});
   var btn=function(s,l){return (u[s+'Id']||u[s+'Blob'])?'<button data-act="dl" data-id="'+esc(u.id)+'" data-side="'+s+'">Scarica '+l+'</button>':''};
   var docs=btn('front','fronte')+btn('back','retro'),ps=pqState(u.pq);
@@ -1908,7 +1927,7 @@ function openUser(id){
   var dlh=dl.length?'<div class="'+(ds.length?'warn':'info')+'" style="margin-top:10px"><b>Scadenze</b>'+(ds.length?' (avviso '+AVV+' giorni prima)':'')+'<br>'+dl.map(function(x){return '<span class="dlr">'+esc(x.t)+': <b>'+fdate(x.d)+'</b> ('+leftTxt(x.left)+') '+dlBtn(u,x)+'</span>'}).join('<br>')+'</div>':'';
   modal('<h3>'+esc(u.n+' '+u.c)+'</h3><div><span class="pqb '+ps+'">'+PQT[ps]+'</span></div>'+dlh+'<dl class="det">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1]||'—')+'</dd>'}).join('')+'</dl>'+
    (docs?'<div class="idbox"><b>Documento d’identità</b><div class="idrow">'+docs+'</div><div class="status" id="dstat"></div></div>':'')+
-   '<div class="mrow"><button data-act="mclose">Chiudi</button><button data-act="ckin" data-id="'+esc(u.id)+'">Check-in fatto oggi</button><button data-act="anam" data-id="'+esc(u.id)+'">Anamnesi</button><button data-act="test" data-id="'+esc(u.id)+'">Test funzionali</button><button data-act="edopen" data-uid="'+esc(u.id)+'">Editor scheda</button><button data-act="ssnew" data-uid="'+esc(u.id)+'">📅 Seduta singola</button><button data-act="nutopen" data-id="'+esc(u.id)+'">Sezione nutrizionale</button><button data-act="axopen" data-id="'+esc(u.id)+'">🗓 Diario attività</button><button data-act="storopen" data-id="'+esc(u.id)+'">🗄 Storico e archivio</button><button data-act="macopen" data-id="'+esc(u.id)+'">📅 Macrociclo</button><button data-act="abbopen" data-uid="'+esc(u.id)+'">💼 Abbonamento e appuntamenti</button><button class="pri" data-act="gosch" data-id="'+esc(u.id)+'">Schede allenamento</button></div>');
+   '<div class="mrow"><button data-act="mclose">Chiudi</button><button data-act="ckin" data-id="'+esc(u.id)+'">Check-in fatto oggi</button><button data-act="anam" data-id="'+esc(u.id)+'">Anamnesi</button><button data-act="test" data-id="'+esc(u.id)+'">Test funzionali</button><button data-act="edopen" data-uid="'+esc(u.id)+'">Editor scheda</button><button data-act="ssnew" data-uid="'+esc(u.id)+'">📅 Seduta singola</button><button data-act="nutopen" data-id="'+esc(u.id)+'">Sezione nutrizionale</button><button data-act="axopen" data-id="'+esc(u.id)+'">🗓 Diario attività</button><button data-bw="open" data-u="'+esc(u.id)+'">⚖️ Peso e misure</button><button data-rep="open" data-u="'+esc(u.id)+'">📊 Report mensile</button><button data-act="storopen" data-id="'+esc(u.id)+'">🗄 Storico e archivio</button><button data-act="macopen" data-id="'+esc(u.id)+'">📅 Macrociclo</button><button data-act="abbopen" data-uid="'+esc(u.id)+'">💼 Abbonamento e appuntamenti</button><button class="pri" data-act="gosch" data-id="'+esc(u.id)+'">Schede allenamento</button></div>');
 }
 async function doCheckin(id){
   var u=find(id);if(!u)return;u.ck=todayIso();u.ckh=(u.ckh||[]).filter(function(d){return d!==u.ck}).concat([u.ck]).slice(-200);
@@ -1928,12 +1947,10 @@ async function doDelete(){
   var ids=Object.keys(sel);
   for(var i=0;i<ids.length;i++){
     var u=find(ids[i]); if(!u)continue;
-    try{await Store.del('utenti',u.id)}catch(e){}
-    await dropSchedeOf(u.id);
-    if(caps.assets){for(var s of ['frontId','backId']){if(u[s]){try{await caps.assets.delete(u[s])}catch(e){}}}}
+    try{await trUser(u)}catch(e){showNotice('Non riesco a spostare '+u.n+' '+u.c+' nel Cestino: '+((e&&e.message)||'errore'));continue}
+    U=U.filter(function(x){return String(x.id)!==String(u.id)});
   }
-  U=U.filter(function(u){return !sel[u.id]});
-  sel={};dm=false;closeModal();listUtenti();
+  var nn=ids.length;sel={};dm=false;closeModal();listUtenti();renderNav();trToast((nn===1?'Atleta spostato':nn+' atleti spostati')+' nel Cestino, con schede e piani.');
 }
 document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-side')&&t.files&&t.files[0]){var f=t.files[0];pickFile(t.getAttribute('data-side'),f);t.value=''}});
 document.addEventListener('click',function(e){
@@ -1947,7 +1964,7 @@ document.addEventListener('click',function(e){
     else if(k==='dl')dl(a.getAttribute('data-id'),a.getAttribute('data-side'));
     else if(k==='del'){dm=!dm;sel={};listUtenti()}
     else if(k==='cancel'){dm=false;sel={};listUtenti()}
-    else if(k==='confirmdel'){var n=Object.keys(sel).length;if(!n)return;modal('<h3>Elimina clienti</h3><p>Vuoi eliminare '+n+(n===1?' cliente selezionato':' clienti selezionati')+', compresi i documenti salvati? L’operazione non si può annullare.</p><div class="mrow"><button data-act="mclose">Annulla</button><button class="danger" data-act="dodel">Elimina</button></div>')}
+    else if(k==='confirmdel'){var n=Object.keys(sel).length;if(!n)return;modal('<h3>Elimina clienti</h3><p>Vuoi eliminare '+n+(n===1?' cliente selezionato':' clienti selezionati')+', con schede, piani alimentari e documenti? Vanno nel 🗑 Cestino: per 30 giorni li puoi ripristinare, poi vengono eliminati definitivamente.</p><div class="mrow"><button data-act="mclose">Annulla</button><button class="danger" data-act="dodel">Elimina</button></div>')}
     else if(k==='dodel')doDelete();
     return}
   if(r){var id=r.getAttribute('data-row');if(dm){if(sel[id])delete sel[id];else sel[id]=1;listUtenti()}else openUser(id)}
@@ -6367,18 +6384,16 @@ async function expScheda(id,kind){
 document.addEventListener('click',function(e){var a=e.target.closest('[data-act="sxl"],[data-act="scsv"]');if(a)expScheda(a.getAttribute('data-id'),a.getAttribute('data-act')==='sxl'?'xlsx':'csv')});
 
 async function doDelSchede(){
-  var ids=Object.keys(ssel);
-  for(var i=0;i<ids.length;i++){try{await Store.del('schede',ids[i])}catch(e){}}
-  SCH=SCH.filter(function(x){return !ssel[x.id]});
-  ssel={};sdm=false;closeModal();listSchede();drawTrend();renderNav();
+  var ids=Object.keys(ssel),n=await trSchede(ids);
+  ssel={};sdm=false;closeModal();listSchede();drawTrend();renderNav();if(n)trToast(n+(n===1?' scheda spostata':' schede spostate')+' nel Cestino.');
 }
 // ---- fase 44: elimina una scheda (o seduta singola) inserita per errore ----
 function delOneAsk(id,back){var sc=findS(id);if(!sc)return;var u=find(sc.uid),pl=u?(u.nut||[]).filter(function(P){return String(P.sid)===String(id)}):[];
-  modal('<h3>Eliminare '+(sc.sing?'la seduta':'la scheda')+'?</h3><p>«'+esc(sc.nome||'Scheda')+'»'+(u?' di '+esc(u.n+' '+u.c):'')+(sc.data?', inizio '+fdate(sc.data):'')+' viene eliminata da questo dispositivo e dal cloud. L’operazione non si può annullare.</p>'+
-   (sc.atok?'<p class="status">Il link dell’atleta smette di funzionare e i carichi che ha segnato vengono persi.</p>':'')+
-   (pl.length?'<p class="status">'+(pl.length===1?'Il piano alimentare collegato resta':'I '+pl.length+' piani alimentari collegati restano')+', senza scheda collegata.</p>':'')+
+  modal('<h3>Eliminare '+(sc.sing?'la seduta':'la scheda')+'?</h3><p>«'+esc(sc.nome||'Scheda')+'»'+(u?' di '+esc(u.n+' '+u.c):'')+(sc.data?', inizio '+fdate(sc.data):'')+' va nel <b>🗑 Cestino</b>: per 30 giorni la puoi ripristinare, poi viene eliminata definitivamente.</p>'+
+   (sc.atok?'<p class="status">Finché è nel Cestino il link dell’atleta è disattivato; i carichi che ha segnato restano e tornano con il ripristino.</p>':'')+
+   (pl.length?'<p class="status">'+(pl.length===1?'Il piano alimentare collegato resta':'I '+pl.length+' piani alimentari collegati restano')+', senza scheda collegata finché la scheda è nel Cestino.</p>':'')+
    (sc.term?'':'<p class="status">Se la scheda è stata svolta e non è un errore, puoi invece segnarla come terminata: resta in archivio.</p>')+
-   '<div class="mrow"><button data-act="sdel1no" data-id="'+esc(id)+'"'+(back?' data-back':'')+'>Annulla</button><button class="danger" data-act="sdel1ok" data-id="'+esc(id)+'">🗑 Elimina</button></div>')}
+   '<div class="mrow"><button data-act="sdel1no" data-id="'+esc(id)+'"'+(back?' data-back':'')+'>Annulla</button><button class="danger" data-act="sdel1ok" data-id="'+esc(id)+'">🗑 Sposta nel Cestino</button></div>')}
 async function delOne(id){var sc=findS(id);if(!sc)return;
   try{await Store.del('schede',sc.id)}catch(e){showNotice('Non riesco a eliminare la scheda: '+((e&&e.message)||'errore'));return}
   SCH=SCH.filter(function(x){return String(x.id)!==String(sc.id)});delete ssel[sc.id];
@@ -6390,7 +6405,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   var k=a.getAttribute('data-act'),id=a.getAttribute('data-id');
   if(k==='sdel1'){if(cur==='ed'&&ED.dirty&&String(ED.sid)===String(id)&&!confirm('Ci sono modifiche non salvate. Eliminare comunque la scheda?'))return;delOneAsk(id,a.hasAttribute('data-back'))}
   else if(k==='sdel1no'){if(a.hasAttribute('data-back'))viewScheda(id);else closeModal()}
-  else delOne(id)},true);
+  else trScheda(id)},true);
 async function dropSchedeOf(id){
   var L=schedeOf(id,1);
   for(var i=0;i<L.length;i++){try{await Store.del('schede',L[i].id)}catch(e){}}
@@ -6414,7 +6429,7 @@ document.addEventListener('click',function(e){
     else if(k==='smsavesend')saveScheda(true);
     else if(k==='sdel'){sdm=!sdm;ssel={};listSchede()}
     else if(k==='scancel'){sdm=false;ssel={};listSchede()}
-    else if(k==='sconfirm'){var n=Object.keys(ssel).length;if(!n)return;modal('<h3>Elimina schede</h3><p>Vuoi eliminare '+n+(n===1?' scheda selezionata':' schede selezionate')+'? L’operazione non si può annullare.</p><div class="mrow"><button data-act="mclose">Annulla</button><button class="danger" data-act="sdodel">Elimina</button></div>')}
+    else if(k==='sconfirm'){var n=Object.keys(ssel).length;if(!n)return;modal('<h3>Elimina schede</h3><p>Vuoi eliminare '+n+(n===1?' scheda selezionata':' schede selezionate')+'? Vanno nel 🗑 Cestino: per 30 giorni le puoi ripristinare.</p><div class="mrow"><button data-act="mclose">Annulla</button><button class="danger" data-act="sdodel">Elimina</button></div>')}
     else if(k==='sdodel')doDelSchede();
     else if(k==='sdl')dlScheda(a.getAttribute('data-id'));
     else if(k==='eadd'){if(trend.length<4){trend.push(ex);drawTrend()}}
@@ -6984,7 +6999,7 @@ async function avFile(pdf){if(!AV||!AV.P)return;var b=gid('avfst');if(b)b.textCo
   catch(e){if(b)b.textContent='Non riesco a creare il file su questo telefono ('+((e&&e.message)||'errore')+'). Prova da Safari o Chrome.'}}
 function avFail(t){gid('main').innerHTML='<div class="atv"><div class="warn">'+t+'</div></div>'}
 async function athleteLive(tok){
-  var ck='spk_al_'+tok,cache=null,remote=null,rfb=null,rrt=null,rax=null,off=false,x=null;try{cache=localStorage.getItem(ck)}catch(e){}
+  var ck='spk_al_'+tok,cache=null,remote=null,rfb=null,rrt=null,rax=null,rbw=null,off=false,x=null;try{localStorage.setItem('spk_last_av','#a='+tok)}catch(e){}try{cache=localStorage.getItem(ck)}catch(e){}
   if(tok.length<16)return avFail('<b>Link non valido.</b> Chiedi al tuo Personal Trainer di mandarlo di nuovo (meglio con «Copia link» e incolla nella chat).');
   var to=function(ms){return new Promise(function(_,r){setTimeout(function(){r(new Error('timeout'))},ms)})};
   try{
@@ -6993,26 +7008,27 @@ async function athleteLive(tok){
     var d=await Promise.race([mm[1].getDoc(mm[1].doc(fs,'link',tok)),to(15000)]);
     if(!d.exists()){try{localStorage.removeItem(ck)}catch(e){}return avFail('<b>Questa scheda non è più disponibile.</b> Chiedi al tuo Personal Trainer il link della scheda nuova.')}
     x=d.data();if(x.on===false)return avFail('<b>Il tuo Personal Trainer ha disattivato questo link.</b> Se ti serve '+(x.ty==='nut'?'il piano alimentare':'la scheda')+', chiediglielo di nuovo.');
-    if(x.ty==='nut'){try{localStorage.setItem(ck,JSON.stringify({j:x.j,ty:'nut'}))}catch(e){}return avNut(x.j,tok,false)}
+    if(x.ty==='nut'){try{localStorage.setItem(ck,JSON.stringify({j:x.j,ty:'nut'}))}catch(e){}var rbn=null;try{var rb0=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','bw'));if(rb0.exists()){rbn=JSON.parse(rb0.data().l||'[]');if(!Array.isArray(rbn))rbn=null}}catch(e){}bwaInit(tok,rbn);return avNut(x.j,tok,false)}
     try{var r=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','log'));if(r.exists())remote=JSON.parse(r.data().l||'{}')}catch(e){}
     try{var r3=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','rt'));if(r3.exists()){rrt=JSON.parse(r3.data().l||'[]');if(!Array.isArray(rrt))rrt=null}}catch(e){}
     try{var r2=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','fb'));if(r2.exists()){rfb=JSON.parse(r2.data().l||'[]');if(!Array.isArray(rfb))rfb=null}}catch(e){}
     try{var r4=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','ax'));if(r4.exists()){rax=JSON.parse(r4.data().l||'[]');if(!Array.isArray(rax))rax=null}}catch(e){}
     try{var r5=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','axs'));if(r5.exists())AVHK={l:hkParse(r5.data().l||''),ts:r5.data().ts||null,ut:r5.updateTime||null}}catch(e){}
+    try{var r6=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','bw'));if(r6.exists()){rbw=JSON.parse(r6.data().l||'[]');if(!Array.isArray(rbw))rbw=null}}catch(e){}
     try{localStorage.setItem(ck,JSON.stringify({j:x.j,p:x.p||''}))}catch(e){}
   }catch(e){var c=String((e&&e.code)||(e&&e.message)||e).replace(/^firestore\//,'');
     if(c==='permission-denied')return avFail('<b>Il link non è ancora attivo.</b> Avvisa il tuo Personal Trainer (deve aggiornare le impostazioni del cloud).<p class="status" style="font-size:12px;margin:8px 0 0">Dettaglio per il PT: permission-denied sul documento link.</p>');
     if(!cache)return avFail('<b>Non riesco a scaricare la scheda.</b> Controlla la connessione a internet e riapri il link.<p class="status" style="font-size:12px;margin:8px 0 0">Dettaglio per il PT: '+esc(c)+'</p>');
     AVC=null;off=true}
   var cj=null;if(!x&&cache){try{cj=JSON.parse(cache)}catch(e){}if(!(cj&&cj.j))cj={j:cache,p:''}}
-  if(cj&&cj.ty==='nut')return avNut(cj.j,tok,true);
+  if(cj&&cj.ty==='nut'){bwaInit(tok,null);return avNut(cj.j,tok,true)}
   try{AV=avFix(JSON.parse(x?x.j:cj.j));try{var pp=x?x.p:cj.p;AV.P=pp?JSON.parse(pp):null}catch(e){AV.P=null}}catch(e){return avFail('<b>Non riesco ad aprire questa scheda.</b> Chiedi al tuo Personal Trainer di mandare un link nuovo.')}
-  AV.tok=tok;AV.live=true;document.title=AV.n+' · S.peaking';
+  AV.tok=tok;AV.live=true;document.title=AV.n+' · S.peaking';pwaAthleteManifest();
   var sv=null;try{sv=JSON.parse(localStorage.getItem(avKey())||'null')}catch(e){}
   AVL=avMerge(remote,sv&&sv.l);AVLP=remote?JSON.stringify(remote):'';
   var lf=null;try{lf=JSON.parse(localStorage.getItem(avFbKey())||'null')}catch(e){}AVF=avFbMerge(rfb,lf);AVFP=rfb?JSON.stringify(rfb):'';AVS={day:sv&&sv.s?Math.min(sv.s.day||0,Math.max(0,AV.D.length-1)):0,wk:avNowWk()};
   AVNT=off?'Senza connessione: vedi l’ultima versione scaricata della scheda. I carichi che segni arrivano al tuo PT quando riapri il link con internet.':'';
-  avRtInit(rrt);avAxInit(rax);avRender();
+  bwaInit(tok,rbw);avRtInit(rrt);avAxInit(rax);avRender();
   var pend=false;try{pend=!!localStorage.getItem('spk_alp_'+tok)}catch(e){}
   if(!off&&(pend||JSON.stringify(AVL)!==AVLP))avPush();
   if(!off&&AVF.length&&JSON.stringify(AVF)!==AVFP)avFbPush();
@@ -7070,11 +7086,11 @@ function avRender(){
      '<div class="avp">'+(e[1]!==''?'<span><b>'+esc(e[1])+'</b> serie'+(n<avNum(e[1])?' <i class="avrc">'+(dw.indexOf(wk)>-1?'scarico '+n:'oggi '+n+' ⚡')+'</i>':'')+'</span>':'')+(e[2]!==''?'<span><b>'+esc(e[2])+'</b> rip.</span>':'')+(e[5]!==''?'<span>Rec. <b>'+esc(e[5])+' s</b></span>':'')+'</div>'+
      avSafeCard(ex,d,cx)+(e[4]?'<div class="avtg">Carico: '+esc(e[4])+'</div>':'')+(e[6]?'<p class="avnt">'+esc(e[6])+'</p>':'')+
      (g&&d[1][j+1]&&d[1][j+1][8]===g?'<p class="avss">Superserie: passa subito all’esercizio successivo, recupera dopo.</p>':'')+
-     (pv?'<p class="avpvn">In trasparenza i kg e le ripetizioni della settimana '+pv.w+(dw.indexOf(pv.w)>-1?' (scarico)':'')+(AV.d?', dal '+fdate(addDays(AV.d,(pv.w-1)*7)).slice(0,5):'')+'. Scrivi sopra quelli di oggi; con ✓ su una serie vuota restano gli stessi kg.</p>':'')+
+     nxBox(e,k,wk,dw,ex,avSafeCard(ex,d,cx))+(pv?'<p class="avpvn">In trasparenza i kg e le ripetizioni della settimana '+pv.w+(dw.indexOf(pv.w)>-1?' (scarico)':'')+(AV.d?', dal '+fdate(addDays(AV.d,(pv.w-1)*7)).slice(0,5):'')+'. Scrivi sopra quelli di oggi; con ✓ su una serie vuota restano gli stessi kg.</p>':'')+
      '<div class="avsh"><span>Serie</span><span>Kg</span><span>Ripetizioni</span><span>Fatta</span></div>'+rows+
      (ex?'<details class="avg"><summary>Come si esegue</summary><div class="avgd">'+legendBody(ex)+'</div></details>':'')+'<button type="button" class="avfbx" data-avfbx="'+esc(e[0])+'">🩹 Fastidio o dolore in questo esercizio?</button></div>'}).join('')||'<p class="status">Nessun esercizio in questa seduta.</p>';
   h+=avWuList(AV.C,AV.ct,AV.cm?'🏃 Cardio di fine seduta':'🧘 Defaticamento')+wcrBox('av')+
-   avAxBox()+avGxBox()+'<div class="avact"><button class="btn pri" data-act="avsend">Invia i risultati al PT</button><button class="btn" data-act="avcopy">Copia i risultati</button></div><p class="status" id="avst" role="status"></p>'+
+   bwaBox()+avAxBox()+avGxBox()+(AV.live?pwaBox():'')+'<div class="avact"><button class="btn pri" data-act="avsend">Invia i risultati al PT</button><button class="btn" data-act="avcopy">Copia i risultati</button></div><p class="status" id="avst" role="status"></p>'+
    '<details class="glw"><summary>📖 Glossario dei termini tecnici</summary>'+glossHtml()+'</details>'+
    '<p class="avft">Scheda preparata dal tuo Personal Trainer il '+fdate(AV.t)+'. '+(AV.live?'Serie e kg che segni arrivano al tuo PT (serve internet) e restano anche su questo telefono. Questo link apre solo la tua scheda: non condividerlo.':'Serie e kg che segni restano solo su questo telefono.')+' Per ritrovarla: aggiungi la pagina alla schermata Home (iPhone: Condividi → Aggiungi alla schermata Home; Android: ⋮ → Aggiungi a schermata Home). Apri il link in Safari o Chrome, non dentro WhatsApp o Telegram, così i dati non si perdono.</p></div>'+
    '<div class="avt" id="avt" hidden><span>Recupero</span><b>0:00</b><button data-act="avt15">+15 s</button><button data-act="avtx">Stop</button></div>';
@@ -8299,6 +8315,7 @@ function yShBanner(){var u=window.Cloud&&Cloud.user();if(!u)return '';var S=Clou
 function autoView(){setView(window.innerWidth>=768?'tablet':'mobile')}
 autoView();
 window.addEventListener('resize',autoView);
+(function(){try{if(location.hash||!pwaStandalone())return;var la=localStorage.getItem('spk_last_av');if(la&&/^#a=[A-Za-z0-9_\-]{16,}$/.test(la)&&!localStorage.getItem('spk_owner'))history.replaceState(null,'',location.pathname+location.search+la)}catch(e){}})();
 if(/^#[sa]=/.test(location.hash))athleteMode();
 else boot();
 // ---- Avvio con accesso (Firebase) ----
@@ -8664,7 +8681,7 @@ function nDimSec(P,u){var on=P.fase==='dim',d=P.dim||{},sc=nSched(P,u),u2=Object
      '<label class="nck"><input type="checkbox" data-nb="dim.lk"'+(d.lk!==false?' checked':'')+'> Stesso obiettivo nella scheda di allenamento: salvando il piano la scheda si aggiorna (tempistiche e tappe per scheda); salvando la scheda si aggiorna il piano</label>'+
      (sd&&!same?'<div class="mrow" style="justify-content:flex-start;margin-top:6px"><button type="button" class="btn sm" data-na="dimsc">↻ Riprendi l’obiettivo dalla scheda</button></div>':'')+'</div>'}
   else lk='<p class="status" style="margin:0 0 8px">Collega una scheda di allenamento in «Impostazione» per usare lo stesso obiettivo anche nell’allenamento (tempistiche, tappe per scheda, logica di lavoro).</p>';
-  return '<section class="asec" data-dmbox="nut"><h3>🎯 Obiettivo di dimagrimento <small>fase Dimagrimento · collegata all’allenamento</small></h3>'+(on?lk:'')+dimFormHtml(d,u2,on)+'</section>'}
+  return '<section class="asec" data-dmbox="nut"><h3>🎯 Obiettivo di dimagrimento <small>fase Dimagrimento · collegata all’allenamento</small></h3>'+(on?lk:'')+dimFormHtml(d,u2,on)+(typeof bwNutHtml==='function'?bwNutHtml(P,u):'')+'</section>'}
 function nDimCalTxt(P,u){var T=nTarg(P,u),M=T.dm;if(!M||!M.C||M.C.err)return '';if(!T.tdee)return '<p class="status">🥗 Completa peso, altezza, età e sesso (anamnesi o «Fabbisogno») per calcolare le calorie dell’obiettivo.</p>';
   var h='<div class="dmres" style="margin-bottom:8px">🥗 <b>Calorie per l’obiettivo: fabbisogno (TDEE) ≈ '+nfmt(Math.round(T.tdee/10)*10)+' kcal − deficit '+nfmt(M.def)+' kcal = '+nfmt(T.auto)+' kcal al giorno</b>'+(M.cap?' (deficit limitato al 25% del TDEE)':'');
   if(+P.kcal){var rd=T.tdee-P.kcal;h+='<br>Nel piano hai scritto '+nfmt(P.kcal)+' kcal: deficit reale ≈ '+nfmt(Math.round(rd/10)*10)+' kcal al giorno, cioè circa '+fmt1(Math.max(0,rd*7/7700))+' kg a settimana'+(rd*7/7700<M.C.pa*M.C.rt/100*0.8?' (più lento del ritmo scelto: le tempistiche si allungano)':'')+'.'}
@@ -8731,13 +8748,13 @@ function renderNut(){
      return (P.term&&P===LT[0]?'<h3 class="arch">🗄 Archivio · piani terminati ('+LT.length+')</h3>':'')+'<div class="urow'+(P.term?' term':'')+'" data-np="'+esc(P.id)+'" style="cursor:pointer"><div class="cells two"><b>'+esc(P.nome||'Piano alimentare')+(P===L.filter(function(x){return !x.term})[0]?' <i class="dc">attuale</i>':'')+' <button type="button" class="scren" data-na="ndel1" data-u="'+esc(u.id)+'" data-p="'+esc(P.id)+'" title="Elimina il piano" aria-label="Elimina il piano '+esc(P.nome||'')+'">🗑</button>'+'</b><span>'+(P.term?'<b class="stp">Seguito '+esc(periodTxt(P.data,P.fine))+'</b>'+(P.fnt?' · '+esc(P.fnt):''):'Del '+fdate(P.data))+' · '+esc((NFASE[P.fase]||NFASE.mant).t)+(T.kcal?' · '+nfmt(T.kcal)+' kcal':'')+' · '+(sc?'collegato a «'+esc(sc.nome||'scheda')+'»':'non collegato a una scheda')+'</span></div>'+(P.term?'<span class="tdone tbtn">✓ Terminato</span>':tmMenu('on','In corso','<button type="button" data-act="nterm" data-id="'+esc(P.id)+'" data-uid="'+esc(u.id)+'">✓ Termina il piano…</button><small>Indichi l’ultimo giorno seguito e una nota.</small>'))+'</div>'}).join(''):'<div class="empty">Nessun piano alimentare. Creane uno con «+ Nuovo piano».</div>');
 }
 function nutDelAsk(uid,pid){var u=find(uid),P=u&&(u.nut||[]).filter(function(x){return x.id===pid})[0];if(!P)return;
-  modal('<h3>Eliminare il piano alimentare?</h3><p>«'+esc(P.nome||'Piano alimentare')+'» del '+fdate(P.data)+' di '+esc(u.n+' '+u.c)+' viene eliminato da questo dispositivo e dal cloud. L’operazione non si può annullare.</p>'+(P.atok?'<p class="status">Il link del piano inviato all’atleta smette di funzionare.</p>':'')+
-   '<div class="mrow"><button data-act="mclose">Annulla</button><button class="danger" data-na="ndel1ok" data-u="'+esc(uid)+'" data-p="'+esc(pid)+'">🗑 Elimina</button></div>')}
+  modal('<h3>Eliminare il piano alimentare?</h3><p>«'+esc(P.nome||'Piano alimentare')+'» del '+fdate(P.data)+' di '+esc(u.n+' '+u.c)+' va nel <b>🗑 Cestino</b>: per 30 giorni lo puoi ripristinare, poi viene eliminato definitivamente.</p>'+(P.atok?'<p class="status">Finché è nel Cestino il link del piano inviato all’atleta è disattivato.</p>':'')+
+   '<div class="mrow"><button data-act="mclose">Annulla</button><button class="danger" data-na="ndel1ok" data-u="'+esc(uid)+'" data-p="'+esc(pid)+'">🗑 Sposta nel Cestino</button></div>')}
 async function nutDel1(uid,pid){var u=find(uid);closeModal();if(!u)return;var P=(u.nut||[]).filter(function(x){return x.id===pid})[0];if(!P)return;if(P.atok&&window.Cloud&&Cloud.user())Cloud.linkRm(P.atok);
   var o=Object.assign({},u);o.nut=(u.nut||[]).filter(function(x){return x.id!==pid});try{await Store.put('utenti',o)}catch(e){showNotice('Non riesco a eliminare il piano: '+((e&&e.message)||'errore'));return}
   var i=U.findIndex(function(x){return String(x.id)===String(o.id)});if(i>-1)U[i]=o;if(NU.P&&NU.P.id===pid){NU.P=null;NU.dirty=false}if(cur==='nut')renderNut();else render();showNotice('Piano alimentare «'+(P.nome||'')+'» eliminato.')}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-na="ndel1"],[data-na="ndel1ok"]');if(!a)return;e.stopPropagation();e.preventDefault();
-  if(a.getAttribute('data-na')==='ndel1')nutDelAsk(a.getAttribute('data-u')||NU.uid,a.getAttribute('data-p'));else nutDel1(a.getAttribute('data-u'),a.getAttribute('data-p'))},true);
+  if(a.getAttribute('data-na')==='ndel1')nutDelAsk(a.getAttribute('data-u')||NU.uid,a.getAttribute('data-p'));else trPlan(a.getAttribute('data-u'),a.getAttribute('data-p'))},true);
 function nutList(){var q=NU.q.toLowerCase().trim(),L=U.filter(function(u){return !q||(u.n+' '+u.c).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return (a.c+a.n).localeCompare(b.c+b.n)}),box=gid('nulist');if(!box)return;
   box.innerHTML=L.length?L.map(function(u){var P=nPlans(u),S=schedeOf(u.id);
     return '<div class="urow" data-nu="'+esc(u.id)+'" style="cursor:pointer"><div class="cells two"><b>'+esc(u.n+' '+u.c)+'</b><span>'+(P.length?P.length+(P.length===1?' piano':' piani')+' · ultimo del '+fdate(P[0].data):'Nessun piano alimentare')+' · '+(S.length?S.length+(S.length===1?' scheda':' schede'):'nessuna scheda')+'</span></div></div>'}).join(''):'<div class="empty">Nessun atleta. Aggiungili dalla Home con «+ Nuovo Cliente».</div>'}
@@ -9445,7 +9462,7 @@ async function nSendStart(q){if(!NU.P)return;if(!q&&NU.P.qr){delete NU.P.qr;NU.d
 var AVN=null;
 function avNut(j,tok,off){var D;try{D=JSON.parse(j)}catch(e){return avFail('<b>Non riesco ad aprire questo piano.</b> Chiedi al tuo Personal Trainer di mandare un link nuovo.')}
   if(!D||!D.P)return avFail('<b>Non riesco ad aprire questo piano.</b> Chiedi al tuo Personal Trainer di mandare un link nuovo.');
-  AVN={P:D.P,u:D.u||{id:'avn',n:'',c:''},tok:tok,off:off,d:(new Date().getDay()+6)%7};document.title=(AVN.P.nome||'Piano alimentare')+' · S.peaking';avNutRender()}
+  AVN={P:D.P,u:D.u||{id:'avn',n:'',c:''},tok:tok,off:off,d:(new Date().getDay()+6)%7};document.title=(AVN.P.nome||'Piano alimentare')+' · S.peaking';pwaAthleteManifest();avNutRender()}
 function avNqKey(){return 'avnq_'+(AVN&&AVN.tok||'')}
 function avNqLocal(){try{localStorage.setItem(avNqKey(),JSON.stringify(AVN.q))}catch(e){}}
 function avNqHtml(open){var P=AVN.P;
@@ -9473,7 +9490,7 @@ function avNutRender(){var P=AVN.P,u=AVN.u,W=P.wk,has=nWkHas(P),td=(new Date().g
         (two?'<div class="nwab"><div class="nwo"><p class="kick" style="margin:6px 0 2px">A · mediterranea / classica</p>'+avNutCell(a,P)+'</div><div class="nwo"><p class="kick" style="margin:6px 0 2px">B · fit / veloce / dal mondo</p>'+avNutCell(b,P)+'</div></div>':avNutCell(a,P))+'</div>'}).join('')+'</section>'}
   gid('main').innerHTML='<div class="atv avnut">'+head+
    '<div class="shb"><button class="shx pri" data-act="avnpdf">📄 Scarica il PDF</button>'+(canShareFiles()?'<button class="shx" data-act="avnsh">📤 Condividi il PDF</button>':'')+'</div><p class="status" id="avfst"></p>'+
-   day+(has?'<details class="lg"><summary><span>Piano completo (opzioni e indicazioni, come nel PDF)</span></summary><div class="lgb">'+nSheet(P,u)+'</div></details>':nSheet(P,u))+avNqHtml(false)+'</div>'}
+   bwaBox()+day+(has?'<details class="lg"><summary><span>Piano completo (opzioni e indicazioni, come nel PDF)</span></summary><div class="lgb">'+nSheet(P,u)+'</div></details>':nSheet(P,u))+avNqHtml(false)+'</div>'}
 async function avNutFile(share){if(!AVN)return;var P=AVN.P,u=AVN.u,b=gid('avfst');if(b)b.textContent='Preparo il PDF…';
   try{var name=('Alimentazione_'+u.n+'_'+u.c+'_'+(P.data||'')).replace(/[^\w\-]+/g,'_')+'.pdf',blob=await PDFW.fromHtml(nSheet(P,u),{title:(P.nome||'Alimentazione')+' · '+u.n+' '+u.c,brand:(u.n+' '+u.c).trim()||'Piano alimentare',size:9.5,tsize:9}),f=new File([blob],name,{type:'application/pdf'});
     if(share&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:P.nome});if(b)b.textContent=''}else{await saveBlob(blob,name);if(b)b.textContent='PDF scaricato: '+name+'.'}}
@@ -9639,6 +9656,7 @@ function semOf(u){var R=[],Y=[],sc=scAtt(u),act=null,l;
   if(act&&act.l>=0&&!u.pres){var since=fb.ts&&fb.ts>=Date.parse(act.sc.data+'T00:00:00')?fb.days:Math.max(0,ago(act.sc.data));if(since>7)R.push({k:'fb',t:'Nessun feedback da '+since+' giorni'+(fb.ts&&fb.days===since?'':' (dall’inizio della scheda)')})}
   var rv=rivDate(u);if(rv&&!dlArch(u,'riv',rv.d)){l=-ago(rv.d);if(l>=0&&l<=5)Y.push({k:'riv',t:'Rivalutazione '+(l?'tra '+l+' gg':'oggi')});else if(l<0)R.push({k:'riv',t:'Rivalutazione da fare (era il '+fdate(rv.d)+')'})}
   var rn=typeof rtNow==='function'?rtNow(u):null;if(rn&&rn.z==='r')Y.push({k:'rt',t:'Prontezza bassa'+(rn.e.d===todayIso()?' oggi':' ieri')+' (indice '+rn.s+'): seduta ridotta'});
+  try{var bws=typeof bwSem==='function'?bwSem(u):null;if(bws)Y.push(bws)}catch(e){}
   var nx=macNext(u);if(nx){l=-ago(nx.da);if(l>=0&&l<=5)Y.push({k:'mac',t:'Cambio fase stagionale: '+MACS[nx.k].t+(l?' tra '+l+' gg':' oggi')})}
   var arc=function(x){return x.k==='sch'&&act?dlArch(u,'sch',act.end,act.sc.id):x.k==='cert'?dlArch(u,'cert',u.certd||''):x.k==='abb'?dlArch(u,'abb',u.abb&&u.abb.scad):false};R=R.filter(function(x){return !arc(x)});Y=Y.filter(function(x){return !arc(x)});
   var c=R.length?'r':Y.length?'y':act&&act.l>=0?'g':'n';
@@ -10103,7 +10121,7 @@ function rbOf(u){var H=rtAll(u),b=rtBase(H,addDays(todayIso(),1),null),f=rtNum(u
 function rtNow(u){var H=rtAll(u),e=H.filter(function(x){return x.d>=addDays(todayIso(),-1)}).pop();if(!e)return null;var r=rtCalc(e,H,{hr:rtNum(u.fcr)});if(r){r.e=e;r.H=H}return r}
 function gxSrc(u,skip){var logs=[],pr0={},c=null;schedeOf(u.id,1).forEach(function(s){if(String(s.id)===String(skip))return;var L=ALOG[s.id];if(L&&L.l)logs.push({data:s.data,l:L.l})});
   try{((u.test&&u.test.rm)||[]).forEach(function(r){var n=RM_MAP[r.e],e=rmEst(r.k,r.r);if(n&&e&&!e.bad){var v=e.d||(e.e+e.b)/2;if(!pr0[n]||v>pr0[n])pr0[n]=Math.round(v*10)/10}})}catch(x){}
-  return {logs:logs,pr0:pr0,ck:(u.ckh||[]).concat(u.ck?[u.ck]:[]),rt:rtAll(u).map(function(x){return x.d}),bw:rtNum(u.peso)||0}}
+  return {logs:logs,pr0:pr0,ck:(u.ckh||[]).concat(u.ck?[u.ck]:[]),rt:rtAll(u).map(function(x){return x.d}),bw:(typeof bwLast==='function'&&bwLast(u)?+bwLast(u).kg:0)||rtNum(u.peso)||0}}
 function gxOf(u){return gxCalc(gxSrc(u))}
 // dati che vanno nel link dell'atleta: media personale per la prontezza e base dei traguardi (senza la scheda del link, che il telefono conta da sé)
 function gxPay(u,sc){try{if(!u)return null;var sid=sc&&sc.id==='__ed'?ED.sid:sc&&sc.id,g=gxCalc(gxSrc(u,sid)),all=gxOf(u),ck=(u.ckh||[]).concat(u.ck?[u.ck]:[]).concat(rtAll(u).map(function(x){return x.d})).map(wkKey);
@@ -10703,6 +10721,358 @@ function rinRepX(R){var h='';
   if(R.mw)h+='<p class="status">Ritmo 3:1 su '+R.mw+' settimane: scarico nelle settimane '+[4,8,12].filter(function(w){return w<=R.mw}).join(', ')+' (volume −30/50%; sul telefono dell’atleta le serie si riducono da sole).</p>';
   return h}
 
+
+// =====================================================================================
+// ---- FASE 50: Cestino 30 giorni · Prossimo carico consigliato · Peso e misure (r/bw) · Report mensile · PWA ----
+// =====================================================================================
+
+// ---------- 1. Cestino (30 giorni) ----------
+// Schede e sedute singole eliminate restano nella raccolta «schede» con uid '__del' (stessa sincronizzazione e backup dei template '__tpl'):
+// duid = atleta di origine, dts = ora dell'eliminazione, daoff = link già disattivato prima. Il link dell'atleta si disattiva (on:false) e torna attivo al ripristino.
+// Un atleta eliminato diventa un record '__del' con dk:'u' e la copia completa in ud; le sue schede hanno dgr = id del record.
+// I piani alimentari eliminati vanno in u.ntr (nel cliente). Dopo 30 giorni l'eliminazione diventa definitiva (anche dal cloud e dei link).
+var TRDAYS=30,TRT=0;
+function trIso(ts){var d=new Date(+ts||Date.now());return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function trLeft(ts){return Math.max(0,TRDAYS-Math.floor((Date.now()-(+ts||0))/864e5))}
+function trRecs(){return (typeof SCH!=='undefined'&&SCH?SCH:[]).filter(function(x){return x&&x.uid==='__del'})}
+function trItems(){var L=[];
+  trRecs().forEach(function(x){if(x.dgr)return;
+    if(x.dk==='u'){var np=(x.ud&&x.ud.nut||[]).length;L.push({k:'u',id:x.id,r:x,t:x.dts,n:x.nome||'Atleta',ty:'Atleta',ic:'👤',sub:(x.ns?x.ns+(x.ns===1?' scheda':' schede'):'nessuna scheda')+(np?' · '+np+(np===1?' piano alimentare':' piani alimentari'):'')+' · anamnesi, test e storico'});return}
+    var u=find(x.duid);L.push({k:'s',id:x.id,r:x,t:x.dts,n:x.nome||'Scheda',ty:x.sing?'Seduta singola':'Scheda',ic:x.sing?'📅':'📋',sub:(u?u.n+' '+u.c:'atleta non più in archivio')+(x.data?' · inizio '+fdate(x.data):'')})});
+  (typeof U!=='undefined'?U:[]).forEach(function(u){(u.ntr||[]).forEach(function(P){L.push({k:'p',id:P.id,uid:u.id,r:P,t:P.dts,n:P.nome||'Piano alimentare',ty:'Piano alimentare',ic:'🥗',sub:u.n+' '+u.c+(P.data?' · del '+fdate(P.data):'')})})});
+  return L.sort(function(a,b){return (+b.t||0)-(+a.t||0)})}
+function trCount(){try{return trItems().length}catch(e){return 0}}
+function trNutLink(P,u,on){if(!P||!P.atok||!(window.Cloud&&Cloud.user()))return;try{Cloud.linkSet(P.atok,nLinkDoc(on?P:Object.assign({},P,{aoff:true}),u)).catch(function(){})}catch(e){}}
+function trSchSet(o){var k=SCH.findIndex(function(x){return String(x.id)===String(o.id)});if(k>-1)SCH[k]=o;else SCH.push(o)}
+async function trPutS(sc,grp,ts){var o=Object.assign({},sc,{uid:'__del',duid:sc.uid,dts:ts||Date.now(),daoff:sc.aoff?1:0,aoff:true});if(grp)o.dgr=grp;
+  await Store.put('schede',o);trSchSet(o);
+  if(typeof ED!=='undefined'&&String(ED.sid)===String(sc.id)){ED.sid=null;ED.sc=null;ED.dirty=false}
+  if(typeof ssel!=='undefined')delete ssel[sc.id];return o}
+async function trUnS(x){var o=Object.assign({},x);o.uid=x.duid;if(x.daoff)o.aoff=true;else delete o.aoff;['duid','dts','daoff','dgr'].forEach(function(k){delete o[k]});
+  await Store.put('schede',o);trSchSet(o);return o}
+// scheda o seduta singola → cestino (al posto dell'eliminazione definitiva della fase 44)
+async function trScheda(id){var sc=findS(id);if(!sc||sc.uid==='__del')return;
+  try{await trPutS(sc)}catch(e){showNotice('Non riesco a spostare la scheda nel Cestino: '+((e&&e.message)||'errore'));return}
+  closeModal();render();renderNav();trToast((sc.sing?'Seduta':'Scheda')+' «'+(sc.nome||'')+'» spostata nel Cestino.',{k:'s',id:sc.id})}
+async function trSchede(ids){var n=0;for(var i=0;i<ids.length;i++){var sc=findS(ids[i]);if(!sc||sc.uid==='__del')continue;try{await trPutS(sc);n++}catch(e){}}return n}
+// atleta → cestino con tutte le schede; i link delle schede e dei piani si disattivano
+async function trUser(u){var t=Date.now(),grp='del_u_'+u.id+'_'+t.toString(36),L=schedeOf(u.id,1);
+  for(var i=0;i<L.length;i++){try{await trPutS(L[i],grp,t)}catch(e){}}
+  (u.nut||[]).forEach(function(P){trNutLink(P,u,false)});
+  var ud={};Object.keys(u).forEach(function(k){ud[k]=u[k]});
+  var rec={id:grp,uid:'__del',dk:'u',ud:ud,nome:((u.c||'')+' '+(u.n||'')).trim(),dts:t,ns:L.length,es:[],days:[]};
+  await Store.put('schede',rec);trSchSet(rec);
+  try{await Store.del('utenti',u.id)}catch(e){}
+  return rec}
+// piano alimentare → u.ntr
+async function trPlan(uid,pid){var u=find(uid);if(!u)return;var P=(u.nut||[]).filter(function(x){return x.id===pid})[0];if(!P)return;
+  var o=Object.assign({},u);o.nut=(u.nut||[]).filter(function(x){return x.id!==pid});o.ntr=(u.ntr||[]).filter(function(x){return x.id!==pid}).concat([Object.assign({},P,{dts:Date.now()})]);
+  try{await Store.put('utenti',o)}catch(e){showNotice('Non riesco a spostare il piano nel Cestino: '+((e&&e.message)||'errore'));return}
+  var i=U.findIndex(function(x){return String(x.id)===String(o.id)});if(i>-1)U[i]=o;trNutLink(P,o,false);
+  if(typeof NU!=='undefined'&&NU.P&&NU.P.id===pid){NU.P=null;NU.dirty=false}
+  closeModal();if(cur==='nut'&&typeof renderNut==='function')renderNut();else render();
+  trToast('Piano alimentare «'+(P.nome||'')+'» spostato nel Cestino.',{k:'p',id:pid,uid:uid})}
+async function trRestore(k,id,uid){
+  if(k==='s'){var x=SCH.filter(function(z){return String(z.id)===String(id)&&z.uid==='__del'})[0];if(!x)return 'Elemento non più nel Cestino.';
+    if(x.dgr)return 'Questa scheda torna con il suo atleta: ripristina l’atleta.';
+    if(!find(x.duid))return 'L’atleta di questa scheda non è più in archivio: non si può ripristinare.';
+    await trUnS(x);return ''}
+  if(k==='u'){var r=SCH.filter(function(z){return String(z.id)===String(id)&&z.uid==='__del'})[0];if(!r||!r.ud)return 'Elemento non più nel Cestino.';
+    if(find(r.ud.id))return 'Un atleta con lo stesso codice è già in archivio.';
+    var ud=Object.assign({},r.ud);['frontBlob','backBlob'].forEach(function(f){if(ud[f]&&!(window.Blob&&ud[f] instanceof Blob))delete ud[f]});
+    await Store.put('utenti',ud);U.push(ud);
+    var L=SCH.filter(function(z){return z.uid==='__del'&&z.dgr===r.id});for(var i=0;i<L.length;i++){try{await trUnS(L[i])}catch(e){}}
+    (ud.nut||[]).forEach(function(P){if(!P.aoff)trNutLink(P,ud,true)});
+    try{await Store.del('schede',r.id)}catch(e){}SCH=SCH.filter(function(z){return z.id!==r.id});return ''}
+  if(k==='p'){var u=find(uid);if(!u)return 'Atleta non trovato.';var P=(u.ntr||[]).filter(function(z){return z.id===id})[0];if(!P)return 'Elemento non più nel Cestino.';
+    var Q=Object.assign({},P);delete Q.dts;var o=Object.assign({},u);o.ntr=(u.ntr||[]).filter(function(z){return z.id!==id});
+    o.nut=(u.nut||[]).filter(function(z){return z.id!==id}).concat([Q]).sort(function(a,b){return String(b.data||'').localeCompare(String(a.data||''))});
+    await Store.put('utenti',o);var j=U.findIndex(function(z){return String(z.id)===String(o.id)});if(j>-1)U[j]=o;if(!Q.aoff)trNutLink(Q,o,true);return ''}
+  return 'Elemento sconosciuto.'}
+// eliminazione definitiva (dal Cestino o dopo 30 giorni)
+async function trKill(k,id,uid){
+  if(k==='s'){try{await Store.del('schede',id)}catch(e){}SCH=SCH.filter(function(z){return String(z.id)!==String(id)});return}
+  if(k==='u'){var r=SCH.filter(function(z){return String(z.id)===String(id)})[0];if(!r)return;
+    var L=SCH.filter(function(z){return z.uid==='__del'&&z.dgr===r.id});for(var i=0;i<L.length;i++){try{await Store.del('schede',L[i].id)}catch(e){}}
+    ((r.ud&&r.ud.nut)||[]).concat((r.ud&&r.ud.ntr)||[]).forEach(function(P){if(P.atok&&window.Cloud&&Cloud.user())Cloud.linkRm(P.atok)});
+    if(caps.assets&&r.ud){for(var s of ['frontId','backId']){if(r.ud[s]){try{await caps.assets.delete(r.ud[s])}catch(e){}}}}
+    try{await Store.del('schede',r.id)}catch(e){}
+    SCH=SCH.filter(function(z){return z.id!==r.id&&!(z.uid==='__del'&&z.dgr===r.id)});return}
+  if(k==='p'){var u=find(uid);if(!u)return;var P=(u.ntr||[]).filter(function(z){return z.id===id})[0];if(!P)return;
+    var o=Object.assign({},u);o.ntr=(u.ntr||[]).filter(function(z){return z.id!==id});if(!o.ntr.length)delete o.ntr;
+    try{await Store.put('utenti',o);var j=U.findIndex(function(z){return String(z.id)===String(o.id)});if(j>-1)U[j]=o}catch(e){}
+    if(P.atok&&window.Cloud&&Cloud.user())Cloud.linkRm(P.atok)}}
+async function trPurgeOld(){if(typeof isPT!=='function'||!isPT())return 0;TRT=Date.now();var n=0,L=trItems().filter(function(x){return trLeft(x.t)<=0});
+  for(var i=0;i<L.length;i++){try{await trKill(L[i].k,L[i].id,L[i].uid);n++}catch(e){}}
+  if(n){if(cur==='start')render();renderNav()}return n}
+function trModal(msg){var L=trItems();
+  modal('<h3>🗑 Cestino</h3><p class="status" style="margin-top:0">Schede, sedute singole, piani alimentari e atleti eliminati restano qui per '+TRDAYS+' giorni, poi vengono cancellati definitivamente (anche dal cloud). Finché sono nel Cestino i link dell’atleta sono disattivati; con «↺ Ripristina» tornano come prima, link compreso.</p>'+
+   (L.length?'<ul class="trl">'+L.map(function(x){var lf=trLeft(x.t);
+     return '<li><div class="trm"><b>'+x.ic+' '+esc(x.n)+'</b> <i class="dc">'+esc(x.ty)+'</i><br><span class="status">'+esc(x.sub)+'</span><br><span class="status">Eliminato il '+fdate(trIso(x.t))+' · <b class="'+(lf<=3?'trlo':'')+'">'+(lf?'resta '+lf+(lf===1?' giorno':' giorni'):'si cancella oggi')+'</b></span></div>'+
+      '<div class="trb"><button type="button" class="btn sm pri" data-tr="rs" data-k="'+x.k+'" data-id="'+esc(x.id)+'" data-u="'+esc(x.uid||'')+'">↺ Ripristina</button><button type="button" class="btn sm" data-tr="rm" data-k="'+x.k+'" data-id="'+esc(x.id)+'" data-u="'+esc(x.uid||'')+'">Elimina definitivamente</button></div></li>'}).join('')+'</ul>':'<div class="empty">Il Cestino è vuoto.</div>')+
+   '<p class="status" id="trst" role="status">'+esc(msg||'')+'</p><div class="mrow"><button data-act="mclose">Chiudi</button>'+(L.length?'<button class="danger" data-tr="empty">Svuota il Cestino</button>':'')+'</div>')}
+var TRTO=null;
+function trToast(msg,it){var o=document.getElementById('trtoast');if(o)o.remove();clearTimeout(TRTO);var n=document.createElement('div');n.id='trtoast';n.className='trtoast';n.setAttribute('role','status');
+  n.innerHTML='<span>'+esc(msg)+'</span>'+(it?'<button type="button" data-tr="undo" data-k="'+it.k+'" data-id="'+esc(it.id)+'" data-u="'+esc(it.uid||'')+'">↺ Annulla</button>':'')+'<button type="button" data-tr="open">Cestino</button><button type="button" class="trx" data-tr="x" aria-label="Chiudi">×</button>';
+  document.body.appendChild(n);TRTO=setTimeout(function(){var e=document.getElementById('trtoast');if(e)e.remove()},10000)}
+function trAfter(){render();renderNav();if(cur==='nut'&&typeof renderNut==='function')renderNut()}
+document.addEventListener('click',async function(e){var a=e.target.closest&&e.target.closest('[data-tr]');if(!a)return;e.preventDefault();e.stopPropagation();
+  var v=a.getAttribute('data-tr'),k=a.getAttribute('data-k'),id=a.getAttribute('data-id'),uid=a.getAttribute('data-u');
+  if(v==='x'){var t=document.getElementById('trtoast');if(t)t.remove();return}
+  if(v==='open'){if(typeof closeBk==='function')closeBk();var t2=document.getElementById('trtoast');if(t2)t2.remove();trModal();return}
+  if(v==='undo'){var t3=document.getElementById('trtoast');if(t3)t3.remove();var m=await trRestore(k,id,uid);trAfter();showNotice(m||'Ripristinato.');return}
+  if(v==='rs'){a.disabled=true;var m2=await trRestore(k,id,uid);trAfter();trModal(m2||'✓ Ripristinato: lo ritrovi dove era prima.');return}
+  if(v==='rm'){if(!confirm('Eliminare definitivamente? Non si potrà più recuperare (resta solo un eventuale backup JSON).'))return;a.disabled=true;await trKill(k,id,uid);trAfter();trModal('Eliminato definitivamente.');return}
+  if(v==='empty'){var L=trItems();if(!L.length)return;if(!confirm('Svuotare il Cestino? '+L.length+(L.length===1?' elemento viene eliminato':' elementi vengono eliminati')+' definitivamente, anche dal cloud.'))return;
+    for(var i=0;i<L.length;i++){try{await trKill(L[i].k,L[i].id,L[i].uid)}catch(x){}}trAfter();trModal('Cestino svuotato.')}
+},true);
+
+// ---------- 2. Prossimo carico consigliato (doppio progressivo) nella pagina dell'atleta ----------
+// Settimana precedente con dati (saltando quelle di scarico): se tutte le serie al carico più alto arrivano al massimo del range → +incremento;
+// se sono nel range → stessi kg, una ripetizione in più; se sono sotto il minimo → stessi kg (o −5% se succede due volte).
+function nxRange(s){s=String(s||'').toLowerCase();if(!s||/\d\s*(s|sec|secondi|"|min|km)\b|\d\s*m\b|amrap|max|cedimento/.test(s))return null;
+  var m=s.match(/\d+/g);if(!m)return null;var v=m.map(Number).filter(function(x){return x>0&&x<=50});if(!v.length)return null;
+  var lo=v[0],hi=v[0];if(v.length>=2&&/[-–—\/]|a\s/.test(s)){lo=Math.min(v[0],v[1]);hi=Math.max(v[0],v[1])}return {lo:lo,hi:hi}}
+function nxStep(ex,kg){var o55=AV&&+AV.ae>=55,q=ex&&ex.eq&&ex.eq[0]||'',st=2.5;
+  if(!ex)st=kg<20?1:2.5;
+  else if(q==='k')st=4;
+  else if(q==='d')st=kg<10?1:2;
+  else if(ex.role==='iso'||q==='c')st=kg<15?1:2.5;
+  else if((ex.p==='Squat'||ex.p==='Hinge')&&ex.role==='main')st=kg>=60?5:2.5;
+  if(o55)st=Math.min(st,2.5);return st}
+function nxRound(v,st){var q=st>=2.5?2.5:st>=2?1:0.5;return Math.round(v/q)*q}
+function nxPrevN(k,wk,dw){var best=null;for(var w=wk-1;w>=1;w--){var S=(AVL[w]||{})[k];if(!(S&&S.some(function(x){return x&&(x.kg||x.rp)})))continue;if(dw.indexOf(w)<0)return {w:w,S:S};if(!best)best={w:w,S:S,dl:1}}return best}
+function nxCalc(e,k,wk,dw,ex){
+  if(ex&&(['cond','mob','wu','plyo','core','carry'].indexOf(ex.role)>-1||ex.sub==='t'))return null;
+  var R=nxRange(e[2]);if(!R)return null;var pv=nxPrevN(k,wk,dw);if(!pv)return null;
+  var n0=Math.max(1,avNum(e[1])),S=pv.S.filter(function(x){return x&&(x.kg||x.rp)}).map(function(x){return {kg:pnum(x.kg),rp:parseInt(x.rp,10)}});
+  var W=S.filter(function(x){return x.kg>0&&x.rp>=1});
+  if(!W.length){var B=S.filter(function(x){return x.rp>=1});if(!B.length)return null;if(dw.indexOf(wk)>-1)return {bw:1,w:pv.w,txt:'Settimana di scarico: stesse ripetizioni della volta scorsa con meno serie, lontano dal cedimento.',kg:null};var mn=Math.min.apply(null,B.map(function(x){return x.rp}));
+    var allB=B.length>=n0&&B.every(function(x){return x.rp>=R.hi});
+    return {bw:1,w:pv.w,txt:allB?'Hai chiuso il range ('+B.length+'×'+R.hi+' o più): rendilo più difficile, con un piccolo sovraccarico, la variante più impegnativa o la discesa più lenta.':'Prova a fare '+Math.min(R.hi,mn+1)+' ripetizioni in ogni serie (la volta scorsa la più bassa era '+mn+').',kg:null}}
+  var top=Math.max.apply(null,W.map(function(x){return x.kg})),T=W.filter(function(x){return x.kg>=top-0.01}),st=nxStep(ex,top),reps=T.map(function(x){return x.rp});
+  var done=T.length+'×'+(Math.min.apply(null,reps)===Math.max.apply(null,reps)?reps[0]:Math.min.apply(null,reps)+'–'+Math.max.apply(null,reps))+' a '+fnum(top)+' kg';
+  var rg=R.lo===R.hi?String(R.lo):R.lo+'–'+R.hi,cur=dw.indexOf(wk)>-1;
+  if(cur){var d=nxRound(top*0.9,st);return {w:pv.w,kg:d,head:'Settimana di scarico: circa '+fnum(d)+' kg × '+rg,txt:'La volta scorsa '+done+'. In scarico usa circa il 10% in meno, lontano dal cedimento.'}}
+  var allHi=T.length>=Math.min(n0,W.length)&&W.length>=n0&&T.every(function(x){return x.rp>=R.hi});
+  var low=W.filter(function(x){return x.rp<R.lo}).length;
+  if(allHi){var nk=nxRound(top+st,st);return {w:pv.w,up:1,kg:nk,head:'Oggi prova '+fnum(nk)+' kg × '+R.lo+(R.lo!==R.hi?'–'+R.hi:''),txt:'Hai fatto '+done+': hai chiuso il range, sali di '+fnum(nk-top)+' kg. Se con il carico nuovo scendi sotto '+R.lo+' ripetizioni, torna a '+fnum(top)+' kg.'}}
+  if(low&&low>=Math.ceil(W.length/2)){var pv2=nxPrevN(k,pv.w,dw),again=false;if(pv2&&!pv2.dl){var W2=pv2.S.filter(function(x){return x&&pnum(x.kg)>=top-0.01&&parseInt(x.rp,10)>=1});again=W2.length&&W2.filter(function(x){return parseInt(x.rp,10)<R.lo}).length>=Math.ceil(W2.length/2)}
+    if(again){var dn=nxRound(top*0.95,st);return {w:pv.w,kg:dn,down:1,head:'Oggi prova '+fnum(dn)+' kg × '+rg,txt:'Due volte di fila sotto '+R.lo+' ripetizioni a '+fnum(top)+' kg: scendi del 5% e risali con il doppio progressivo.'}}
+    return {w:pv.w,kg:top,head:'Oggi resta a '+fnum(top)+' kg × '+rg,txt:'La volta scorsa '+done+', sotto il minimo di '+R.lo+': resta con questo carico finché arrivi ad almeno '+R.lo+' ripetizioni in tutte le serie.'}}
+  var tgt=Math.min(R.hi,Math.min.apply(null,reps)+1);
+  return {w:pv.w,kg:top,head:'Oggi resta a '+fnum(top)+' kg, prova '+tgt+' ripetizioni',txt:'La volta scorsa '+done+'. Quando fai '+R.hi+' ripetizioni in tutte le serie, la volta dopo sali di '+fnum(st)+' kg.'}}
+function nxBox(e,k,wk,dw,ex,safe){if(safe)return '';var x=null;try{x=nxCalc(e,k,wk,dw,ex)}catch(er){x=null}if(!x)return '';
+  if(x.bw)return '<div class="avnx"><b>🎯 Prossimo passo</b> <span>'+esc(x.txt)+'</span></div>';
+  return '<div class="avnx'+(x.up?' up':x.down?' dn':'')+'"><b>🎯 '+esc(x.head)+'</b><span>'+esc(x.txt)+'</span><button type="button" class="btn sm" data-avnx="'+esc(String(x.kg))+'">Scrivi '+esc(fnum(x.kg))+' kg nelle serie</button></div>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-avnx]');if(!b||!AV)return;e.preventDefault();var kg=fnum(b.getAttribute('data-avnx')),c=b.closest('.avc'),n=0;if(!c)return;
+  [].forEach.call(c.querySelectorAll('.avs'),function(r){var i=r.querySelector('.avkg');if(i&&!i.value&&!r.classList.contains('ok')){i.value=kg;n++;avUpd(r)}});
+  b.textContent=n?'✓ Scritto nelle serie da fare':'Le serie hanno già i kg';b.disabled=true});
+
+// ---------- 3. Peso e misure: modulo dell'atleta (link/<codice>/r/bw) e lettura del PT ----------
+// Voci {d:'aaaa-mm-gg', kg, vi (vita cm), fi (fianchi cm), ts}; cancellazione con {d, del:1, ts}. Stesse regole di Firestore di r/log (blocco r/{doc}).
+var BWA=null;
+function bwNum(v,a,b){var x=pnum(v);return x>=a&&x<=b?Math.round(x*10)/10:null}
+function bwMerge(){var m={};[].slice.call(arguments).forEach(function(L){(L||[]).forEach(function(x){if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.d||''))return;var o=m[x.d];if(!o||(+x.ts||0)>=(+o.ts||0))m[x.d]=x})});
+  return Object.keys(m).sort().map(function(k){return m[k]}).slice(-400)}
+function bwShow(L){return (L||[]).filter(function(x){return x&&!x.del&&(+x.kg>0||+x.vi>0||+x.fi>0)})}
+function bwaKey(t){return 'spk_bw_'+t}
+function bwaInit(tok,remote){if(!tok){BWA=null;return}var loc=null;try{loc=JSON.parse(localStorage.getItem(bwaKey(tok))||'null')}catch(e){}
+  BWA={tok:tok,L:bwMerge(Array.isArray(remote)?remote:[],Array.isArray(loc)?loc:[]),P:Array.isArray(remote)?JSON.stringify(remote):'',msg:''};
+  if(JSON.stringify(BWA.L)!==BWA.P&&typeof AVC!=='undefined'&&AVC)setTimeout(bwaPush,300)}
+function bwaLocal(){try{localStorage.setItem(bwaKey(BWA.tok),JSON.stringify(BWA.L))}catch(e){}}
+function bwaPush(){if(!BWA||typeof AVC==='undefined'||!AVC)return;var js=JSON.stringify(BWA.L);if(js===BWA.P)return;
+  AVC.f.setDoc(AVC.f.doc(AVC.fs,'link',BWA.tok,'r','bw'),{l:js,t:AVC.f.serverTimestamp(),ts:Date.now()}).then(function(){BWA.P=js;bwaMsg('✓ Inviato al tuo PT.')},
+   function(er){bwaMsg('⚠ Non inviato ('+String((er&&er.code)||'errore').replace(/^firestore\//,'')+'): resta su questo telefono e parte alla prossima apertura con internet.')})}
+window.addEventListener('online',function(){if(BWA)bwaPush()});
+function bwaMsg(t){if(BWA)BWA.msg=t;var e=document.getElementById('bwast');if(e)e.textContent=t}
+function bwAvg(H,a,b){var L=H.filter(function(x){return +x.kg>0&&x.d>=a&&x.d<=b});if(!L.length)return null;return L.reduce(function(s,x){return s+(+x.kg)},0)/L.length}
+function bwTrend(H){var t=todayIso(),a=bwAvg(H,addDays(t,-6),t),b=bwAvg(H,addDays(t,-13),addDays(t,-7)),c=bwAvg(H,addDays(t,-20),addDays(t,-14)),r={a:a,b:b,c:c};
+  if(a&&c){r.wk=2;r.pct=(c-a)/c*100/2;r.dk=a-c}else if(a&&b){r.wk=1;r.pct=(b-a)/b*100;r.dk=a-b}return r}
+function bwTrendTxt(H){var K=H.filter(function(x){return +x.kg>0}),r=bwTrend(K);if(!r.a)return '';
+  return 'Media degli ultimi 7 giorni <b>'+fmt1(r.a)+' kg</b>'+(r.dk!=null?' · '+(r.dk<=0?'−':'+')+fmt1(Math.abs(r.dk))+' kg rispetto '+(r.wk===2?'a 2 settimane fa':'alla settimana prima'):'')}
+function bwaBox(){if(!BWA)return '';var H=bwShow(BWA.L),K=H.filter(function(x){return +x.kg>0}),last=K[K.length-1],t=todayIso(),te=H.filter(function(x){return x.d===t})[0]||{};
+  return '<details class="avw avbw" id="avbw"'+(BWA.open?' open':'')+'><summary>⚖️ Peso e misure'+(last?' <small>· ultimo '+fmt1(last.kg)+' kg il '+fdate(last.d).slice(0,5)+'</small>':'')+'</summary><div class="avbwb">'+
+   '<p class="status" style="margin:0 0 8px">Pesati al mattino, a digiuno e dopo il bagno, 2–3 volte a settimana: conta la media. Vita all’altezza dell’ombelico, fianchi nel punto più largo, ogni 2 settimane. Arriva da solo al tuo PT.</p>'+
+   '<div class="avbwf"><label>Giorno<input type="date" id="bwa_d" value="'+t+'" max="'+t+'"></label><label>Peso (kg)<input id="bwa_kg" inputmode="decimal" placeholder="es. 72,4" value="'+esc(te.kg?fnum(te.kg):'')+'"></label>'+
+   '<label>Vita (cm)<input id="bwa_vi" inputmode="decimal" placeholder="facoltativo" value="'+esc(te.vi?fnum(te.vi):'')+'"></label><label>Fianchi (cm)<input id="bwa_fi" inputmode="decimal" placeholder="facoltativo" value="'+esc(te.fi?fnum(te.fi):'')+'"></label></div>'+
+   '<button type="button" class="btn pri" data-act="bwasave" style="margin-top:8px">Salva</button><p class="status" id="bwast" role="status" style="margin:6px 0 0">'+esc(BWA.msg||'')+'</p>'+
+   (K.length?'<p style="margin:10px 0 4px;font-size:14px">'+bwTrendTxt(H)+'</p>':'')+
+   (H.length?'<ul class="avbwl">'+H.slice(-8).reverse().map(function(x){return '<li><span>'+fdate(x.d)+'</span><b>'+(x.kg?fmt1(x.kg)+' kg':'—')+'</b><span>'+[x.vi?'vita '+fmt1(x.vi):'',x.fi?'fianchi '+fmt1(x.fi):''].filter(Boolean).join(' · ')+'</span><button type="button" class="xr" data-bwax="'+esc(x.d)+'" aria-label="Elimina il '+fdate(x.d)+'">×</button></li>'}).join('')+'</ul>':'')+
+   '</div></details>'}
+function bwaRefresh(){var e=document.getElementById('avbw');if(!e)return;BWA.open=e.open;var w=document.createElement('div');w.innerHTML=bwaBox();e.replaceWith(w.firstChild)}
+document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='avbw'&&BWA)BWA.open=e.target.open},true);
+document.addEventListener('click',function(e){if(!BWA)return;var a=e.target.closest&&e.target.closest('[data-act="bwasave"],[data-bwax]');if(!a)return;e.preventDefault();e.stopPropagation();
+  if(a.hasAttribute('data-bwax')){var d0=a.getAttribute('data-bwax');if(!confirm('Eliminare la misura del '+fdate(d0)+'?'))return;BWA.L=bwMerge(BWA.L,[{d:d0,del:1,ts:Date.now()}]);bwaLocal();bwaMsg('Misura eliminata.');bwaRefresh();bwaPush();return}
+  var g=function(id){var x=document.getElementById(id);return x?x.value:''},d=g('bwa_d')||todayIso(),kg=bwNum(g('bwa_kg'),25,300),vi=bwNum(g('bwa_vi'),40,200),fi=bwNum(g('bwa_fi'),50,220);
+  if(d>todayIso())d=todayIso();
+  if(g('bwa_kg').trim()&&!kg)return bwaMsg('Controlla il peso: scrivilo in kg, per esempio 72,4.');
+  if((g('bwa_vi').trim()&&!vi)||(g('bwa_fi').trim()&&!fi))return bwaMsg('Controlla le misure: scrivile in centimetri.');
+  if(!kg&&!vi&&!fi)return bwaMsg('Scrivi almeno il peso o una misura.');
+  var o={d:d,ts:Date.now()};if(kg)o.kg=kg;if(vi)o.vi=vi;if(fi)o.fi=fi;
+  BWA.L=bwMerge(BWA.L,[o]);bwaLocal();BWA.msg=(typeof AVC!=='undefined'&&AVC)?'Invio al tuo PT…':'Salvato su questo telefono: arriva al tuo PT quando riapri il link con internet.';BWA.open=true;bwaRefresh();bwaPush()},true);
+
+// lato PT: misure lette dai link delle schede e dei piani (cache in memoria e su questo dispositivo) + voci inserite dal PT (u.bw)
+var BWL=null,BWT=0;
+function bwl(){if(!BWL){try{BWL=JSON.parse(localStorage.getItem('spk_bwl')||'{}')||{}}catch(e){BWL={}}}return BWL}
+function bwlSave(){try{localStorage.setItem('spk_bwl',JSON.stringify(BWL||{}))}catch(e){}}
+function bwToks(u){var T=[];if(!u)return T;schedeOf(u.id,1).forEach(function(s){if(s.atok)T.push(s.atok)});(u.nut||[]).forEach(function(P){if(P.atok)T.push(P.atok)});return T}
+async function bwFetchU(u){if(!u||!window.Cloud||!Cloud.user()||!Cloud.linkR)return false;var ch=false,B=bwl();
+  await Promise.all(bwToks(u).map(function(t){return Cloud.linkR(t,'bw').then(function(r){var L=r&&Array.isArray(r.l)?r.l:null;if(L&&JSON.stringify(L)!==JSON.stringify(B[t]||null)){B[t]=L;ch=true}},function(){})}));
+  if(ch)bwlSave();return ch}
+async function bwScan(){if(!window.Cloud||!Cloud.user()||typeof U==='undefined')return;BWT=Date.now();var ch=false;
+  for(var i=0;i<U.length;i+=4){var r=await Promise.all(U.slice(i,i+4).map(function(u){return bwFetchU(u).catch(function(){return false})}));if(r.some(Boolean))ch=true}
+  if(ch){if(cur==='crm'&&typeof crmBody==='function')crmBody();renderNav()}}
+function bwAll(u){if(!u)return [];var B=bwl(),A=[(u.bw||[]).map(function(x){return Object.assign({},x,{src:'pt'})})];
+  bwToks(u).forEach(function(t){if(B[t])A.push(B[t].map(function(x){return Object.assign({},x,{src:'at'})}))});
+  return bwShow(bwMerge.apply(null,A))}
+function bwLast(u){var K=bwAll(u).filter(function(x){return +x.kg>0});return K.length?K[K.length-1]:null}
+// obiettivo di dimagrimento attivo: dalla scheda in corso o dal cliente (condiviso con il piano alimentare)
+function bwDim(u){if(!u)return null;var o=null,sc=scAtt(u);
+  if(sc&&sc.dim&&sc.dim.on&&+sc.dim.po)o={po:+sc.dim.po,rt:sc.dim.rt,pa:+sc.dim.pa||0,d0:sc.data||''};else if(u.dimo&&+u.dimo.po)o={po:+u.dimo.po,rt:u.dimo.rt,pa:0,d0:''};
+  if(!o)return null;var P=(u.nut||[]).filter(function(x){return x.fase==='dim'&&!x.term})[0];if(!o.pa&&P&&P.dim){o.pa=+P.dim.pa||+P.kg||0;o.d0=P.data||''}
+  var l=bwLast(u),pa=l?+l.kg:+u.peso||o.pa||0,C=pa?dimCalc({pa:pa,po:o.po,rt:o.rt},u):null;o.rt=C&&!C.err?C.rt:(+o.rt||0.7);o.C=C&&!C.err?C:null;
+  if(o.pa&&o.d0){var wk=Math.max(0,Math.floor(ago(o.d0)/7));o.exp=Math.max(o.po,o.pa*Math.pow(1-o.rt/100,wk))}return o}
+function bwSem(u){var D=bwDim(u);if(!D)return null;var K=bwAll(u).filter(function(x){return +x.kg>0});if(!K.length)return null;var last=K[K.length-1];
+  if(+last.kg<=D.po)return {k:'bw',t:'Peso obiettivo raggiunto ('+fmt1(last.kg)+' kg): passa al mantenimento'};
+  var g=ago(last.d);if(g>14)return {k:'bw',t:'Peso non segnato da '+g+' giorni (obiettivo di dimagrimento)'};
+  var r=bwTrend(K);if(r.pct==null)return null;
+  if(r.pct>1.2)return {k:'bw',t:'Calo di peso troppo rapido: −'+fmt1(r.pct)+'% a settimana (oltre l’1,2%)'};
+  if(r.wk===2&&r.pct<D.rt/2)return {k:'bw',t:(r.pct<0?'Peso in aumento: +':'Calo di peso più lento del previsto: −')+fmt1(Math.abs(r.pct))+'% a settimana nelle ultime 2 settimane (previsto −'+fnum(D.rt)+'%)'};
+  return null}
+function bwChart(H,D){var K=H.filter(function(x){return +x.kg>0}).slice(-60);if(K.length<2)return '';
+  var t0=Date.parse(K[0].d),t1=Date.parse(K[K.length-1].d),vs=K.map(function(x){return +x.kg});if(D&&D.po)vs.push(D.po);
+  var lo=Math.floor(Math.min.apply(null,vs)-1),hi=Math.ceil(Math.max.apply(null,vs)+1),W=600,Hh=170,pl=38,pb=22,X=function(d){return pl+(t1>t0?(Date.parse(d)-t0)/(t1-t0):0.5)*(W-pl-10)},Y=function(v){return 8+(hi-v)/(hi-lo||1)*(Hh-8-pb)};
+  var pts=K.map(function(x){return X(x.d).toFixed(1)+','+Y(+x.kg).toFixed(1)}).join(' ');
+  return '<svg class="bwch" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-hidden="true" preserveAspectRatio="none">'+
+   [lo,(lo+hi)/2,hi].map(function(v){return '<line x1="'+pl+'" x2="'+(W-10)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="g"/><text x="'+(pl-4)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+fmt1(v)+'</text>'}).join('')+
+   (D&&D.po?'<line x1="'+pl+'" x2="'+(W-10)+'" y1="'+Y(D.po).toFixed(1)+'" y2="'+Y(D.po).toFixed(1)+'" class="tg"/><text x="'+(W-12)+'" y="'+(Y(D.po)-4).toFixed(1)+'" text-anchor="end" class="tgt">obiettivo '+fmt1(D.po)+' kg</text>':'')+
+   '<polyline points="'+pts+'" class="ln"/>'+K.map(function(x){return '<circle cx="'+X(x.d).toFixed(1)+'" cy="'+Y(+x.kg).toFixed(1)+'" r="3"/>'}).join('')+
+   '<text x="'+pl+'" y="'+(Hh-4)+'">'+fdate(K[0].d).slice(0,5)+'</text><text x="'+(W-10)+'" y="'+(Hh-4)+'" text-anchor="end">'+fdate(K[K.length-1].d).slice(0,5)+'</text></svg>'}
+function bwSummary(u,H){var K=H.filter(function(x){return +x.kg>0}),l=K[K.length-1],f=K[0],r=bwTrend(K),D=bwDim(u),o=[];if(!l)return '';
+  o.push('Ultimo peso <b>'+fmt1(l.kg)+' kg</b> il '+fdate(l.d)+(l.src==='at'?' (atleta)':''));if(r.a)o.push(bwTrendTxt(K));
+  if(f&&f!==l)o.push('Dal '+fdate(f.d)+': '+(l.kg<=f.kg?'−':'+')+fmt1(Math.abs(l.kg-f.kg))+' kg');
+  var V=H.filter(function(x){return +x.vi>0});if(V.length>1)o.push('Vita '+fmt1(V[V.length-1].vi)+' cm ('+(V[V.length-1].vi<=V[0].vi?'−':'+')+fmt1(Math.abs(V[V.length-1].vi-V[0].vi))+' cm dal '+fdate(V[0].d)+')');
+  var h='<p style="margin:6px 0">'+o.join(' · ')+'</p>';
+  if(D){var rest=l.kg-D.po;h+='<p class="status" style="margin:4px 0">🎯 Obiettivo '+fmt1(D.po)+' kg'+(rest>0?': mancano '+fmt1(rest)+' kg':': raggiunto')+(D.exp!=null?' · atteso oggi secondo il ritmo '+rtTxt(D.rt)+': ≈ '+fmt1(D.exp)+' kg ('+(Math.abs(l.kg-D.exp)<0.5?'in linea':l.kg>D.exp?'più lento di '+fmt1(l.kg-D.exp)+' kg':'più veloce di '+fmt1(D.exp-l.kg)+' kg')+')':'')+(D.C&&rest>0?' · traguardo indicativo il '+fdate(D.C.end):'')+'</p>'}
+  var s=bwSem(u);if(s)h+='<div class="warn" style="margin:6px 0">'+esc(s.t)+'</div>';return h}
+function bwModal(uid,msg){var u=find(uid);if(!u)return;var H=bwAll(u),D=bwDim(u),l=bwLast(u),t=todayIso();
+  modal('<h3>⚖️ Peso e misure · '+esc(u.n+' '+u.c)+'</h3><p class="status" style="margin-top:0">L’atleta segna peso, vita e fianchi dal link della scheda o del piano alimentare (riquadro «⚖️ Peso e misure»); qui li vedi insieme a quelli che inserisci tu. Collegati a nutrizione, obiettivo di dimagrimento e semafori.</p>'+
+   (H.length?bwSummary(u,H)+bwChart(H,D):'<div class="empty">Nessuna misura ancora. Inseriscila qui sotto o chiedi all’atleta di segnarla dal suo link.</div>')+
+   '<h4 style="margin:14px 0 6px">+ Aggiungi una misura</h4><div class="fg"><label class="fl">Giorno<input type="date" id="bwp_d" value="'+t+'" max="'+t+'"></label><label class="fl">Peso (kg)<input id="bwp_kg" inputmode="decimal"></label><label class="fl">Vita (cm)<input id="bwp_vi" inputmode="decimal"></label><label class="fl">Fianchi (cm)<input id="bwp_fi" inputmode="decimal"></label></div>'+
+   '<div class="mrow" style="justify-content:flex-start"><button type="button" class="btn pri" data-bw="add" data-u="'+esc(u.id)+'">Salva misura</button></div><p class="status" id="bwpst" role="status">'+esc(msg||'')+'</p>'+
+   (H.length?'<div class="xwrap"><table class="stab"><thead><tr><th>Giorno</th><th>Peso</th><th>Vita</th><th>Fianchi</th><th>Da</th><th></th></tr></thead><tbody>'+H.slice(-40).reverse().map(function(x){
+     return '<tr><td>'+fdate(x.d)+'</td><td>'+(x.kg?fmt1(x.kg)+' kg':'—')+'</td><td>'+(x.vi?fmt1(x.vi)+' cm':'—')+'</td><td>'+(x.fi?fmt1(x.fi)+' cm':'—')+'</td><td>'+(x.src==='pt'?'PT':'atleta')+'</td><td>'+(x.src==='pt'?'<button type="button" class="xr" data-bw="rm" data-u="'+esc(u.id)+'" data-d="'+esc(x.d)+'" aria-label="Elimina">×</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>':'')+
+   '<div class="mrow"><button data-act="mclose">Chiudi</button>'+(l&&Math.abs((+u.peso||0)-l.kg)>=0.1?'<button type="button" data-bw="anam" data-u="'+esc(u.id)+'">Usa '+fmt1(l.kg)+' kg come peso dell’anamnesi</button>':'')+'<button type="button" data-rep="open" data-u="'+esc(u.id)+'">📊 Report mensile</button></div>')}
+document.addEventListener('click',async function(e){var a=e.target.closest&&e.target.closest('[data-bw]');if(!a)return;e.preventDefault();e.stopPropagation();var v=a.getAttribute('data-bw'),u=find(a.getAttribute('data-u'));if(!u)return;
+  if(v==='open'){bwModal(u.id,'Aggiorno dal cloud…');var ch=await bwFetchU(u);if(document.getElementById('bwpst'))bwModal(u.id,ch?'Misure aggiornate.':'');return}
+  if(v==='add'){var g=function(id){var x=document.getElementById(id);return x?x.value:''},d=g('bwp_d')||todayIso(),kg=bwNum(g('bwp_kg'),25,300),vi=bwNum(g('bwp_vi'),40,200),fi=bwNum(g('bwp_fi'),50,220);
+    if(!kg&&!vi&&!fi)return st('bwpst','Scrivi almeno il peso (kg) o una misura (cm).');var o={d:d>todayIso()?todayIso():d,ts:Date.now()};if(kg)o.kg=kg;if(vi)o.vi=vi;if(fi)o.fi=fi;
+    u.bw=(u.bw||[]).filter(function(x){return x.d!==o.d}).concat([o]).sort(function(x,y){return x.d.localeCompare(y.d)}).slice(-400)}
+  else if(v==='rm'){var d2=a.getAttribute('data-d');u.bw=(u.bw||[]).filter(function(x){return x.d!==d2});if(!u.bw.length)delete u.bw}
+  else if(v==='anam'){var l=bwLast(u);if(!l)return;u.peso=l.kg}
+  try{await Store.put('utenti',u)}catch(x){return st('bwpst','Non salvato: '+((x&&x.message)||'errore'))}
+  bwModal(u.id,v==='anam'?'Peso dell’anamnesi aggiornato.':v==='rm'?'Misura eliminata.':'✓ Misura salvata.');renderNav()},true);
+// nutrizione: ultimo peso segnato rispetto a quello del piano
+function bwNutHtml(P,u){if(!P||!u)return '';var l=bwLast(u);if(!l)return '';var pk=+P.kg||+u.peso||0,diff=pk?l.kg-pk:0,K=bwAll(u);
+  return '<div class="info" style="margin:10px 0 0">⚖️ Ultimo peso segnato: <b>'+fmt1(l.kg)+' kg</b> il '+fdate(l.d)+(l.src==='at'?' (dall’atleta)':'')+(pk?' · nel piano '+fmt1(pk)+' kg':'')+'. '+bwTrendTxt(K)+'.'+
+   (pk&&Math.abs(diff)>=0.5?'<div class="mrow" style="justify-content:flex-start;margin-top:6px"><button type="button" class="btn sm" data-bwnut="'+esc(String(l.kg))+'">Usa '+fmt1(l.kg)+' kg nel fabbisogno del piano</button></div>':'')+'</div>'}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-bwnut]');if(!a||typeof NU==='undefined'||!NU.P)return;e.preventDefault();e.stopPropagation();
+  NU.P.kg=+a.getAttribute('data-bwnut');NU.dirty=true;if(typeof nutEditor==='function')nutEditor();showNotice('Peso del piano aggiornato a '+fmt1(NU.P.kg)+' kg: salva il piano per aggiornare calorie e grammature.')},true);
+
+// ---------- 4. Report mensile per l'atleta ----------
+var REPX=null,MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function repDef(){var t=todayIso(),y=+t.slice(0,4),m=+t.slice(5,7);if(+t.slice(8,10)<=7){m--;if(!m){m=12;y--}}return y+'-'+('0'+m).slice(-2)}
+function repEnd(ym){var y=+ym.slice(0,4),m=+ym.slice(5,7),d=new Date(Date.UTC(y,m,0));return d.toISOString().slice(0,10)}
+function repLbl(ym){var m=MESI[+ym.slice(5,7)-1]||'';return m.charAt(0).toUpperCase()+m.slice(1)+' '+ym.slice(0,4)}
+function repMonths(){var o=[],t=todayIso(),y=+t.slice(0,4),m=+t.slice(5,7);for(var i=0;i<12;i++){o.push(y+'-'+('0'+m).slice(-2));m--;if(!m){m=12;y--}}return o}
+function repHtml(u,ym,nt){var a=ym+'-01',b=repEnd(ym),td=todayIso(),inP=function(d){return d&&d>=a&&d<=b},g=gxOf(u),nm=(u.n+' '+u.c).trim();
+  var ses=(g.sesD||[]).filter(inP),prs=(g.prs||[]).filter(function(p){return inP(p.d)}),AX=axAll(u).filter(function(x){return inP(x.d)});
+  var min=0,km=0,cats={};AX.forEach(function(x){min+=+x.min||0;km+=+x.km||0;var c=typeof carFam==='function'&&carFam(x.tp)?'Cardio':/judo/i.test(x.tp)?'Judo':/palestra/i.test(x.tp)?'Palestra':'Altri sport';cats[c]=(cats[c]||{n:0,m:0});cats[c].n++;cats[c].m+=+x.min||0});
+  var H=bwAll(u),K=H.filter(function(x){return +x.kg>0}),Km=K.filter(function(x){return inP(x.d)}),pre=K.filter(function(x){return x.d<a}).pop(),k0=pre||Km[0],k1=Km[Km.length-1],D=bwDim(u);
+  var sc=scAtt(u),days=Math.max(1,Math.floor((Date.parse(b>td?td:b)-Date.parse(a))/864e5)+1),fr=sc?(+sc.freq||schedaDays(sc).length||0):0,plan=fr?Math.round(fr*days/7):0;
+  var h='<h1>Report mensile · '+esc(repLbl(ym))+'</h1><p><b>'+esc(nm)+'</b> · dal '+fdate(a)+' al '+fdate(b>td?td:b)+(b>td?' (mese in corso)':'')+'</p>';
+  h+='<h2>In sintesi</h2><table class="stab rept"><thead><tr><th>Allenamenti in palestra</th><th>Altre attività</th><th>Minuti di attività</th><th>Km</th><th>Nuovi record</th><th>Peso</th></tr></thead><tbody><tr>'+
+   '<td><b>'+ses.length+'</b>'+(plan?' su circa '+plan+' previsti ('+Math.min(100,Math.round(ses.length/plan*100))+'%)':'')+'</td><td><b>'+AX.length+'</b></td><td><b>'+Math.round(min)+'</b></td><td><b>'+fmt1(km)+'</b></td><td><b>'+prs.length+'</b></td>'+
+   '<td>'+(k1&&k0&&k1!==k0?'<b>'+(k1.kg<=k0.kg?'−':'+')+fmt1(Math.abs(k1.kg-k0.kg))+' kg</b> ('+fmt1(k0.kg)+' → '+fmt1(k1.kg)+')':k1?'<b>'+fmt1(k1.kg)+' kg</b>':'—')+'</td></tr></tbody></table>';
+  // allenamenti per settimana
+  var W=[],w=wkKey(a),be=b>td?td:b;while(w<=be){W.push(w);w=addDays(w,7)}
+  h+='<h2>Allenamenti</h2>'+(ses.length||AX.length?'<table class="stab"><thead><tr><th>Settimana</th><th>Sedute in palestra</th><th>Altre attività</th><th>Minuti</th></tr></thead><tbody>'+W.map(function(ws){var we=addDays(ws,6),n=ses.filter(function(d){return d>=ws&&d<=we}).length,X=AX.filter(function(x){return x.d>=ws&&x.d<=we}),mm=X.reduce(function(s,x){return s+(+x.min||0)},0);
+     return '<tr><td>dal '+fdate(ws<a?a:ws).slice(0,5)+' al '+fdate(we>be?be:we).slice(0,5)+'</td><td>'+n+'</td><td>'+(X.length?X.length+' ('+esc(X.map(function(x){return x.tp}).filter(function(v,i,A){return A.indexOf(v)===i}).join(', '))+')':'—')+'</td><td>'+(mm?Math.round(mm):'—')+'</td></tr>'}).join('')+'</tbody></table>'+
+   (Object.keys(cats).length?'<p>'+Object.keys(cats).map(function(c){return esc(c)+': '+cats[c].n+(cats[c].n===1?' attività':' attività')+(cats[c].m?', '+Math.round(cats[c].m)+' min':'')}).join(' · ')+'.</p>':'')+
+   '<p class="status">Le sedute in palestra sono quelle con almeno una serie segnata dal link della scheda (data indicativa nella settimana); le altre attività vengono dal diario.</p>':'<p>Nessun allenamento segnato in questo mese.</p>');
+  // record
+  var best=Object.keys(g.best||{}).filter(function(n){var e=EXI[ekey(n)];return e&&(e.role==='main'||e.role==='acc')}).sort(function(x,y){return g.best[y]-g.best[x]}).slice(0,6);
+  h+='<h2>Record</h2>'+(prs.length?'<table class="stab"><thead><tr><th>Esercizio</th><th>Prima</th><th>Nuovo record</th><th>Settimana del</th></tr></thead><tbody>'+prs.map(function(p){return '<tr><td>'+esc(p.n)+'</td><td>'+fnum(p.prev)+' kg</td><td><b>'+fnum(p.e1)+' kg</b> (+'+fmt1(p.e1-p.prev)+')</td><td>'+fdate(p.d)+'</td></tr>'}).join('')+'</tbody></table><p class="status">Massimale stimato (1RM) con la formula di Epley dai kg e dalle ripetizioni segnati.</p>':'<p>Nessun nuovo record questo mese'+(ses.length?': si costruisce la base per i prossimi.':'.')+'</p>')+
+   (best.length?'<p><b>Migliori massimali stimati finora:</b> '+best.map(function(n){return esc(n)+' '+fnum(Math.round(g.best[n]))+' kg'}).join(' · ')+'.</p>':'');
+  // peso
+  h+='<h2>Peso e misure</h2>';
+  if(Km.length){var V=H.filter(function(x){return inP(x.d)&&+x.vi>0});
+    h+='<p>'+(k0&&k1&&k0!==k1?'Da <b>'+fmt1(k0.kg)+' kg</b> ('+fdate(k0.d)+') a <b>'+fmt1(k1.kg)+' kg</b> ('+fdate(k1.d)+'): '+(k1.kg<=k0.kg?'−':'+')+fmt1(Math.abs(k1.kg-k0.kg))+' kg.':'Peso '+fmt1(k1.kg)+' kg il '+fdate(k1.d)+'.')+
+     (V.length>1?' Vita da '+fmt1(V[0].vi)+' a '+fmt1(V[V.length-1].vi)+' cm.':V.length?' Vita '+fmt1(V[0].vi)+' cm.':'')+'</p>'+bwChart(K.filter(function(x){return x.d<=b}),D)+
+     '<table class="stab"><thead><tr><th>Giorno</th><th>Peso</th><th>Vita</th><th>Fianchi</th></tr></thead><tbody>'+H.filter(function(x){return inP(x.d)}).map(function(x){return '<tr><td>'+fdate(x.d)+'</td><td>'+(x.kg?fmt1(x.kg)+' kg':'—')+'</td><td>'+(x.vi?fmt1(x.vi)+' cm':'—')+'</td><td>'+(x.fi?fmt1(x.fi)+' cm':'—')+'</td></tr>'}).join('')+'</tbody></table>'}
+  else h+='<p>Nessuna misura segnata in questo mese.'+(BWA?'':' Dal link della scheda o del piano l’atleta può segnare peso e misure in «⚖️ Peso e misure».')+'</p>';
+  // obiettivi
+  var ob=[];if(sc)ob.push('Scheda «'+esc(sc.nome||'Scheda')+'»: '+(sc.cambio?'cambio scheda il '+fdate(sc.cambio)+'.':'in corso.'));
+  var rv=typeof rivDate==='function'?rivDate(u):null;if(rv&&rv.d)ob.push('Rivalutazione con i test funzionali: '+fdate(rv.d)+'.');
+  if(u.gara)ob.push('Obiettivo sportivo: '+esc(u.gara)+(u.garad?' il '+fdate(u.garad):'')+'.');
+  if(D){var lk=k1||bwLast(u);ob.push('Peso obiettivo '+fmt1(D.po)+' kg'+(lk&&lk.kg>D.po?': mancano '+fmt1(lk.kg-D.po)+' kg'+(D.C?', traguardo indicativo il '+fdate(D.C.end):''):': raggiunto, ora si mantiene')+'.')}
+  var nx=gxNext(g);nx.forEach(function(x){ob.push('Prossimo traguardo: '+x.n+' '+x.t+' (ora '+x.v+').')});
+  h+='<h2>Prossimi obiettivi</h2>'+(ob.length?'<ul>'+ob.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>Da definire al prossimo colloquio.</p>');
+  if(nt&&String(nt).trim())h+='<h2>Nota del tuo Personal Trainer</h2><p>'+esc(nt).replace(/\n/g,'<br>')+'</p>';
+  h+='<p class="status">Report del '+fdate(td)+'. I massimali sono stime e i dati vengono da quello che hai segnato nel link e nel diario.</p>';
+  return h}
+function repDraw(msg){if(!REPX)return;var u=find(REPX.uid);if(!u)return;
+  modal('<div class="noprn"><h3 style="margin-top:0">📊 Report mensile · '+esc(u.n+' '+u.c)+'</h3><div class="fg"><label class="fl">Mese<select id="rep_m">'+repMonths().map(function(m){return '<option value="'+m+'"'+(m===REPX.ym?' selected':'')+'>'+esc(repLbl(m))+'</option>'}).join('')+'</select></label></div>'+
+   '<label class="fl" style="margin-top:8px">Nota per l’atleta (facoltativa, esce nel report)<textarea id="rep_nt" rows="3" placeholder="es. Mese costante, ottimo lavoro sullo squat. A dicembre puntiamo a…">'+esc(REPX.nt||'')+'</textarea></label>'+
+   '<p class="status" id="repst" role="status">'+esc(msg||'')+'</p></div><div class="rep" id="repbody">'+repHtml(u,REPX.ym,REPX.nt)+'</div>'+
+   '<div class="mrow noprn"><button data-act="mclose">Chiudi</button><button type="button" data-rep="pdf">📄 Scarica PDF</button>'+(canShareFiles()?'<button type="button" data-rep="share">📤 Condividi il PDF</button>':'')+(waPhone(u.t)?'<button type="button" data-rep="wa">WhatsApp</button>':'')+(u.e?'<button type="button" data-rep="mail">Email</button>':'')+'<button class="pri" data-act="elprint">Stampa / Salva PDF</button></div>')}
+async function repOpen(uid){var u=find(uid);if(!u)return;REPX={uid:uid,ym:REPX&&REPX.uid===uid?REPX.ym:repDef(),nt:REPX&&REPX.uid===uid?REPX.nt:''};repDraw('Aggiorno carichi, attività e peso dal cloud…');
+  if(window.Cloud&&Cloud.user()){var L=schedeOf(u.id,1).filter(function(s){return s.atok});
+    try{await Promise.all([bwFetchU(u)].concat(L.map(function(s){return logFetch(s).catch(function(){})})).concat(L.map(function(s){return Cloud.linkR(s.atok,'ax').then(function(r){if(r&&Array.isArray(r.l))RXL[s.id]=r.l},function(){})})))}catch(e){}}
+  if(REPX&&REPX.uid===uid&&document.getElementById('repbody'))repDraw('')}
+function repFile(){var u=find(REPX.uid);var nm=('Report_'+repLbl(REPX.ym)+'_'+u.n+'_'+u.c).replace(/[^\w\-]+/g,'_');
+  return PDFW.fromHtml(repHtml(u,REPX.ym,REPX.nt),{title:'Report '+repLbl(REPX.ym)+' · '+u.n+' '+u.c,brand:u.n+' '+u.c,size:9.5,tsize:8.5}).then(function(b){return new File([b],nm+'.pdf',{type:'application/pdf'})})}
+function repMsg(u){return 'Ciao '+(u.n||'')+', ecco il tuo report di '+repLbl(REPX.ym).toLowerCase()+': allenamenti fatti, record, andamento del peso e prossimi obiettivi. Te lo allego in PDF.'}
+document.addEventListener('change',function(e){if(!REPX)return;if(e.target.id==='rep_m'){REPX.ym=e.target.value;var b=document.getElementById('repbody'),u=find(REPX.uid);if(b&&u)b.innerHTML=repHtml(u,REPX.ym,REPX.nt)}});
+document.addEventListener('input',function(e){if(!REPX||e.target.id!=='rep_nt')return;REPX.nt=e.target.value;clearTimeout(REPX.q);REPX.q=setTimeout(function(){var b=document.getElementById('repbody'),u=find(REPX.uid);if(b&&u)b.innerHTML=repHtml(u,REPX.ym,REPX.nt)},400)});
+document.addEventListener('click',async function(e){var a=e.target.closest&&e.target.closest('[data-rep]');if(!a)return;e.preventDefault();e.stopPropagation();var v=a.getAttribute('data-rep');
+  if(v==='open'){repOpen(a.getAttribute('data-u'));return}
+  if(!REPX)return;var u=find(REPX.uid);if(!u)return;
+  if(v==='wa'){var w=window.open('https://wa.me/'+waPhone(u.t)+'?text='+encodeURIComponent(repMsg(u)),'_blank')}
+  if(v==='mail'){location.href=mailHref(u.e,'Report di '+repLbl(REPX.ym).toLowerCase(),repMsg(u))}
+  st('repst','Preparo il PDF…');
+  try{var f=await repFile();
+    if(v==='share'){try{await navigator.share({files:[f],title:f.name,text:repMsg(u)});st('repst','✓ Condiviso.')}catch(x){st('repst',x&&x.name==='AbortError'?'':'Condivisione non riuscita: usa «Scarica PDF».')}return}
+    await saveBlob(f,f.name);st('repst',v==='pdf'?'✓ PDF scaricato.':'PDF scaricato: allegalo con 📎 alla '+(v==='wa'?'chat':'email')+' appena aperta.')}
+  catch(x){st('repst','Non riesco a creare il PDF in questo browser: usa «Stampa / Salva PDF».')}},true);
+
+// ---------- avvio: pulizia del Cestino, letture del peso ----------
+setTimeout(function(){try{if(!AV)trPurgeOld()}catch(e){}},45000);
+setInterval(function(){try{if(!AV&&!document.hidden){if(Date.now()-TRT>6*36e5)trPurgeOld();if(Date.now()-BWT>15*6e4)bwScan()}}catch(e){}},60000);
+setTimeout(function(){try{if(!AV)bwScan()}catch(e){}},20000);
+
+// ---------- 5. App installabile (PWA): service worker ----------
+// sw.js, manifest.webmanifest e le icone vanno caricati su GitHub accanto a index.html. Senza quei file l'app funziona come prima.
+(function(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){
+    r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)pwaNew()})})}).catch(function(){})})})();
+function pwaNew(){if(document.getElementById('pwanew'))return;var n=document.createElement('div');n.id='pwanew';n.className='trtoast';n.setAttribute('role','status');
+  n.innerHTML='<span>È disponibile una versione nuova di S.peaking.</span><button type="button" id="pwareload">Aggiorna</button><button type="button" class="trx" aria-label="Chiudi" onclick="this.parentNode.remove()">×</button>';document.body.appendChild(n);
+  document.getElementById('pwareload').onclick=function(){if((typeof ED!=='undefined'&&ED.dirty)||(typeof NU!=='undefined'&&NU.dirty)){if(!confirm('Ci sono modifiche non salvate: aggiornare comunque?'))return}location.reload()}}
+// installazione: su Android il pulsante del browser; il riquadro compare nella pagina dell'atleta finché l'app non è installata
+var PWAP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();PWAP=e;var b=document.getElementById('pwainst');if(b)b.hidden=false});
+function pwaStandalone(){try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function pwaBox(){if(pwaStandalone())return '';var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  return '<div class="avpwa"><b>📲 Metti la scheda nella schermata Home</b><span>'+(ios?'In Safari tocca Condividi <b>⎋</b> → «Aggiungi alla schermata Home». Si apre come un’app, anche senza internet in palestra.':'Si apre come un’app, anche senza internet in palestra.')+'</span>'+(ios?'':'<button type="button" class="btn sm" id="pwainst"'+(PWAP?'':' hidden')+'>Installa</button>')+'</div>'}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#pwainst')||!PWAP)return;PWAP.prompt();PWAP.userChoice.finally(function(){PWAP=null;var b=document.getElementById('pwainst');if(b)b.hidden=true})});
+
+
+// pagina dell'atleta: manifest con l'indirizzo del suo link, così l'icona nella schermata Home riapre la sua scheda o il suo piano
+function pwaAthleteManifest(){try{var base=location.href.split('#')[0].split('?')[0],dir=base.replace(/[^\/]*$/,''),l=document.querySelector('link[rel="manifest"]');if(!l||!/^https:/.test(base))return;
+  var m={name:'S.peaking · '+(document.title.split(' · ')[0]||'la mia scheda'),short_name:'S.peaking',lang:'it',start_url:location.href,scope:dir,id:dir+'?atleta='+encodeURIComponent(location.hash.slice(3,15)),display:'standalone',background_color:'#000000',theme_color:'#000000',
+   icons:[{src:dir+'icon-192.png',sizes:'192x192',type:'image/png'},{src:dir+'icon-512.png',sizes:'512x512',type:'image/png'},{src:dir+'icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  l.setAttribute('href',URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})))}catch(e){}}
 </script>
 </body>
 </html>

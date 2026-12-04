@@ -3,6 +3,35 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense) (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
+## Fase 50: Cestino, prossimo carico, peso e misure, report mensile, app installabile (nuovo)
+**🗑 Cestino (30 giorni)**
+- Schede, sedute singole, piani alimentari e atleti eliminati non spariscono subito: vanno nel Cestino e si ripristinano per 30 giorni, poi vengono cancellati definitivamente (anche dal cloud e i link).
+- Dopo ogni eliminazione compare un avviso con **«↺ Annulla»**. Il Cestino si apre da Pagina iniziale → Backup → «🗑 Cestino» e dal pulsante «🗑 Cestino · N elementi» sotto i pulsanti grandi (c’è solo quando non è vuoto).
+- Per ogni elemento: tipo, atleta, data dell’eliminazione e giorni rimasti; «↺ Ripristina», «Elimina definitivamente», «Svuota il Cestino».
+- Finché una scheda o un piano è nel Cestino il link dell’atleta è disattivato (i carichi segnati restano); con il ripristino torna attivo. Un atleta torna con anamnesi, test, schede e piani.
+- Dati: schede nel Cestino in «schede» con `uid: '__del'` (`duid`, `dts`, `daoff`; `dgr` per le schede di un atleta eliminato); atleta eliminato come record `dk: 'u'` con la copia in `ud`; piani in `u.ntr`. Cloud, dispositivo e backup come sempre.
+
+**🎯 Prossimo carico consigliato** (pagina della scheda dell’atleta)
+- Su ogni esercizio con carico e range di ripetizioni (es. 8–10) l’app applica il **doppio progressivo** all’ultima settimana segnata (saltando le settimane di scarico): tutte le serie al massimo del range → «Oggi prova 42,5 kg»; dentro il range → stessi kg, una ripetizione in più; sotto il minimo → stessi kg, e −5% se succede due volte di fila. Nella settimana di scarico circa il 10% in meno.
+- Incrementi: 5 kg su squat e stacchi oltre 60 kg, 2,5 kg su bilanciere, macchine e cavi, 2 kg (1 sotto i 10) sui manubri, 4 kg sui kettlebell, 1 kg sugli isolamenti leggeri; Over 55 al massimo 2,5 kg.
+- «Scrivi N kg nelle serie» compila le serie ancora da fare. A corpo libero suggerisce le ripetizioni. Niente suggerimento su esercizi a tempo, mobilità, cardio, core, trasporti, pliometria e su quelli con un fastidio segnalato.
+
+**⚖️ Peso e misure**
+- Nel link della scheda e del piano alimentare l’atleta segna peso, vita e fianchi (riquadro chiuso, si apre con un tocco), con la media degli ultimi 7 giorni. Arriva al PT in `link/<codice>/r/bw` (regole di Firestore invariate: il blocco `r/{doc}` lo accetta già).
+- Dettaglio atleta → **«⚖️ Peso e misure»**: misure dell’atleta e del PT insieme, grafico con l’obiettivo, media settimanale, variazione, peso atteso secondo il ritmo di dimagrimento, «+ Aggiungi una misura», «Usa come peso dell’anamnesi». Nel dettaglio atleta la riga «Ultimo peso segnato».
+- **Semafori** (giallo, solo con l’obiettivo di dimagrimento): peso non segnato da 14 giorni, calo più lento di metà del previsto nelle ultime 2 settimane o peso in aumento, calo oltre l’1,2% a settimana, obiettivo raggiunto.
+- **Nutrizione**: nel riquadro dell’obiettivo l’ultimo peso segnato e «Usa N kg nel fabbisogno del piano». I record (forza relativa) usano l’ultimo peso segnato.
+- Dati: voci del PT in `u.bw`; quelle dell’atleta lette dal cloud (copia sul dispositivo).
+
+**📊 Report mensile** (dettaglio atleta e finestra «Peso e misure»)
+- Mese a scelta (ultimi 12): in sintesi allenamenti in palestra rispetto a quelli previsti, altre attività, minuti, km, nuovi record e variazione di peso; tabella per settimana; record del mese con l’1RM stimato prima e dopo; peso e misure con grafico; prossimi obiettivi (cambio scheda, rivalutazione, gara, peso obiettivo con il traguardo, prossimi traguardi); nota del PT.
+- «📄 Scarica PDF», «📤 Condividi il PDF», WhatsApp ed Email (il PDF si scarica e si allega), «Stampa / Salva PDF».
+
+**📲 App installabile (PWA)**
+- Nuovi file da caricare su GitHub accanto a `index.html`: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`.
+- L’app si installa sulla schermata Home (Android: «Installa»; iPhone: Safari → Condividi → «Aggiungi alla schermata Home»). Nella pagina dell’atleta c’è il riquadro «📲 Metti la scheda nella schermata Home»: l’icona riapre la sua scheda o il suo piano.
+- Il service worker prende sempre la versione nuova dalla rete (al massimo 4 secondi di attesa) e senza internet apre l’ultima copia: la scheda si apre anche in palestra. Le librerie Firebase restano salvate. Quando arriva una versione nuova compare «Aggiorna». I dati di Firestore non passano dal service worker.
+
 ## Pagina iniziale (nuovo)
 All’apertura l’app mostra la **Pagina iniziale**: area a destra nera come la colonna di sinistra, con pulsanti viola grandi:
 - **Atleti** (con il numero): un clic apre la tendina con l’elenco in ordine di cognome e le etichette di scadenza; un clic sul nome apre l’atleta. Con più di 6 atleti c’è la ricerca. In fondo «Apri la pagina Atleti completa» (filtri, stato, scadenze, elimina).
@@ -541,7 +570,7 @@ Calcolato dalla scheda più recente di ogni atleta (data di cambio scheda, o 6 s
 - **Check-in**: atleta attivo senza check-in da almeno 14 giorni.
 
 ## Pubblicazione su GitHub Pages
-1. Carica `index.html` nella root del repository (il file, non lo zip).
+1. Carica `index.html` nella root del repository (il file, non lo zip). Dalla fase 50 carica accanto anche `manifest.webmanifest`, `sw.js` e le 4 icone PNG (senza questi file l’app funziona, ma non si installa e non si apre offline).
 2. Settings → Pages → Deploy from a branch → main → / (root).
 
 ## Accesso e cloud (Firebase)
@@ -553,7 +582,7 @@ Calcolato dalla scheda più recente di ogni atleta (data di cambio scheda, o 6 s
 - **Esci** (menu Backup): «Esci» tiene la copia sul dispositivo; «Esci e cancella da questo dispositivo» è per un computer o telefono non tuo.
 - Se Firebase non è raggiungibile (niente internet, oppure sito aperto dal file sul computer) puoi continuare con i dati salvati sul dispositivo: le modifiche vengono inviate al cloud al prossimo accesso.
 - Le **foto dei documenti** restano solo sul dispositivo in cui le hai caricate.
-- Il link per l’atleta (`#a=…`) non chiede l’accesso: legge dal cloud solo `link/<codice>` (la sua scheda) e scrive solo nei suoi documenti `link/<codice>/r/log` (carichi), `r/fb` (fastidi), `r/rt` (prontezza), `r/ax` (attività) e `r/nq` (questionario alimentare). Non può elencare gli altri link né leggere `users`. Il vecchio link «fotografia» (`#s=…`) non usa il cloud.
+- Il link per l’atleta (`#a=…`) non chiede l’accesso: legge dal cloud solo `link/<codice>` (la sua scheda) e scrive solo nei suoi documenti `link/<codice>/r/log` (carichi), `r/fb` (fastidi), `r/rt` (prontezza), `r/ax` (attività), `r/nq` (questionario alimentare) e `r/bw` (peso e misure, fase 50). Non può elencare gli altri link né leggere `users`. Il vecchio link «fotografia» (`#s=…`) non usa il cloud.
 - Regole di Firestore da tenere pubblicate (**aggiornate in fase 21**: senza il blocco `link` il link dell’atleta resta «fotografia» e i carichi non arrivano; senza il blocco `shared` i gruppi non si condividono). Firebase → Firestore Database → Regole → incolla → Pubblica:
 ```
 rules_version = '2';
