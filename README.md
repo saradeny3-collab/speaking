@@ -3,6 +3,21 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense) (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
+## Fase 55: cardio integrativo per gli sport da combattimento, su richiesta dell’atleta (nuovo)
+Vale con il programma settimana per settimana della fase 54 (split «Sport da combattimento», «Judo agonistico», «Judo: 12 settimane verso la gara»).
+- **Generatore**, riquadro dello sport da combattimento → **«🫀 Cardio integrativo»**: spunta «L’atleta chiede di integrare la scheda con il cardio». Si indicano solo i **giorni disponibili** (Lun–Dom, predefiniti tutti) e, se si vuole, il **mezzo** (automatico, corsa, bici / cyclette, air bike, vogatore, ellittica, nuoto, corda). La scelta si ricorda per l’atleta.
+- **Tipo di lavoro dalla fase di ogni settimana** (dispense combattimento, judo agonistico, judo 12 settimane, 20/10, corsa):
+  - preparatorio generale: aerobico lungo in zona 2 (45′, dispensa judo) e intervalli aerobici 1′/1′ (principianti: fartlek leggero); terza uscita rigenerante solo con test cardio scarsi o calo di peso per la categoria;
+  - preparatorio speciale: intermittente 30/15 con serie da 4′ (la durata dell’incontro; principianti 30″/30″) e zona 2;
+  - peaking: ritmo gara a tempo di round (judo 4′, BJJ/MMA/sambo 5′, karate/taekwondo 2′, altri 3′; 20″ forte / 10″ attivo) e rigenerante;
+  - settimana della gara: una sola attivazione leggera di 20′, non negli ultimi 3 giorni; zero lattato.
+- **Giorni scelti dal sistema** tra quelli disponibili: il lavoro intenso mai nello stesso giorno né la vigilia di randori, sparring o gara e lontano dalle sedute di forza; la zona 2 nei giorni liberi o lontano dalla lezione; nel giorno dei pesi sempre dopo. Se non c’è un giorno adatto la settimana lo segnala.
+- **Durata dal sistema**: livello (principiante −20%, avanzato +10%), +10′ di zona 2 con un calo di peso per la categoria, −40% nelle settimane di scarico; una uscita in meno con 5 o più allenamenti di sport o carico alto. PAR-Q con un «Sì» o Over 55: niente sprint massimali (3′ moderati / 2′ lenti). Fastidio o infortunio a caviglia, ginocchio o anca: niente corsa né corda (bici, ellittica o nuoto). A casa niente air bike.
+- Ogni uscita: giorno e data, lavoro, mezzo, durata, intensità con la **FC di Karvonen**, «come si fa» e «quando».
+- **Dove si vede**: riepilogo della settimana 1 nel generatore, tabella «🫀 Cardio integrativo della settimana» in ogni settimana del programma (generatore, scheda salvata, stampa e PDF), riquadro riassuntivo nella scheda salvata, logica di lavoro, righe nell’Excel e nel CSV, **link dell’atleta** («🫀 Il tuo cardio della settimana» per la settimana scelta).
+- **Editor**, menu «Settimana»: spunta del cardio, mezzo, e per ogni uscita giorno, lavoro, mezzo, durata, intensità e descrizione; «+ Aggiungi uscita», «×», «↻ Ricalcola il cardio di tutte le settimane».
+- Dati: nella scheda `cdi` (on, mz, gd) e in ogni settimana `pw.wk[].cd` (g, dt, k, t, mz, dur, int, pr, q) e `cdn`; nel cliente `cdi`. Regole di Firestore invariate. Protocolli, durate e regole dei giorni sono indicativi e vanno validati dal Personal Trainer.
+
 ## Fase 54: sport da combattimento, programma settimana per settimana fino alla gara (nuovo)
 Vale con gli split **«Sport da combattimento: preparazione atletica in palestra»**, **«Judo agonistico»** e **«Judo: 12 settimane verso la gara»**.
 - **Fase della preparazione automatica**: il menu «Fase della preparazione» sparisce; il sistema calcola la fase di **ogni settimana** dalle settimane che mancano alla gara e mostra la sequenza (es. «Settimane 1–6: preparatorio generale · 7–10: speciale · 11–12: peaking · 13: fight week»).
