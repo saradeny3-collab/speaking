@@ -3,6 +3,31 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense, Cestino) (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
+## Fase 60: dispensa «Allenamento al femminile» (nuovo)
+Da guida-allenamento-femminile.pdf. **Dispense → «Allenamento al femminile»**: fisiologia, ciclo, glutei, perimenopausa, nutrizione, 13 fonti, esercizi in libreria (filtro Sport «Femminile»).
+
+**Generatore → Impostazione: spunta «♀ Segui la dispensa «Allenamento al femminile»»** (non compare se nell’anamnesi il sesso è Uomo). Spenta: non cambia nulla. Si ricorda per l’atleta.
+- **Esercizi**: in ogni seduta con le gambe un esercizio per vettore (hip thrust o simile · stacco rumeno, squat, Bulgarian · abduzioni), se compatibile con il profilo; attivazione con miniband. Complementari con recuperi di 45–90 s.
+- **Focus glutei** (attivo con la spunta), **P.H.A.** (parte bassa e alta alternate), **Ritenzione / cellulite** (P.H.A. e 12′ di camminata inclinata a fine seduta).
+- **Ciclo naturale**: dal primo giorno dell’ultimo ciclo e dalla durata l’app stima le fasi. Scheda di 4 settimane con lo scarico vicino a fine luteale (il macrociclo e le dispense degli sport restano prioritari). Settimana luteale: −35% di serie. Luteale e mestruale: RIR 2–3 e carichi fermi. Tabella nella scheda salvata, riquadro nel link dell’atleta.
+- **Perimenopausa o menopausa**: fondamentali ad almeno il 70% 1RM, esclusi principianti, PAR-Q con un «Sì», ipertensione, scarico e adattamento.
+- **Dispense degli sport e Over 55–70**: il loro programma resta prioritario; con la gara le serie non si riducono per il ciclo.
+- **Editor → Impostazioni della scheda**: si aggiornano spunta e data del ciclo; gli esercizi si rifanno dal generatore.
+- Il RIR 0–1 della fase tardo-follicolare resta agli isolamenti; sui fondamentali vale il margine della scheda (fase 59).
+
+Dati: `fem` (on, cy, d, l, gl, pha, ed) nel cliente e nella scheda; la data del ciclo non va nel link, in stampa né nel PDF. Regole di Firestore invariate. Valori indicativi, da validare dal Personal Trainer.
+
+## Fase 59: carico auto-adattivo dal RIR (nuovo)
+Nel link dell’atleta, dopo il ✓ di ogni serie: «Quante ripetizioni potevi fare ancora?» (0–5+), facoltativo. L’app confronta il RIR reale con quello della scheda (dal carico target, altrimenti 10 − RPE).
+- **Carico leggero** (almeno 2 ripetizioni sopra il RIR previsto): serie successiva +2,5%, +5% da 3 in su. Se il passo minimo dell’attrezzo supera il 5% consiglia più ripetizioni; con le ripetizioni già al massimo usa il passo minimo, fino al 10%.
+- **Cedimento prematuro** (RIR 0 con margine previsto) su fondamentali e multiarticolari: serie successiva circa −5%, −10% con margine previsto di 3 o più o sotto il minimo di ripetizioni. I kg più alti già scritti nelle serie da fare si abbassano da soli. Negli isolamenti il carico resta.
+- I kg proposti compaiono in trasparenza nelle serie da fare; ✓ li conferma.
+- **Settimana seguente**: il «prossimo carico» tiene conto del RIR (leggero → sale; cedimento → resta o scende, anche se il range è chiuso). Senza RIR vale il doppio progressivo di prima.
+- **Niente aumenti dal RIR** in scarico, nella settimana della gara, in attesa del parere medico; Over 55 sempre il gradino più basso (+2,5%, arrotondato al passo dell’attrezzo). Nessun consiglio sugli esercizi con un fastidio segnalato.
+- **PT**: nei «Carichi segnati dall’atleta» la tabella «🎚 RIR previsto e reale» con esito e prossimo microciclo; il RIR esce anche in Excel e CSV.
+
+Dati: campo `ri` nelle serie di `r/log`. Regole di Firestore invariate. Soglie indicative, da validare dal Personal Trainer.
+
 ## Fase 58: programmazione dinamica, macrociclo → mesociclo → microciclo (nuovo)
 **🧭 Programmazione** (dettaglio atleta), tre livelli in una finestra:
 1. **Macrociclo** di 6, 9 o 12 mesi: periodi preparatorio, agonistico e transitorio, divisi in mesocicli con un focus (adattamento anatomico, ipertrofia, forza massima, peaking, scarico). La proposta parte dalla data della gara; senza gara ipertrofia e forza si alternano; per i principianti niente forza massima. Periodo, focus e settimane si modificano; «⚡ Genera» apre il generatore su quel mesociclo.
