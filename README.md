@@ -3,11 +3,31 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense, Cestino) (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
+## Fase 58: programmazione dinamica, macrociclo → mesociclo → microciclo (nuovo)
+**🧭 Programmazione** (dettaglio atleta), tre livelli in una finestra:
+1. **Macrociclo** di 6, 9 o 12 mesi: periodi preparatorio, agonistico e transitorio, divisi in mesocicli con un focus (adattamento anatomico, ipertrofia, forza massima, peaking, scarico). La proposta parte dalla data della gara; senza gara ipertrofia e forza si alternano; per i principianti niente forza massima. Periodo, focus e settimane si modificano; «⚡ Genera» apre il generatore su quel mesociclo.
+2. **Mesociclo in corso**: scheda attiva, focus, settimana, scarichi, rivalutazione, 1RM stimato settimana per settimana.
+3. **Microciclo**: la settimana (carico o scarico), le sedute, le serie per muscolo e l’avviso per i muscoli allenati meno di 2 volte.
+
+Con un piano salvato il generatore usa il mesociclo in corso (precede la fase stagionale; le dispense degli sport e Over 55–70 restano prioritarie).
+- **Volume per livello** nel generatore e nel rinnovo (sostituisce 10–20 per tutti): principiante 10–12 serie a settimana, intermedio 12–16, avanzato 16–20; muscoli prioritari fino a 4 in più. Colonna «Obiettivo» nella tabella del volume. Le serie non aumentano con PAR-Q «Sì», carico extra alto, adattamento, peaking, scarico o una sola seduta.
+- **1RM dinamico**: il generatore usa il 1RM del diario (Epley, ultimi 60 giorni, scarichi esclusi) se supera il test o se il test ha più di 8 settimane.
+- **RIR**: in ipertrofia isolamenti a RIR 0–1, fondamentali e multiarticolari a RIR 1–2.
+- **📉 Stallo**: 1RM piatto per 3 settimane → avviso nella scheda salvata e semaforo giallo; un pulsante propone le varianti dello stesso schema motorio nell’editor.
+- **🩹 Routine correttiva**: con un fastidio, le sostituzioni e il rinnovo aggiungono al riscaldamento 1–2 esercizi per la zona.
+- **Rivalutazione**: ogni 12 settimane anche con 1–2 sedute a settimana (Over 55 al massimo 8).
+- **Correzione**: con una fase del macrociclo attiva il generatore non preferisce più le macchine ai pesi liberi (resta per Over 55 e fragili).
+
+Dati: nel cliente `prg` (da, m, bl); nella scheda `foc`. Regole di Firestore invariate. Valori indicativi, da validare dal Personal Trainer.
+
+## Fase 57: niente numeri accanto alle voci (nuovo)
+I numeri restano solo nello **«Stato atleti»** della colonna a sinistra. Sono tolti da: menu (Atleti, Cruscotto atleti, Cestino), Pagina iniziale (Atleti, Sport da combattimento, «N atleti in archivio», Cestino) e pagina Atleti (filtri di stato, «N clienti», titoli dei riquadri Scadenze e Fastidi, Backup → Cestino). Dati e regole di Firestore invariati.
+
 ## Fase 56: dispensa unica «Sport da combattimento», Cestino nel menu, date viola, scheda test tra le sedute singole, cardio integrativo a giornate (nuovo)
 **📚 Dispensa unica «Sport da combattimento».** Nella pagina Dispense le schede «Judo agonistico», «Judo 12 settimane», «Judo 20/10» e «Sport da combattimento» sono riunite in un’unica dispensa **«Sport da combattimento»** in 4 parti (1 · Repertorio esercizi, valutazione e periodizzazione agonistica · 2 · Judo agonistico · 3 · Judo: stagione e 12 settimane · 4 · Metodo 20/10 con i 40 circuiti e il timer), con l’indice delle parti in alto e l’elenco unico degli esercizi in libreria. I collegamenti alle vecchie schede aprono la parte giusta.
 - **Generatore**: per ogni sport da combattimento (judo, BJJ, lotta, sambo, MMA, pugilato, kickboxing, muay thai, karate, taekwondo) le sedute vengono dalla parte dello split scelto, ma esercizi, dosaggi e circuiti 20/10 si scelgono da tutte le parti insieme: un atleta di BJJ o di pugilato ha a disposizione anche gli esercizi delle parti judo, un judoka quelli del repertorio combattimento. Restano fuori gli esercizi sul tatami e, per gli sport di colpo, quelli con il judogi o le tecniche di presa del judo. La logica di lavoro lo scrive.
 
-**🗑 Cestino nel menu a sinistra**, sotto «Dispense», con il numero degli elementi (solo per il PT). Apre la stessa finestra di prima (ripristina, elimina definitivamente, svuota).
+**🗑 Cestino nel menu a sinistra**, sotto «Dispense» (solo per il PT). Apre la stessa finestra di prima (ripristina, elimina definitivamente, svuota).
 
 **Date nei riquadri viola** (elenco «Schede allenamento» dell’atleta):
 - **Scheda con data di inizio**: a destra il riquadro viola con la data di inizio (es. «Inizio 11 dic 26»). Diventa **«● In corso»** solo quando l’atleta segna i primi carichi dal link (l’app lo controlla dal cloud aprendo l’elenco, la scheda o il cruscotto e ricorda la data di avvio). Un clic sul riquadro: «▶ Segna come iniziata» (per chi si allena in presenza, senza link) e «✓ Termina la scheda…». Se la data del cambio scheda passa senza che sia iniziata resta «Scaduta». Nello storico lo stato è «Inizio …».
@@ -104,7 +124,7 @@ Dati: nel gruppo `disc`; nei test del gruppo i nuovi campi (`aslrd`, `aslrs`, `s
 ## Fase 50: Cestino, prossimo carico, peso e misure, report mensile, app installabile (nuovo)
 **🗑 Cestino (30 giorni)**
 - Schede, sedute singole, piani alimentari e atleti eliminati non spariscono subito: vanno nel Cestino e si ripristinano per 30 giorni, poi vengono cancellati definitivamente (anche dal cloud e i link).
-- Dopo ogni eliminazione compare un avviso con **«↺ Annulla»**. Il Cestino si apre da Pagina iniziale → Backup → «🗑 Cestino» e dal pulsante «🗑 Cestino · N elementi» sotto i pulsanti grandi (c’è solo quando non è vuoto).
+- Dopo ogni eliminazione compare un avviso con **«↺ Annulla»**. Il Cestino si apre da Pagina iniziale → Backup → «🗑 Cestino» e dal pulsante «🗑 Cestino · elementi ripristinabili» sotto i pulsanti grandi (c’è solo quando non è vuoto).
 - Per ogni elemento: tipo, atleta, data dell’eliminazione e giorni rimasti; «↺ Ripristina», «Elimina definitivamente», «Svuota il Cestino».
 - Finché una scheda o un piano è nel Cestino il link dell’atleta è disattivato (i carichi segnati restano); con il ripristino torna attivo. Un atleta torna con anamnesi, test, schede e piani.
 - Dati: schede nel Cestino in «schede» con `uid: '__del'` (`duid`, `dts`, `daoff`; `dgr` per le schede di un atleta eliminato); atleta eliminato come record `dk: 'u'` con la copia in `ud`; piani in `u.ntr`. Cloud, dispositivo e backup come sempre.
@@ -132,14 +152,14 @@ Dati: nel gruppo `disc`; nei test del gruppo i nuovi campi (`aslrd`, `aslrs`, `s
 
 ## Pagina iniziale (nuovo)
 All’apertura l’app mostra la **Pagina iniziale**: area a destra nera come la colonna di sinistra, con pulsanti viola grandi:
-- **Atleti** (con il numero): un clic apre la tendina con l’elenco in ordine di cognome e le etichette di scadenza; un clic sul nome apre l’atleta. Con più di 6 atleti c’è la ricerca. In fondo «Apri la pagina Atleti completa» (filtri, stato, scadenze, elimina).
+- **Atleti**: un clic apre la tendina con l’elenco in ordine di cognome e le etichette di scadenza; un clic sul nome apre l’atleta. Con più di 6 atleti c’è la ricerca. In fondo «Apri la pagina Atleti completa» (filtri, stato, scadenze, elimina).
 - **Nuovo cliente**: apre l’anamnesi.
 - **Elenco atleti ▾**: PDF, Excel, CSV.
 - **Backup ▾** (solo per il PT): esporta, importa, carica nel cloud, esci.
-- **Sport da combattimento** (con il numero degli atleti che hanno uno sport da combattimento nel campo gara): un clic apre la tendina con questi atleti e il loro stato («test da inviare», «in attesa dei test», «test del … · scheda da fare», «scheda in corso»); un clic sul nome apre la Scheda test. In fondo «+ Nuovo atleta» (anamnesi → scheda test → scheda) e «📖 Dispensa «Sport da combattimento»» (fase 53).
+- **Sport da combattimento**: un clic apre la tendina con gli atleti che hanno uno sport da combattimento nel campo gara e il loro stato («test da inviare», «in attesa dei test», «test del … · scheda da fare», «scheda in corso»); un clic sul nome apre la Scheda test. In fondo «+ Nuovo atleta» (anamnesi → scheda test → scheda) e «📖 Dispensa «Sport da combattimento»» (fase 53).
 - **Yanagi Academy** è nella colonna di sinistra, sotto «Atleti», con lo stemma in bianco e nero (fase 53); nella barra in basso del telefono non c’è.
 Nel menu la voce «Pagina iniziale» (su smartphone «Inizio») riporta qui; «Atleti» apre la pagina completa degli atleti.
-Il numero sul pulsante **Atleti**, il conteggio «N atleti in archivio» e l’elenco della tendina si aggiornano appena gli atleti sono caricati dal dispositivo e dal cloud (prima della correzione restavano a 0 fino al cambio di pagina) e anche quando torni sull’app dopo almeno un minuto.
+L’elenco della tendina si aggiorna appena gli atleti sono caricati dal dispositivo e dal cloud e anche quando torni sull’app dopo almeno un minuto.
 
 ## Nuovo cliente: anamnesi
 «+ Nuovo Cliente» apre la pagina «Anamnesi, obiettivi e stile di vita»: dati anagrafici e misure (data di nascita ed età calcolata, sesso, FC a riposo, peso, altezza, livello, circonferenze, certificato medico con data di scadenza, con BMI e rapporti vita/fianchi e vita/altezza calcolati), PAR-Q a 7 domande, stato di salute con **infortuni e traumi** (zona, lato, stato, «fermo fino al»), **condizioni frequenti** della dispensa Over 55–70, obiettivi a scelta multipla, gara o sport obiettivo, sport extra settimanali e **cardio** (vedi sotto) con stima del carico, gruppi muscolari prioritari e preferenza di split (la decisione finale spetta al Personal Trainer). Dal dettaglio atleta il pulsante «Anamnesi» riapre il modulo per modificarlo.
@@ -455,7 +475,7 @@ Pulsante **Allenamento di gruppo o squadre** nella Pagina iniziale → tendina �
 I gruppi (con gare, atleti, cinture, infortuni del gruppo, test, materiale e maestro) sono salvati nel cloud (`users/<UID>/gruppi`), sul dispositivo e nel backup JSON. I gruppi creati prima continuano a funzionare: la vecchia gara diventa la gara A e le sedute già modificate restano come erano. Contenuti, dosaggi, minuti, coefficienti di carico e riferimenti dei test sono indicativi e vanno adattati dal tecnico.
 
 ## Cruscotto atleti: semafori, scadenzario, template e macrociclo annuale (nuovo)
-Voce **Cruscotto atleti** nel menu, sotto «Atleti» (su smartphone «Cruscotto»; il numero rosso sono gli atleti in rosso). Quattro sezioni:
+Voce **Cruscotto atleti** nel menu, sotto «Atleti» (su smartphone «Cruscotto»). Quattro sezioni:
 
 **🚦 Semafori atleti** (risk management):
 - 🔴 **Rosso**: scheda scaduta, certificato medico o abbonamento scaduti, «fermo fino al» superato (verifica infortunio), rivalutazione non fatta, oppure **nessun feedback da oltre 7 giorni**. Il feedback sono i carichi o le segnalazioni dal link dell’atleta (letti dal cloud, «↻ Aggiorna») oppure «Check-in fatto oggi». Con la spunta «Si allena in presenza» il feedback non conta.
