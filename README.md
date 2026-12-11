@@ -3,6 +3,14 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense, Cestino) (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
+## Fase 62: icona nella schermata Home dell’atleta senza credenziali (correzione)
+Su iPhone alcune icone aggiunte da Safari («Condividi → Aggiungi alla schermata Home») aprivano la pagina di accesso del PT invece della scheda: Safari usava il manifest generico (`manifest.webmanifest`, che punta alla pagina iniziale) e l’app sulla schermata Home di iPhone non vede la memoria di Safari, quindi il codice della scheda andava perso.
+- **Link dell’atleta su iPhone e iPad** (`#a=` e `#s=`): la pagina non dichiara il manifest, così Safari salva l’indirizzo completo con il codice e l’icona riapre sempre la scheda, il piano o la scheda test.
+- **Android**: il manifest con l’indirizzo del link è pronto dal primo istante (prima si creava solo a scheda caricata).
+- **Pagina di accesso**: pulsante «🏋️ Sei un atleta? Apri la tua scheda senza password». L’atleta incolla il link ricevuto dal PT, la scheda si apre e l’app lo ricorda: le volte dopo l’icona si apre direttamente sulla scheda.
+- Chi ha già un’icona che apre la pagina di accesso: o la elimina e la riaggiunge da Safari dal link, o tocca il pulsante e incolla il link una volta.
+Dati e regole di Firestore invariati.
+
 ## Fase 61: timer sulla schermata di blocco, esercizi a tempo (nuovo)
 Nel link dell’atleta.
 - **Recupero dopo il ✓**: il timer resta visibile anche con il telefono bloccato (iPhone: riquadro «In riproduzione» della schermata di blocco; Android: notifica multimediale), con nome dell’esercizio, serie successiva e barra del tempo che scorre. **3 bip negli ultimi 3 secondi** e un tono più lungo alla fine, anche a schermo spento. Dalla schermata di blocco: pausa = stop, avanti = +15 s.
