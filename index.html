@@ -249,8 +249,8 @@ body.athm .side,body.athm .tabbar{display:none!important}body.athm main{width:10
 .avg{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.avg>summary{cursor:pointer;font-weight:700;color:var(--t-pur);font-size:14px}.avgd{font-size:13.5px}.avgd p{margin:6px 0}
 .avact{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}.avact .btn{flex:1 1 200px}.avft{font-size:12.5px;color:var(--muted);margin-top:18px}
 .avt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;align-items:center;background:#0b0b0b;color:#fff;border-radius:99px;padding:8px 10px 8px 18px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:calc(100% - 20px)}
-.avt b{font-size:22px;font-variant-numeric:tabular-nums;min-width:56px}.avt button{white-space:nowrap;font:inherit;font-weight:700;border:0;border-radius:99px;padding:8px 12px;background:#2a2a2a;color:#fff;cursor:pointer}.avt.end{background:#2e9b55}.avt[hidden]{display:none}
-@media print{.avt,.avact,.avtabs{display:none!important}}
+.avt b{font-size:22px;font-variant-numeric:tabular-nums;min-width:56px}.avt button{white-space:nowrap;font:inherit;font-weight:700;border:0;border-radius:99px;padding:8px 12px;background:#2a2a2a;color:#fff;cursor:pointer}.avt.end{background:#2e9b55}.avt.prep{background:#7a5a00}.avt.go{background:#4B0082}.avt>span{line-height:1.15;min-width:0;max-width:44vw}.avt small{display:block;font-size:11px;opacity:.85;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.avtm{margin:8px 0 6px;padding:10px;border:1px dashed var(--brand);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.avtm>span{font-weight:700;width:100%}.avtmm{display:flex;gap:6px;width:100%}.avtmm button{flex:1;white-space:nowrap;font-size:14px}.avtmc{display:flex;gap:6px;align-items:center}.avtmm button,.avtmc button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 10px;cursor:pointer}.avtmm button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}.avtmc b{font-size:20px;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}.avtmc[hidden]{display:none}.avtm .btn{margin-left:auto}.avlk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0 0}.avlk input{margin-top:3px}.avs.tfl{outline:2px solid #2e9b55;border-radius:8px}body.athm .atv{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.avt[hidden]{display:none}
+@media print{.avt,.avact,.avtabs,.avtm,.avlk{display:none!important}}
 .atv .ptx{display:none!important}
 .avfb{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 0;background:var(--surface)}.avfb.on{border-color:var(--line);border-left:4px solid #d62828;background:var(--t-red-bg)}.avfbh{font-weight:800;color:var(--t-red);margin-bottom:4px}.avfb ul{margin:0 0 6px;padding-left:18px}.avfb li{margin:4px 0}.avfb li .btn{margin-left:6px;padding:3px 10px;font-size:12px}.avfb p{margin:4px 0 8px;font-size:13.5px}
 .avsafe{border:1px solid var(--line);border-left:4px solid #4B0082;background:var(--t-pur-bg);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}.avsafe .avg{margin-top:6px}.avcaut{border-left:4px solid #c2410c;background:var(--t-amb-bg);color:var(--t-amb);border-radius:8px;padding:6px 10px;margin:8px 0;font-size:13.5px}
@@ -7873,7 +7873,7 @@ async function athleteLive(tok){
   AV.tok=tok;AV.live=true;document.title=AV.n+' · S.peaking';pwaAthleteManifest();
   var sv=null;try{sv=JSON.parse(localStorage.getItem(avKey())||'null')}catch(e){}
   AVL=avMerge(remote,sv&&sv.l);AVLP=remote?JSON.stringify(remote):'';
-  var lf=null;try{lf=JSON.parse(localStorage.getItem(avFbKey())||'null')}catch(e){}AVF=avFbMerge(rfb,lf);AVFP=rfb?JSON.stringify(rfb):'';AVS={day:sv&&sv.s?Math.min(sv.s.day||0,Math.max(0,AV.D.length-1)):0,wk:avNowWk()};
+  var lf=null;try{lf=JSON.parse(localStorage.getItem(avFbKey())||'null')}catch(e){}AVF=avFbMerge(rfb,lf);AVFP=rfb?JSON.stringify(rfb):'';AVS={day:sv&&sv.s?Math.min(sv.s.day||0,Math.max(0,AV.D.length-1)):0,wk:avNowWk(),tm:sv&&sv.s&&sv.s.tm||{}};
   AVNT=off?'Senza connessione: vedi l’ultima versione scaricata della scheda. I carichi che segni arrivano al tuo PT quando riapri il link con internet.':'';
   bwaInit(tok,rbw);avRtInit(rrt);avAxInit(rax);avRender();
   var pend=false;try{pend=!!localStorage.getItem('spk_alp_'+tok)}catch(e){}
@@ -7899,7 +7899,7 @@ async function athleteMode(){
      '</div><p class="status" style="font-size:12px;margin-top:10px">Dettaglio per il PT: '+esc(em)+' · lunghezza '+location.hash.length+'</p></div>';return}
   document.title=AV.n+' · S.peaking';
   var sv=null;try{sv=JSON.parse(localStorage.getItem(avKey())||'null')}catch(e){}
-  AVL=sv&&sv.l||{};AVS={day:sv&&sv.s?Math.min(sv.s.day||0,AV.D.length-1):0,wk:avNowWk()};
+  AVL=sv&&sv.l||{};AVS={day:sv&&sv.s?Math.min(sv.s.day||0,AV.D.length-1):0,wk:avNowWk(),tm:sv&&sv.s&&sv.s.tm||{}};
   try{AVF=JSON.parse(localStorage.getItem(avFbKey())||'[]')||[]}catch(e){AVF=[]}
   avRtInit(null);avAxInit(null);avRender();
 }
@@ -7931,26 +7931,97 @@ function avRender(){
        '<input class="avrp'+(pr?' pv':'')+'" inputmode="numeric" placeholder="'+esc(pr||tr)+'" aria-label="Ripetizioni serie '+(s+1)+(pr?', la volta scorsa '+esc(pr):'')+'" value="'+esc(x.rp||'')+'">'+
        '<button class="avok" data-avok aria-pressed="'+!!x.ok+'" aria-label="Serie '+(s+1)+' fatta">✓</button></div><div class="avrq" hidden></div>'}
     return '<div class="avc'+(done>=n?' fin':'')+'" data-j="'+j+'"'+(avSafeCard(ex,d,cx)?' data-safe="1"':'')+'><div class="avn">'+(g?'<i class="dc">SS '+String.fromCharCode(64+(+g))+'</i> ':'')+esc(e[0])+'<span class="avcnt">'+done+'/'+n+'</span></div>'+
-     '<div class="avp">'+(e[1]!==''?'<span><b>'+esc(e[1])+'</b> serie'+(n<avNum(e[1])?' <i class="avrc">'+(dw.indexOf(wk)>-1?'scarico '+n:'questa settimana '+n)+'</i>':'')+'</span>':'')+(e[2]!==''?'<span><b>'+esc(e[2])+'</b> rip.</span>':'')+(e[5]!==''?'<span>Rec. <b>'+esc(e[5])+' s</b></span>':'')+'</div>'+
+     '<div class="avp">'+(e[1]!==''?'<span><b>'+esc(e[1])+'</b> serie'+(n<avNum(e[1])?' <i class="avrc">'+(dw.indexOf(wk)>-1?'scarico '+n:'questa settimana '+n)+'</i>':'')+'</span>':'')+(e[2]!==''?'<span><b>'+esc(e[2])+'</b> rip.</span>':'')+(e[5]!==''?'<span>Rec. <b>'+esc(e[5])+' s</b></span>':'')+'</div>'+avTmBox(e,k)+
      avSafeCard(ex,d,cx)+(e[4]?'<div class="avtg">Carico: '+esc(e[4])+'</div>':'')+(e[6]?'<p class="avnt">'+esc(e[6])+'</p>':'')+
      (g&&d[1][j+1]&&d[1][j+1][8]===g?'<p class="avss">Superserie: passa subito all’esercizio successivo, recupera dopo.</p>':'')+
      nxBox(e,k,wk,dw,ex,avSafeCard(ex,d,cx))+(pv?'<p class="avpvn">In trasparenza i kg e le ripetizioni della settimana '+pv.w+(dw.indexOf(pv.w)>-1?' (scarico)':'')+(AV.d?', dal '+fdate(addDays(AV.d,(pv.w-1)*7)).slice(0,5):'')+'. Scrivi sopra quelli di oggi; con ✓ su una serie vuota restano gli stessi kg.</p>':'')+
-     '<div class="avsh"><span>Serie</span><span>Kg</span><span>Ripetizioni</span><span>Fatta</span></div>'+rows+
+     '<div class="avsh"><span>Serie</span><span>Kg</span><span>'+(avTmSec(e)!=null||avTmName(e[0])?'Rip. o secondi':'Ripetizioni')+'</span><span>Fatta</span></div>'+rows+
      (ex?'<details class="avg"><summary>Come si esegue</summary><div class="avgd">'+legendBody(ex)+'</div></details>':'')+'<button type="button" class="avfbx" data-avfbx="'+esc(e[0])+'">🩹 Fastidio o dolore in questo esercizio?</button></div>'}).join('')||'<p class="status">Nessun esercizio in questa seduta.</p>';
   h+=avWuList(AV.C,AV.ct,AV.cm?'🏃 Cardio di fine seduta':'🧘 Defaticamento')+wcrBox('av')+
    bwaBox()+avAxBox()+avGxBox()+(AV.live?pwaBox():'')+'<div class="avact"><button class="btn pri" data-act="avsend">Invia i risultati al PT</button><button class="btn" data-act="avcopy">Copia i risultati</button></div><p class="status" id="avst" role="status"></p>'+
    '<details class="glw"><summary>📖 Glossario dei termini tecnici</summary>'+glossHtml()+'</details>'+
    '<p class="avft">Scheda preparata dal tuo Personal Trainer il '+fdate(AV.t)+'. '+(AV.live?'Serie e kg che segni arrivano al tuo PT (serve internet) e restano anche su questo telefono. Questo link apre solo la tua scheda: non condividerlo.':'Serie e kg che segni restano solo su questo telefono.')+' Per ritrovarla: aggiungi la pagina alla schermata Home (iPhone: Condividi → Aggiungi alla schermata Home; Android: ⋮ → Aggiungi a schermata Home). Apri il link in Safari o Chrome, non dentro WhatsApp o Telegram, così i dati non si perdono.</p></div>'+
+   '<label class="avlk"><input type="checkbox" id="avlk"'+(ltOn()?' checked':'')+'><span><b>🔒 Timer anche con lo schermo bloccato</b><br>Il recupero e i timer degli esercizi a tempo restano sulla schermata di blocco, con 3 bip negli ultimi 3 secondi. Tieni il volume alto. Se ascolti musica, il timer la mette in pausa: in quel caso togli la spunta (il timer resta a schermo acceso).</span></label>'+
    '<div class="avt" id="avt" hidden><span>Recupero</span><b>0:00</b><button data-act="avt15">+15 s</button><button data-act="avtx">Stop</button></div>';
   gid('main').innerHTML=h;[].forEach.call(document.querySelectorAll('.avc[data-j]'),rirCard);
 }
 function avBeep(){try{if(!AVAC)return;var o=AVAC.createOscillator(),g=AVAC.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(AVAC.destination);o.start();o.stop(AVAC.currentTime+.35)}catch(e){}}
-function avTimer(sec){
-  var bar=gid('avt');if(!bar)return;clearInterval(AVT&&AVT.iv);AVT={end:Date.now()+sec*1000};bar.hidden=false;bar.classList.remove('end');bar.querySelector('span').textContent='Recupero';
-  var tick=function(){var l=Math.max(0,Math.ceil((AVT.end-Date.now())/1000));bar.querySelector('b').textContent=Math.floor(l/60)+':'+('0'+l%60).slice(-2);
-    if(l<=0){clearInterval(AVT.iv);bar.classList.add('end');bar.querySelector('span').textContent='Recupero finito: prossima serie';try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}avBeep()}};
-  tick();AVT.iv=setInterval(tick,250);
+// ---- Fase 61: timer sulla schermata di blocco (Media Session + audio generato) ----
+// Il browser sospende JavaScript a schermo bloccato: il timer suona da un file audio creato al momento
+// (silenzio + bip), che il telefono continua a riprodurre. La Media Session mostra nome e barra del tempo
+// sulla schermata di blocco (iPhone: «In riproduzione»; Android: notifica multimediale).
+var LT={a:null,u:null};
+function ltOn(){try{return localStorage.getItem('sp_lt')!=='0'}catch(e){return true}}
+function ltWav(tot,mk){var sr=8000,n=Math.ceil(tot*sr),b=new ArrayBuffer(44+n),v=new DataView(b),w=function(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+  var u=new Uint8Array(b,44);u.fill(128);
+  (mk||[]).forEach(function(m){var s0=Math.floor(m.t*sr),len=Math.floor(m.d*sr),f=2*Math.PI*m.f/sr;if(s0<0)return;for(var i=0;i<len&&s0+i<n;i++){var e=Math.min(1,i/60,(len-i)/60);u[s0+i]=128+Math.round(m.v*e*Math.sin(f*i))}});
+  return new Blob([b],{type:'audio/wav'})}
+function ltEnd(mk,t){mk.push({t:t-3,f:880,d:.16,v:95},{t:t-2,f:880,d:.16,v:95},{t:t-1,f:880,d:.16,v:95},{t:t,f:1320,d:.75,v:115});return mk}
+function ltRestWav(n){return ltWav(n+.9,ltEnd([],n).filter(function(m){return m.t>=0}))}
+function ltExWav(lead,n,sw){var mk=[{t:lead-3,f:660,d:.14,v:85},{t:lead-2,f:660,d:.14,v:85},{t:lead-1,f:660,d:.14,v:85},{t:lead,f:1320,d:.4,v:110}];
+  if(sw){for(var x=30;x<600;x+=30)mk.push({t:lead+x,f:x%60?660:990,d:.12,v:x%60?60:85});return ltWav(lead+600,mk)}
+  return ltWav(lead+n+.9,ltEnd(mk,lead+n).filter(function(m){return m.t>=lead}))}
+function ltMeta(ti,ar){try{if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:ti,artist:ar||'',album:'S.peaking',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'},{src:'icon-192.png',sizes:'192x192',type:'image/png'}]});navigator.mediaSession.playbackState='playing'}catch(e){}}
+function ltPos(){try{var a=LT.a;if(a&&navigator.mediaSession&&navigator.mediaSession.setPositionState&&isFinite(a.duration)&&a.duration>0)navigator.mediaSession.setPositionState({duration:a.duration,playbackRate:1,position:Math.min(a.currentTime,a.duration)})}catch(e){}}
+function ltPlay(blob,ti,ar){if(!ltOn())return false;
+  try{var a=LT.a;if(!a){a=LT.a=new Audio();a.setAttribute('playsinline','');a.preload='auto';a.addEventListener('loadedmetadata',ltPos);a.addEventListener('playing',ltPos);
+      if('mediaSession' in navigator){var h=function(k,f){try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}};
+        h('pause',function(){avTStop()});h('stop',function(){avTStop()});h('play',function(){if(LT.a&&LT.a.src&&AVT)LT.a.play().catch(function(){})});
+        h('seekforward',function(){avT15()});h('nexttrack',function(){avT15()});h('seekbackward',null);h('previoustrack',null);h('seekto',null)}}
+    var old=LT.u;LT.u=URL.createObjectURL(blob);a.src=LT.u;if(old)setTimeout(function(){URL.revokeObjectURL(old)},2000);
+    ltMeta(ti,ar);var p=a.play();if(p&&p.catch)p.catch(function(){LT.ok=false});LT.ok=true;return true}catch(e){LT.ok=false;return false}}
+function ltStop(){try{if(LT.a){LT.a.pause();LT.a.removeAttribute('src');LT.a.load()}if(navigator.mediaSession){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(e){}LT.ok=false}
+function ltTitle(ti,ar){try{if(LT.ok&&navigator.mediaSession&&navigator.mediaSession.metadata){var m=navigator.mediaSession.metadata;if(m.title!==ti){m.title=ti;if(ar!=null)m.artist=ar}ltPos()}}catch(e){}}
+function avBeep(f,d){try{if(!AVAC)return;if(AVAC.state==='suspended')AVAC.resume();var o=AVAC.createOscillator(),g=AVAC.createGain();o.frequency.value=f||880;g.gain.value=.15;o.connect(g);g.connect(AVAC.destination);o.start();o.stop(AVAC.currentTime+(d||.35))}catch(e){}}
+function avTL(sp,a,b){sp.innerHTML=esc(a)+(b?'<small>'+esc(String(b).slice(0,34))+'</small>':'')}
+function avMs(l){l=Math.max(0,l);return Math.floor(l/60)+':'+('0'+l%60).slice(-2)}
+// Esercizi a tempo: secondi dalle ripetizioni («30 s», «30-45 s», «1 min», «45"», «1'30"») o dal nome (plank, tenute isometriche…)
+function avTmSec(e){var r=String(e&&e[2]||'').toLowerCase().replace(/,/g,'.');var m=r.match(/(\d+)\s*['′]\s*(\d+)\s*(?:"|″|'')/);if(m)return +m[1]*60+(+m[2]);
+  m=r.match(/(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?\s*(min|minuti|minuto|['′])(?![a-z])/);if(m)return Math.round(+(m[2]||m[1])*60);
+  m=r.match(/(\d+)(?:\s*[-–]\s*(\d+))?\s*(s|sec|secondi|"|″|'')(?![a-z])/);if(m)return +(m[2]||m[1]);return null}
+function avTmName(n){return /plank|hollow|isometr|tenuta|wall sit|sedia al muro|dead hang|appes|l-sit|superman hold|ponte glutei isom|copenhagen/i.test(String(n||''))}
+function avTmBox(e,k){var sec=avTmSec(e);if(sec==null&&!avTmName(e[0]))return '';if(sec!=null&&sec>900)return '';
+  var tm=(AVS.tm=AVS.tm||{}),c=tm[k]||{m:'cd',s:sec||30};
+  return '<div class="avtm" data-k="'+esc(k)+'"><span>⏱ Esercizio a tempo</span><div class="avtmm" role="group" aria-label="Tipo di timer"><button type="button" data-avtm="cd" aria-pressed="'+(c.m!=='sw')+'">Conto alla rovescia</button><button type="button" data-avtm="sw" aria-pressed="'+(c.m==='sw')+'">Cronometro</button></div>'+
+    '<div class="avtmc"'+(c.m==='sw'?' hidden':'')+'><button type="button" data-avtmd="-5" aria-label="5 secondi in meno">−5 s</button><b>'+avMs(c.s)+'</b><button type="button" data-avtmd="5" aria-label="5 secondi in più">+5 s</button></div>'+
+    '<button type="button" class="btn pri sm" data-avtmgo>▶ Avvia</button></div>'}
+// Barra del timer: k = 'rest' (recupero dopo ✓), 'cd' (conto alla rovescia), 'sw' (cronometro). 5 s per mettersi in posizione negli esercizi.
+function avTBar(btns){var bar=gid('avt');bar.innerHTML='<span>Recupero</span><b>0:00</b>'+btns;bar.hidden=false;bar.setAttribute('data-on','1');return bar}
+function avTimer(sec,o){
+  o=o||{};var bar=gid('avt');if(!bar)return;clearInterval(AVT&&AVT.iv);var now=Date.now(),L=o.k&&o.k!=='rest'?5:0;
+  AVT={k:o.k||'rest',n:o.n||'',key:o.key||'',sec:sec,t0:now+L*1000,end:now+(L+sec)*1000,lb:-1,done:false};
+  AVT.btn=AVT.k==='sw'?'<button data-act="avtx">Stop e segna</button>':'<button data-act="avt15">+15 s</button><button data-act="avtx">Stop</button>';avTBar(AVT.btn);
+  bar.className='avt'+(L?' prep':'');AVT.cls=bar.className;
+  if(o.audio!==false){var ar=(AVT.n?AVT.n+' · ':'')+'S.peaking';
+    if(AVT.k==='rest')ltPlay(ltRestWav(sec),'Recupero '+avMs(sec),ar);
+    else ltPlay(ltExWav(L,sec,AVT.k==='sw'),'Preparati: '+(AVT.n||'esercizio a tempo'),AVT.k==='sw'?'Cronometro · bip ogni 30 s':'Conto alla rovescia '+avMs(sec))}
+  var tick=function(){if(!AVT)return;bar=gid('avt');if(!bar)return;if(bar.getAttribute('data-on')!=='1'){avTBar(AVT.btn);bar.className=AVT.cls}AVT.cls=bar.className;var t=Date.now(),sp=bar.querySelector('span'),bb=bar.querySelector('b');
+    if(t<AVT.t0){var p=Math.ceil((AVT.t0-t)/1000);avTL(sp,'Preparati',AVT.n);bb.textContent=avMs(p);ltTitle('Preparati: '+p);
+      if(!LT.ok&&p<=3&&p!==AVT.lb){AVT.lb=p;avBeep(660,.14)}return}
+    if(bar.classList.contains('prep')){bar.classList.remove('prep');if(AVT.k!=='rest')bar.classList.add('go');if(!LT.ok){avBeep(1320,.4)}try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}}
+    if(AVT.k==='sw'){var el=Math.floor((t-AVT.t0)/1000);avTL(sp,'Cronometro',AVT.n);bb.textContent=avMs(el);ltTitle('⏱ '+avMs(el)+' · '+(AVT.n||'Cronometro'));return}
+    var l=Math.max(0,Math.ceil((AVT.end-t)/1000));bb.textContent=avMs(l);
+    if(!AVT.done){if(AVT.k==='rest')avTL(sp,'Recupero',AVT.n);else avTL(sp,'Conto alla rovescia',AVT.n)}
+    ltTitle((AVT.k==='rest'?'Recupero ':'⏱ ')+avMs(l)+(AVT.k==='rest'?'':' · '+AVT.n));
+    if(!LT.ok&&l>0&&l<=3&&l!==AVT.lb){AVT.lb=l;avBeep(880,.16)}
+    if(l<=0&&!AVT.done){AVT.done=true;clearInterval(AVT.iv);bar.classList.remove('go');bar.classList.add('end');
+      if(AVT.k==='rest'){avTL(sp,'Recupero finito','prossima serie');ltTitle('Recupero finito: prossima serie')}
+      else{avFillSec(AVT.key,AVT.sec);avTL(sp,'Tempo!',AVT.sec+' s segnati · tocca ✓');ltTitle('Tempo! Tocca ✓ sulla serie')}
+      try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}if(!LT.ok)avBeep(1320,.7);
+      setTimeout(function(){if(AVT&&AVT.done&&LT.a&&LT.a.ended)ltStop()},1500)}};
+  AVT.tick=tick;tick();AVT.iv=setInterval(tick,250);
 }
+function avT15(){if(!AVT||AVT.k==='sw')return;var now=Date.now();if(now<AVT.t0){AVT.t0+=15000;AVT.end+=15000;return avTimer(Math.round((AVT.end-AVT.t0)/1000),{k:AVT.k,n:AVT.n,key:AVT.key})}
+  var rem=Math.max(0,Math.ceil((AVT.end-now)/1000))+15,o={k:AVT.k,n:AVT.n,key:AVT.key,audio:false},sec0=AVT.sec;
+  clearInterval(AVT.iv);avTimer(rem,o);AVT.t0=now;AVT.end=now+rem*1000;if(AVT.k!=='rest')AVT.sec=sec0+15;gid('avt').classList.remove('prep');gid('avt').classList.toggle('go',AVT.k!=='rest');
+  ltPlay(ltRestWav(rem),(AVT.k==='rest'?'Recupero ':'⏱ ')+avMs(rem),(AVT.n?AVT.n+' · ':'')+'S.peaking')}
+function avTStop(){if(!AVT){ltStop();return}clearInterval(AVT.iv);var t=Date.now();
+  if(!AVT.done&&AVT.k!=='rest'&&t>=AVT.t0){var el=AVT.k==='sw'?Math.floor((t-AVT.t0)/1000):Math.round((Math.min(t,AVT.end)-AVT.t0)/1000);if(el>0)avFillSec(AVT.key,el)}
+  ltStop();AVT=null;var b=gid('avt');if(b)b.hidden=true}
+function avFillSec(key,sec){var R=document.querySelectorAll('.avs'),r=null;for(var i=0;i<R.length;i++)if(R[i].getAttribute('data-k')===key&&!R[i].classList.contains('ok')){r=R[i];break}
+  if(!r)return;r.querySelector('.avrp').value=String(sec);avUpd(r);r.classList.add('tfl');setTimeout(function(){r.classList.remove('tfl')},4000);try{r.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&AVT&&AVT.tick)AVT.tick()});
 function avResults(){
   var di=AVS.day,d=avD()[di]||avD()[0]||['',[]],wk=AVS.wk,lg=AVL[wk]||{},L=[];
   L.push('S.peaking — '+AV.n+(AV.a?' · '+AV.a:''));L.push('Settimana '+wk+(avDlws().indexOf(wk)>-1?' (scarico)':'')+' · '+(d[0]||'Seduta '+(di+1)));
@@ -7964,7 +8035,7 @@ function avUpd(r){var k=r.getAttribute('data-k'),s=+r.getAttribute('data-s'),lg=
   if(!a[s].ok)r.setAttribute('data-ri','');var ri=r.getAttribute('data-ri');if(ri!==''&&ri!=null)a[s].ri=+ri;avSave();
   var c=r.closest('.avc'),L=c.querySelectorAll('.avs'),n=c.querySelectorAll('.avs.ok').length;c.querySelector('.avcnt').textContent=n+'/'+L.length;c.classList.toggle('fin',n>=L.length);rirCard(c)}
 document.addEventListener('input',function(e){if(!AV)return;var r=e.target.closest&&e.target.closest('.avs');if(r)avUpd(r)});
-document.addEventListener('change',function(e){if(!AV)return;if(e.target.id==='avwk'){AVS.wk=+e.target.value;avSave();avRender()}});
+document.addEventListener('change',function(e){if(!AV)return;if(e.target.id==='avlk'){try{localStorage.setItem('sp_lt',e.target.checked?'1':'0')}catch(x){}if(!e.target.checked)ltStop();return}if(e.target.id==='avwk'){AVS.wk=+e.target.value;avSave();avRender()}});
 document.addEventListener('click',function(e){
   if(!AV)return;var t=e.target;
   var d=t.closest('[data-avd]');if(d){AVS.day=+d.getAttribute('data-avd');avSave();avRender();window.scrollTo(0,0);return}
@@ -7973,8 +8044,15 @@ document.addEventListener('click',function(e){
     if(on&&!r.querySelector('.avkg').value&&r.getAttribute('data-pkg'))r.querySelector('.avkg').value=r.getAttribute('data-pkg');
     avUpd(r);
     if(on){try{AVAC=AVAC||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}var rc=parseInt(r.getAttribute('data-rec'),10),c=r.closest('.avc');
-      var ss=c.querySelector('.avss');if(rc>0&&!ss)avTimer(rc)}
+      var ss=c.querySelector('.avss');if(rc>0&&!ss){var sn=c.querySelectorAll('.avs.ok').length,tn=c.querySelectorAll('.avs').length;avTimer(rc,{k:'rest',n:(c.querySelector('.avn').firstChild&&c.querySelector('.avn').childNodes.length?String(c.querySelector('.avn').textContent).replace(/\d+\/\d+$/,'').replace(/^SS [A-Z]\s*/,'').trim():'')+(sn<tn?' · poi serie '+(sn+1):' · esercizio finito')})}}
     return}
+  var tmb=t.closest('[data-avtm],[data-avtmd],[data-avtmgo]');if(tmb){var bx=tmb.closest('.avtm'),kk=bx.getAttribute('data-k'),TM=(AVS.tm=AVS.tm||{});
+    var e0=null;try{var dd=avD()[AVS.day]||['',[]];dd[1].forEach(function(e){if(AVS.day+'|'+e[0]===kk)e0=e})}catch(x){}
+    var cfg=TM[kk]||(TM[kk]={m:'cd',s:avTmSec(e0)||30});
+    if(tmb.hasAttribute('data-avtm')){cfg.m=tmb.getAttribute('data-avtm');[].forEach.call(bx.querySelectorAll('[data-avtm]'),function(b){b.setAttribute('aria-pressed',String(b===tmb))});bx.querySelector('.avtmc').hidden=cfg.m==='sw';avSave();return}
+    if(tmb.hasAttribute('data-avtmd')){cfg.s=Math.max(5,Math.min(900,cfg.s+(+tmb.getAttribute('data-avtmd'))));bx.querySelector('.avtmc b').textContent=avMs(cfg.s);avSave();return}
+    try{AVAC=AVAC||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}
+    avTimer(cfg.m==='sw'?0:cfg.s,{k:cfg.m==='sw'?'sw':'cd',n:e0?e0[0]:'',key:kk});return}
   var fx=t.closest('[data-avfbx]');if(fx){avFbForm(fx.getAttribute('data-avfbx'));return}
   var fi=t.closest('[data-avfi]');if(fi){AVFI=+fi.getAttribute('data-avfi');[].forEach.call(document.querySelectorAll('[data-avfi]'),function(b){b.setAttribute('aria-pressed',String(b===fi))});
     st('avfst2',AVFI>=7?'Dolore forte: oggi niente esercizi che caricano la zona. Se è improvviso, non passa o peggiora, fermati e rivolgiti al medico.':'Se il dolore è forte, improvviso o non passa, fermati e rivolgiti al medico.');return}
@@ -7984,8 +8062,8 @@ document.addEventListener('click',function(e){
   if(k==='avfbsend'){avFbSend(a.getAttribute('data-ex')||'');return}
   if(k==='mclose'){closeModal();return}
   if(k==='avpdf'||k==='avxls'){avFile(k==='avpdf');return}
-  if(k==='avt15'&&AVT){AVT.end=Math.max(AVT.end,Date.now())+15000;clearInterval(AVT.iv);avTimer(Math.ceil((AVT.end-Date.now())/1000))}
-  else if(k==='avtx'){clearInterval(AVT&&AVT.iv);gid('avt').hidden=true}
+  if(k==='avt15'&&AVT){avT15()}
+  else if(k==='avtx'){avTStop()}
   else if(k==='avsend'){var txt=avResults();if(navigator.share)navigator.share({title:AV.n,text:txt}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
   else if(k==='avcopy'){var tx=avResults();(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){st('avst','Risultati copiati: incollali nella chat con il tuo PT.')},function(){st('avst',tx)})}
 });

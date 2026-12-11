@@ -3,6 +3,13 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense, Cestino) (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
+## Fase 61: timer sulla schermata di blocco, esercizi a tempo (nuovo)
+Nel link dell’atleta.
+- **Recupero dopo il ✓**: il timer resta visibile anche con il telefono bloccato (iPhone: riquadro «In riproduzione» della schermata di blocco; Android: notifica multimediale), con nome dell’esercizio, serie successiva e barra del tempo che scorre. **3 bip negli ultimi 3 secondi** e un tono più lungo alla fine, anche a schermo spento. Dalla schermata di blocco: pausa = stop, avanti = +15 s.
+- **Esercizi a tempo** (ripetizioni in secondi o minuti, es. «30 s», «30–45 s», «1 min», oppure plank, hollow hold, tenute isometriche, wall sit, dead hang): riquadro «⏱ Esercizio a tempo» con **Conto alla rovescia** (durata dalla scheda, regolabile a passi di 5 s, ricordata sul telefono) o **Cronometro** (bip leggero ogni 30 s). Dopo «▶ Avvia» ci sono 5 s per mettersi in posizione, con 3 bip e il «via»; il conto alla rovescia ha i 3 bip finali. A fine tempo (o con «Stop e segna» nel cronometro) i secondi vanno nella prima serie non fatta: l’atleta tocca ✓ e parte il recupero.
+- **Spunta «🔒 Timer anche con lo schermo bloccato»** in fondo alla pagina (attiva di default): il timer usa un audio creato sul telefono, quindi mette in pausa la musica; spegnendola il timer resta solo a schermo acceso, come prima.
+- Tecnica: file WAV generato al momento (silenzio + bip) e Media Session API; il browser sospende JavaScript a schermo bloccato, l’audio no. Serve il volume alto; su iPhone con l’app installata dalla schermata Home o in Safari. Dati: `AVS.tm` (scelta del timer per esercizio) sul telefono. Regole di Firestore invariate.
+
 ## Fase 60: dispensa «Allenamento al femminile» (nuovo)
 Da guida-allenamento-femminile.pdf. **Dispense → «Allenamento al femminile»**: fisiologia, ciclo, glutei, perimenopausa, nutrizione, 13 fonti, esercizi in libreria (filtro Sport «Femminile»).
 
