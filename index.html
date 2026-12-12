@@ -2040,7 +2040,7 @@ function renderSchede(){
   var u=find(suid); if(!u){suid=null;renderSchede();return}
   m.innerHTML='<button class="back" data-act="sback">← Clienti</button><div class="uh"><div><h2>'+esc(u.n+' '+u.c)+'</h2><p class="sub" id="sccount"></p></div><div class="uact">'+
    '<button class="ab pri" data-act="sadd" aria-label="Crea scheda"><span class="i">+</span><span class="t">Crea</span></button>'+
-   '<button class="ab" data-act="ssnew" data-uid="'+esc(u.id)+'" aria-label="Seduta singola"><span class="i">📅</span><span class="t">Seduta singola</span></button>'+
+   '<button class="ab" data-act="ssnew" data-uid="'+esc(u.id)+'" aria-label="Seduta singola"><span class="i">📅</span><span class="t">Seduta singola</span></button><button class="ab" data-act="cynew" data-uid="'+esc(u.id)+'" aria-label="Ciclo di sedute a date"><span class="i">🗓</span><span class="t">Ciclo di sedute</span></button>'+
    '<button class="ab" id="sbdel" data-act="sdel" aria-label="Elimina schede"><span class="i">−</span><span class="t">Elimina</span></button></div></div>'+
    '<div id="sdbar"></div><div id="slist"></div>'+
    '<div class="trend"><h3>Andamento esercizi</h3><input class="search" id="esearch" type="search" placeholder="Cerca un esercizio…" value="'+esc(eq)+'" style="margin-bottom:8px"><div class="chips" id="echips"></div><div id="echart"></div></div>';
@@ -2060,9 +2060,9 @@ function listSchede(){
   document.getElementById('sbdel').classList.toggle('danger',sdm);
   var LA=L.filter(function(x){return !x.term&&!x.sing}),LS=L.filter(function(x){return x.sing}),LT=L.filter(function(x){return x.term&&!x.sing}),L0=LA[0];
   if(TB&&!sdm)LS=[TB].concat(LS);
-  document.getElementById('slist').innerHTML=L.length||TB?LA.concat(LS,LT).map(function(x,i){if(x.tbr)return (x===LS[0]?'<h3 class="arch">📅 Sedute singole ('+LS.length+')</h3>':'')+x.h;var z=scStato(x);
-    if(x.sing)return (x===LS[0]?'<h3 class="arch">📅 Sedute singole ('+LS.length+')</h3>':'')+'<div class="urow ssrow'+(ssel[x.id]?' sel':'')+'" data-srow="'+esc(x.id)+'" style="cursor:pointer">'+(sdm?'<input type="checkbox"'+(ssel[x.id]?' checked':'')+' aria-label="Seleziona">':'')+
-     '<div class="cells two"><b>'+esc(x.nome)+(sdm?'':' <button type="button" class="scren" data-act="scren" data-id="'+esc(x.id)+'" title="Rinomina" aria-label="Rinomina la seduta '+esc(x.nome)+'">✏</button> <button type="button" class="scren" data-act="sdel1" data-id="'+esc(x.id)+'" title="Elimina" aria-label="Elimina la seduta '+esc(x.nome)+'">🗑</button>')+'</b><span>'+fdate(x.data)+' · '+esc(SSAP[(x.ss||{}).appr]||'Seduta singola')+' · '+x.es.length+(x.es.length===1?' esercizio':' esercizi')+(x.dur?' · '+x.dur+' min':'')+'</span></div>'+(sdm?'':'<span class="dtw"><span class="tdone tbtn sstag">📅 '+(ago(x.data)>0?'Svolta':'In programma')+'</span>'+dBox(x.data,ago(x.data)>0?'Svolta':'Il')+'</span>')+'</div>';
+  document.getElementById('slist').innerHTML=L.length||TB?LA.concat(LS,LT).map(function(x,i){if(x.tbr)return (x===LS[0]?'<h3 class="arch">📅 Sedute singole'+(LS.some(function(y){return y.ss&&y.ss.cy})?' e cicli di sedute':'')+' ('+LS.length+')</h3>':'')+x.h;var z=scStato(x);
+    if(x.sing)return (x===LS[0]?'<h3 class="arch">📅 Sedute singole'+(LS.some(function(y){return y.ss&&y.ss.cy})?' e cicli di sedute':'')+' ('+LS.length+')</h3>':'')+'<div class="urow ssrow'+(ssel[x.id]?' sel':'')+'" data-srow="'+esc(x.id)+'" style="cursor:pointer">'+(sdm?'<input type="checkbox"'+(ssel[x.id]?' checked':'')+' aria-label="Seleziona">':'')+
+     '<div class="cells two"><b>'+esc(x.nome)+(sdm?'':' <button type="button" class="scren" data-act="scren" data-id="'+esc(x.id)+'" title="Rinomina" aria-label="Rinomina la seduta '+esc(x.nome)+'">✏</button> <button type="button" class="scren" data-act="sdel1" data-id="'+esc(x.id)+'" title="Elimina" aria-label="Elimina la seduta '+esc(x.nome)+'">🗑</button>')+'</b><span>'+(x.ss&&x.ss.cy?(function(){var D=(x.cyd||[]).filter(Boolean).sort();return '🗓 '+(D.length||x.ss.cy.n)+' sedute dal '+fdate(D[0]||x.data)+' al '+fdate(D[D.length-1]||x.data)+' · '+esc(CYAP[x.ss.cy.ap]||'Ciclo di sedute')})():fdate(x.data)+' · '+esc(SSAP[(x.ss||{}).appr]||'Seduta singola')+' · '+x.es.length+(x.es.length===1?' esercizio':' esercizi'))+(x.dur?' · '+x.dur+' min':'')+'</span></div>'+(sdm?'':(function(){var cy=x.ss&&x.ss.cy,D=cy?(x.cyd||[]).filter(Boolean).sort():[],dl=D.length?D[D.length-1]:x.data,done=ago(dl)>0,run=cy&&!done&&ago(x.data)>=0;return '<span class="dtw"><span class="tdone tbtn sstag">'+(cy?'🗓 ':'📅 ')+(done?(cy?'Svolto':'Svolta'):run?'In corso':'In programma')+'</span>'+dBox(done&&cy?dl:x.data,done?(cy?'Fine':'Svolta'):cy&&run?'Fino al':'Il')+'</span>'})())+'</div>';
     return (x.term&&x===LT[0]?'<h3 class="arch">🗄 Archivio · schede terminate ('+LT.length+')</h3>':'')+'<div class="urow'+(ssel[x.id]?' sel':'')+(x.term?' term':'')+'" data-srow="'+esc(x.id)+'" style="cursor:pointer">'+(sdm?'<input type="checkbox"'+(ssel[x.id]?' checked':'')+' aria-label="Seleziona">':'')+
     '<div class="cells two"><b>'+esc(x.nome)+(x===L0?' <i class="dc">attuale</i>':'')+(sdm?'':' <button type="button" class="scren" data-act="scren" data-id="'+esc(x.id)+'" title="Rinomina" aria-label="Rinomina la scheda '+esc(x.nome)+'">✏</button> <button type="button" class="scren" data-act="sdel1" data-id="'+esc(x.id)+'" title="Elimina" aria-label="Elimina la scheda '+esc(x.nome)+'">🗑</button>')+'</b><span>'+(x.term?'<b class="stp">Svolta '+esc(z.p)+'</b>'+(x.fnt?' · '+esc(x.fnt):''):'Inizio '+fdate(x.data)+(x.cambio?' · cambio '+fdate(x.cambio):''))+' · '+x.es.length+(x.es.length===1?' esercizio':' esercizi')+'</span></div>'+(sdm?'':x.term?'<span class="tdone tbtn">✓ Terminata</span>':z.c==='wait'?dbMenu(x.data,'Inizio','<button type="button" data-act="scavv" data-id="'+esc(x.id)+'">▶ Segna come iniziata</button><small>Diventa «In corso» da sola quando l’atleta segna i primi carichi dal link. Usala per chi si allena con te in presenza.</small><button type="button" data-act="scterm" data-id="'+esc(x.id)+'">✓ Termina la scheda…</button>'):tmMenu(z.c==='exp'?'exp':'on',z.c==='exp'?'Scaduta':'In corso','<button type="button" data-act="scterm" data-id="'+esc(x.id)+'">✓ Termina la scheda…</button><small>Indichi l’ultimo giorno svolto e una nota.</small>'))+'</div>'}).join(''):'<div class="empty">Nessuna scheda. Creane una con +.</div>';
 }
@@ -5231,7 +5231,7 @@ function avCbBox(wk){if(!AV||!AV.WT)return '';var x=AV.WT[wk-1]||[],h='<div clas
 window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details.pww'),function(d){d.setAttribute('data-wo',d.open?'1':'');d.open=true})});
 window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details.pww'),function(d){if(d.getAttribute('data-wo')==='')d.open=false;d.removeAttribute('data-wo')})});
 // ---- editor: una settimana alla volta ----
-function edDaysOut(days){var o=days.map(function(d,j){return {t:(d.t||'').trim()||('Seduta '+(j+1)),es:d.es.filter(function(x){return x.n&&String(x.n).trim()}).map(function(x){return Object.assign({},x,{n:String(x.n).trim()})})}}).filter(function(d){return d.es.length});
+function edDaysOut(days){var o=days.map(function(d,j){var r={t:(d.t||'').trim()||('Seduta '+(j+1)),es:d.es.filter(function(x){return x.n&&String(x.n).trim()}).map(function(x){return Object.assign({},x,{n:String(x.n).trim()})})};if(d.dt)r.dt=d.dt;if(d.ph)r.ph=d.ph;return r}).filter(function(d){return d.es.length});
   o.forEach(function(d){var gn=0;d.es.forEach(function(x,i){if(x.lk&&i>0){if(!d.es[i-1].g)d.es[i-1].g=++gn;x.g=d.es[i-1].g}});d.es.forEach(function(x){delete x.lk;delete x.auto;delete x.af})});return o}
 function edWkSel(s){if(!s.pw||!s.pw.wk||!s.pw.wk.length)return '';
   return '<div class="edwk"><label class="fl">Settimana del programma (fino alla gara del '+fdate(s.gara)+')<select id="edwk">'+s.pw.wk.map(function(x,i){return '<option value="'+i+'"'+(i===(ED.wk||0)?' selected':'')+'>'+esc(cbWkLbl(x))+'</option>'}).join('')+'</select></label>'+
@@ -6121,7 +6121,135 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-act=
   if(a.getAttribute('data-act')==='ssgo'){ssGo(a.getAttribute('data-uid'));return}
   var uid=a.getAttribute('data-uid')||(cur==='ed'?ED.uid:cur==='schede'?suid:null);if(!uid)return;
   if(cur==='ed'||cur==='gen')guardGen(function(){ssModal(uid)});else ssModal(uid)});
-function ssBanner(s){if(!s||!s.ss)return '';var x=s.ss;return '<div class="info ssban">📅 <b>Seduta singola</b> del '+fdate(s.data)+' · '+esc(SSAP[x.appr]||'')+(x.appr==='rit'&&x.n?' · seduta n. '+x.n+' del rientro ('+SSPH[ssPh(x.n,x.fer)].t+')':'')+'. Non sostituisce la scheda in corso e non cambia scadenze e semafori.</div>'}
+function ssBanner(s){if(!s||!s.ss)return '';if(s.ss.cy)return cyBanner(s);var x=s.ss;return '<div class="info ssban">📅 <b>Seduta singola</b> del '+fdate(s.data)+' · '+esc(SSAP[x.appr]||'')+(x.appr==='rit'&&x.n?' · seduta n. '+x.n+' del rientro ('+SSPH[ssPh(x.n,x.fer)].t+')':'')+'. Non sostituisce la scheda in corso e non cambia scadenze e semafori.</div>'}
+// ---- Fase 65: ciclo di sedute a date precise, con progressione, poi la scheda completa sull’obiettivo ----
+// Un ciclo è una seduta singola (sing: 1) con più giornate: ogni giornata ha la sua data (dt) e la sua fase (ph).
+// Nella scheda: cyd = date delle giornate, nello stesso ordine; ss.cy = {ap, n, nx (inizio della scheda completa)}.
+// Non conta come scheda attiva: la scheda completa si prepara a parte dal generatore.
+var CYAP={avv:'Avvio del percorso (nuovo cliente o principiante)',rit:'Rientro dopo una lunga pausa',ob:'Già allenato: avvicinamento all’obiettivo'},CYAPS={avv:'avvio del percorso',rit:'rientro dopo una lunga pausa',ob:'avvicinamento all’obiettivo'};
+var CYWD=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+var CYPAT=[['F','Full Body in tutte le sedute'],['UL','Upper e Lower alternate'],['PPL','Push, Pull e Legs a rotazione'],['PPLG','Push + gambe e Pull + gambe alternate'],['man','Scelgo il tipo seduta per seduta']];
+var CYPATT={F:['F'],UL:['U','L'],PPL:['PU','PL','LG'],PPLG:['PUL','PLL']};
+var GCYS=null;
+function cyWd(d){var x=new Date(d+'T12:00:00Z');return isNaN(x)?-1:x.getUTCDay()}
+function cyDayLbl(d){var w=cyWd(d);return (w>-1?CYWD[w].toLowerCase()+' ':'')+fdate(d).slice(0,5)}
+// date delle sedute: dalla data di inizio, nei giorni della settimana scelti
+function cyDates(start,n,wd,from){var o=[],d=start||todayIso(),k=0;if(!wd.length)wd=[1,3,5];if(from)d=addDays(from,1);
+  while(o.length<n&&k<800){if(wd.indexOf(cyWd(d))>-1)o.push(d);d=addDays(d,1);k++}return o}
+// fase di ogni seduta: 1 adattamento, 2 progressione, 3 consolidamento, 4 ponte verso l’obiettivo
+function cyPh(i,N,ap,fer){
+  if(ap==='rit'){var b=Math.min(3,ssPh(i,fer)),q=N>=4?Math.max(1,Math.floor(N/4)):0;return q&&i>N-q?4:b}
+  if(ap==='ob')return Math.min(4,2+Math.floor((i-1)*3/N));
+  return Math.min(4,1+Math.floor((i-1)*4/N))}
+function cyObTxt(u){return (u&&u.ob&&u.ob.length?u.ob.join(', '):'obiettivo dell’anamnesi')}
+function cyP(ph,c,u){var P;
+  if(ph<4)P=Object.assign({},SSPH[ph]);
+  else{var ob=(u&&u.ob||[]).join(' ');
+    if(/Forza|Preparazione atletica/i.test(ob))P={s:3,s0:3,r:'8-10',rm:'6-8',rpe:'7–8',tg:'RIR 2 · carico che sale di seduta in seduta, tecnica sempre pulita',rec:90,max:8};
+    else if(/Ipertrofia/i.test(ob))P={s:3,s0:3,r:'10-12',rm:'8-10',rpe:'7–8',tg:'RIR 1–2 sui complementari, 2 sui fondamentali',rec:75,max:8};
+    else if(/Dimagrimento|Definizione/i.test(ob))P={s:3,s0:3,r:'12-15',rm:'10-12',rpe:'7',tg:'RIR 2 · recuperi brevi, ritmo continuo',rec:60,max:8};
+    else P={s:3,s0:3,r:'10-12',rm:'8-10',rpe:'7',tg:'RIR 2 · carico che sale se le ripetizioni escono facili',rec:75,max:8};
+    P.t='ponte verso l’obiettivo'}
+  if(c&&c.pq&&ph>=3){P.rpe='6–7';P.tg='RIR 3 · PAR-Q con un «Sì»: intensità moderata fino al parere del medico'}
+  if(c&&c.master&&/8/.test(P.rpe)){P.rpe='7';P.tg='RIR 2–3 · Over 55: mai a cedimento'}
+  return P}
+function cyPhTxt(P){return P.s0+(P.s0===P.s?'':'/'+P.s)+' serie, '+P.rm+(P.rm===P.r?'':' / '+P.r)+' rip., RPE '+P.rpe}
+// ---- finestra ----
+function cyModal(uid){var u=find(uid);if(!u)return;var opt=function(L,v){return L.map(function(x){return '<option value="'+esc(x[0])+'"'+(x[0]===v?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')};
+  var ap=u.ssap==='rit'?'rit':(schedeOf(u.id).length?'ob':'avv'),f=Math.max(1,Math.min(6,+u.sfr||3));
+  modal('<h3>🗓 Ciclo di sedute a date · '+esc(u.n+' '+u.c)+'</h3><p class="status" style="margin:0 0 10px">Scegli quante sedute e in quali date l’atleta le deve fare: l’app costruisce una progressione da una seduta all’altra (adattamento → progressione → consolidamento → ponte verso l’obiettivo). Poi la scheda completa sull’obiettivo si prepara a parte, dalla data che indichi qui sotto. Il ciclo non sostituisce la scheda in corso e non cambia scadenze e semafori.</p>'+
+   '<div class="fg"><label class="fl">Numero di sedute<input id="cy_n" type="number" min="1" max="24" step="1" inputmode="numeric" value="6"></label>'+
+   '<label class="fl">Prima seduta<input id="cy_s" type="date" value="'+todayIso()+'"></label>'+
+   '<label class="fl">Approccio<select id="cy_ap">'+opt(Object.keys(CYAP).map(function(k){return [k,CYAP[k]]}),ap)+'</select></label>'+
+   '<label class="fl cyrit">Fermo da<select id="cy_fer">'+opt(SSFER,u.ssfer||'6')+'</select></label>'+
+   '<label class="fl">Tipo delle sedute<select id="cy_pat">'+opt(CYPAT,'F')+'</select></label>'+
+   '<label class="fl">Durata complessiva (min)<input id="cy_dur" type="number" min="15" max="240" step="5" inputmode="numeric" value="'+esc(u.tdur||'')+'" placeholder="es. 60"></label></div>'+
+   '<div class="kick" style="margin:12px 0 6px">Giorni della settimana (per proporre le date)</div><div class="sstags">'+[1,2,3,4,5,6,0].map(function(w){return '<label class="nck"><input type="checkbox" class="cy_wd" value="'+w+'"'+((f>=4?[1,2,4,5]:f===2?[2,5]:[1,3,5]).indexOf(w)>-1?' checked':'')+'> '+CYWD[w]+'</label>'}).join('')+'</div>'+
+   '<div class="kick" style="margin:14px 0 6px">Le sedute · data, tipo e fase</div><p class="status" style="margin:0 0 6px">Ogni data si cambia a mano; le date si ricalcolano solo cambiando prima seduta o giorni.</p><div id="cyrows"></div><p class="status" id="cyhint" style="margin:6px 0 0"></p>'+
+   '<div class="kick" style="margin:14px 0 6px">Richieste del cliente</div><div class="sstags">'+SSTAG.map(function(x){return '<label class="nck"><input type="checkbox" class="cy_tag" value="'+x[0]+'"> '+esc(x[1])+'</label>'}).join('')+'</div>'+
+   '<div class="kick" style="margin:12px 0 6px">Muscoli da curare di più (facoltativo)</div><div class="sstags">'+SSFOC.map(function(m){return '<label class="nck"><input type="checkbox" class="cy_foc" value="'+m+'"> '+esc(m)+'</label>'}).join('')+'</div>'+
+   '<label class="fl full" style="margin-top:10px">Altre richieste o note (vanno nella logica di lavoro)<textarea id="cy_note" rows="2" placeholder="Es. può venire solo martedì e venerdì; vuole imparare i fondamentali prima della scheda"></textarea></label>'+
+   '<div class="keyd" style="margin-top:12px"><h4>Poi: la scheda completa sull’obiettivo</h4><div class="fg"><label class="fl">Inizio della scheda completa<input id="cy_nx" type="date"></label></div><p class="status" style="margin:6px 0 0">Obiettivo: <b>'+esc(cyObTxt(u))+'</b>. Dopo aver salvato il ciclo, «⚡ Prepara la scheda completa» apre il generatore con questa data di inizio.</p></div>'+
+   '<div class="status" id="cyst" role="status"></div><div class="mrow"><button data-act="mclose">Annulla</button><button class="pri" data-act="cygo" data-uid="'+esc(u.id)+'">⚡ Proponi il ciclo</button></div>');
+  cyFill('all')}
+function cyRowsRead(){return [].map.call(document.querySelectorAll('#cyrows .cyr'),function(r){return {d:r.querySelector('.cy_d').value,t:r.querySelector('.cy_t').value}})}
+function cyWdRead(){return [].map.call(document.querySelectorAll('.cy_wd:checked'),function(x){return +x.value})}
+function cyFill(mode){var box=gid('cyrows');if(!box)return;var n=Math.max(1,Math.min(24,+gid('cy_n').value||1)),R=cyRowsRead(),pat=gid('cy_pat').value,P=CYPATT[pat],wd=cyWdRead();
+  if(mode==='all'||mode==='dates'){var D=cyDates(gid('cy_s').value,n,wd);R=D.map(function(d,i){return {d:d,t:R[i]?R[i].t:''}})}
+  else if(mode==='n'){if(R.length>n)R=R.slice(0,n);else{var last=R.length?R[R.length-1].d:'',add=last?cyDates('',n-R.length,wd,last):cyDates(gid('cy_s').value,n,wd);add.forEach(function(d){R.push({d:d,t:''})})}}
+  R.forEach(function(r,i){if(P&&(mode==='all'||mode==='pat'||!r.t))r.t=P[i%P.length];else if(!r.t)r.t=R[i-1]?R[i-1].t:'F'});
+  box.innerHTML=R.map(function(r,i){return '<div class="cyr" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px"><span class="kick" style="min-width:74px">Seduta '+(i+1)+'</span><input class="cy_d" type="date" value="'+esc(r.d)+'" aria-label="Data della seduta '+(i+1)+'"><select class="cy_t" aria-label="Tipo della seduta '+(i+1)+'">'+CUSTT.map(function(t){return '<option value="'+t+'"'+(t===r.t?' selected':'')+'>'+esc(DTT[t])+'</option>'}).join('')+'</select><span class="status cy_ph" style="font-size:13px"></span></div>'}).join('');
+  cySync()}
+function cySync(){var box=gid('cyrows');if(!box)return;var ap=gid('cy_ap').value,fer=gid('cy_fer').value,R=cyRowsRead(),N=R.length,gb=document.querySelector('[data-act="cygo"]'),u=gb?find(gb.getAttribute('data-uid')):null,c=u?profile(u):null;
+  [].forEach.call(document.querySelectorAll('.cyrit'),function(e){e.hidden=ap!=='rit'});
+  var ord=R.map(function(r,i){return {i:i,d:r.d}}).sort(function(a,b){return String(a.d).localeCompare(String(b.d))||a.i-b.i}),pos={};ord.forEach(function(x,k){pos[x.i]=k+1});
+  [].forEach.call(box.querySelectorAll('.cyr'),function(r,i){var ph=cyPh(pos[i],N,ap,fer),P=cyP(ph,c,u);r.querySelector('.cy_ph').textContent=(R[i].d?cyDayLbl(R[i].d)+' · ':'')+'fase '+ph+' · '+(P.t||'')+' · '+cyPhTxt(P)});
+  var D=ord.map(function(x){return x.d}).filter(Boolean),h=[];
+  var OT=ord.filter(function(x){return x.d}).map(function(x){return R[x.i].t});
+  for(var k=1;k<D.length;k++){var g=Math.round((Date.parse(D[k])-Date.parse(D[k-1]))/864e5);if(g===0)h.push('due sedute il '+fdate(D[k]));else if(g===1&&(OT[k]===OT[k-1]||OT[k]==='F'||OT[k-1]==='F'))h.push('stessi muscoli in giorni consecutivi il '+fdate(D[k-1]).slice(0,5)+' e il '+fdate(D[k]).slice(0,5))}
+  if(R.some(function(r){return !r.d}))h.unshift('manca la data di qualche seduta');
+  var hi=gid('cyhint');if(hi)hi.textContent=D.length?'Dal '+fdate(D[0])+' al '+fdate(D[D.length-1])+' · '+N+(N===1?' seduta':' sedute')+(h.length?' · ⚠ '+h.join('; ')+' (meglio 48–72 ore tra due sedute che allenano gli stessi muscoli)':''):'';
+  var nx=gid('cy_nx');if(nx&&!nx.getAttribute('data-man')&&D.length)nx.value=addDays(D[D.length-1],2)}
+document.addEventListener('change',function(e){var t=e.target;if(!gid('cyrows'))return;
+  if(t.id==='cy_s'||t.classList.contains('cy_wd'))cyFill('dates');else if(t.id==='cy_n')cyFill('n');else if(t.id==='cy_pat')cyFill('pat');
+  else if(t.id==='cy_nx')t.setAttribute('data-man','1');
+  else if(t.id==='cy_ap'||t.id==='cy_fer'||t.classList.contains('cy_d')||t.classList.contains('cy_t')){if(t.classList.contains('cy_t')&&gid('cy_pat').value!=='man')gid('cy_pat').value='man';cySync()}});
+function cyRead(){var g=function(c){return [].map.call(document.querySelectorAll('.'+c+':checked'),function(x){return x.value})};
+  return {rows:cyRowsRead(),ap:gid('cy_ap').value,fer:gid('cy_fer').value,dur:+gid('cy_dur').value>=10?+gid('cy_dur').value:'',tags:g('cy_tag'),focus:g('cy_foc'),note:gid('cy_note').value.trim(),nx:gid('cy_nx').value}}
+function cyPresc(r,P,ph,rep){var R=exRole(r);
+  if(R==='main'||R==='acc'||R==='iso'){r.s=R==='main'?P.s0:P.s;r.r=(R==='main'?P.rm:P.r)+(/per lato/.test(String(r.r))?' per lato':'');r.rpe=P.rpe;r.tg=P.tg+(rep>1?' · +1 ripetizione o +2,5% rispetto alla seduta precedente uguale, se l’ultima serie è uscita facile':'');r.k='';r.rec=R==='main'?P.rec+15:P.rec}
+  else if(R==='core'){r.s=ph>=3?3:2;r.rpe=ph>=3?'6–7':'5–6';r.tg='Controllo, respirazione continua';if(/\d\s*s\b/.test(String(r.r)))r.r=(ph===1?'20-30 s':ph===2?'30 s':'30-40 s')+(/per lato/.test(String(r.r))?' per lato':'')}
+  r.af=null;r.lk=false;return r}
+function cyBuild(u,o){
+  var R=o.rows.map(function(r,i){return {d:r.d,t:r.t,i:i}}).sort(function(a,b){return String(a.d).localeCompare(String(b.d))||a.i-b.i}),N=R.length,base={},c=null,rit=o.ap==='rit';
+  var tags=o.tags.slice();if(o.ap!=='ob'&&tags.indexOf('noj')<0)tags.push('noj');
+  R.forEach(function(r){if(base[r.t])return;var B=ssBuild(u,{d:r.d,appr:rit?'rit':'req',t:r.t,dur:o.dur,fer:o.fer,n:3,tags:tags,focus:o.focus,note:''});base[r.t]={es:B.sc.days[0].es,cdc:B.sc.cdc};if(!c)c=B.c});
+  var cnt={},phs={},days=R.map(function(r,k){var ph=cyPh(k+1,N,o.ap,o.fer),P=cyP(ph,c,u),key=ph+'|'+r.t;cnt[key]=(cnt[key]||0)+1;(phs[ph]=phs[ph]||[]).push(k+1);
+    var es=JSON.parse(JSON.stringify(base[r.t].es)).filter(function(x){return x.n}).map(function(x){return cyPresc(x,P,ph,cnt[key])});
+    var mob=es.filter(function(x){return exRole(x)==='mob'}),oth=es.filter(function(x){return exRole(x)!=='mob'});if(oth.length>P.max)es=oth.slice(0,P.max).concat(mob);
+    return {t:(k+1)+' · '+cyDayLbl(r.d)+' · '+DTT[r.t],es:es.length?es:[{}],dt:r.d,ph:ph}});
+  var D=R.map(function(r){return r.d}),d0=D[0],d1=D[N-1],wks=Math.max(1,Math.ceil((Math.round((Date.parse(d1)-Date.parse(d0))/864e5)+1)/7)),fr=Math.max(1,Math.min(7,Math.round(N/wks)));
+  var wuL=autoWU(days,c),cdL=autoCD(days,c),cdc=base[R[0].t].cdc;
+  var L=['Ciclo di '+N+(N===1?' seduta':' sedute')+' a date precise, dal '+fdate(d0)+' al '+fdate(d1)+' ('+CYAPS[o.ap]+'): costruisce le basi con una progressione da una seduta all’altra; dopo l’ultima seduta parte la scheda completa sull’obiettivo ('+cyObTxt(u)+').'];
+  L.push('Calendario: '+days.map(function(d,k){return 'seduta '+(k+1)+' '+cyDayLbl(d.dt)+' '+DTT[R[k].t]+' (fase '+d.ph+')'}).join('; ')+'.');
+  L.push('Progressione: '+Object.keys(phs).map(function(p){var P=cyP(+p,c,u),s=phs[p];return (P.t||'')+' (sedute '+(s.length>1?s[0]+'–'+s[s.length-1]:s[0])+'): '+cyPhTxt(P)}).join(' → ')+'.');
+  L.push('Gli stessi esercizi restano per tutto il ciclo, così i carichi segnati si confrontano: quando una seduta si ripete nella stessa fase, +1 ripetizione o +2,5% del carico se l’ultima serie è uscita facile. Nelle prime sedute niente cedimento, macchine e movimenti guidati per primi, tecnica e respirazione (niente apnea).');
+  if(rit){var F=SSFER.filter(function(x){return x[0]===o.fer})[0];L.push('Rientro dopo una lunga pausa (fermo da '+(F?F[1].toLowerCase():'molto tempo')+'): le fasi seguono le regole del rientro (chi è fermo da oltre un anno resta una seduta in più per fase). L’indolenzimento dei primi giorni (DOMS) è normale: se è forte, la seduta dopo resta nella stessa fase.')}
+  L.push('Lasciare 48–72 ore tra due sedute che allenano gli stessi muscoli.');
+  if(o.nx)L.push('Dopo il ciclo: scheda completa sull’obiettivo dal '+fdate(o.nx)+' (Generatore; se mancano, prima i test funzionali).');
+  if(c&&c.pq)L.push('PAR-Q con almeno un «Sì»: prima di aumentare l’intensità serve il parere del medico.');
+  if(o.tags.length)L.push('Richieste del cliente: '+o.tags.map(function(k){return SSTAG.filter(function(x){return x[0]===k})[0][1].toLowerCase()}).join(', ')+'.');
+  if(o.focus.length)L.push('Muscoli da curare di più: '+o.focus.join(', ')+'.');
+  if(o.note)L.push('Note: '+o.note);
+  return {c:c,sc:{nome:'Ciclo di '+N+(N===1?' seduta':' sedute')+' · '+fdate(d0).slice(0,5)+'–'+fdate(d1).slice(0,5),data:d0,deload:'',dr:0,cambio:'',freq:fr,split:'Ciclo di sedute a date',logica:'• '+L.join('\n• '),wu:'',cd:'',wuL:wuL,cdL:cdL,days:days,luogo:u.luogo||'',heq:(u.heq||[]).slice(),car:[],dur:o.dur,cdm:cdc?'car':'',cdc:cdc,dim:null,
+    ss:{appr:rit?'rit':'req',fer:rit?o.fer:'',tags:o.tags,focus:o.focus,note:o.note,t:'cy',cy:{ap:o.ap,n:N,nx:o.nx||addDays(d1,2)}}}}}
+async function cyGo(uid){var u=find(uid);if(!u)return;var o=cyRead();
+  if(!o.rows.length){st('cyst','Indica almeno una seduta.');return}
+  if(o.rows.some(function(r){return !r.d})){st('cyst','Manca la data di qualche seduta.');return}
+  if(o.rows.some(function(r){return !DT[r.t]})){st('cyst','Scegli il tipo di ogni seduta.');return}
+  var last=o.rows.map(function(r){return r.d}).sort().pop();if(o.nx&&o.nx<=last){st('cyst','La scheda completa deve iniziare dopo l’ultima seduta del ciclo ('+fdate(last)+').');return}
+  var B=cyBuild(u,o);closeModal();
+  if(o.ap==='rit'&&(u.ssap!=='rit'||u.ssfer!==o.fer)){var nu=Object.assign({},u,{ssap:'rit',ssfer:o.fer});try{await Store.put('utenti',nu);var k=U.indexOf(u);if(k>-1)U[k]=nu}catch(e){}}
+  cur='ed';ED.uid=u.id;ED.sid=null;ED.day=0;ED.sg=null;ED.dirty=true;gctx=B.c;ED.sc=B.sc;render();window.scrollTo(0,0);
+  st('edstat','Ciclo di '+B.sc.days.length+' sedute proposto: ogni seduta è una scheda qui sopra, con la sua data. Controlla e premi «Salva scheda»; poi «⚡ Prepara la scheda completa».')}
+// banner del ciclo (scheda salvata ed editor)
+function cyBanner(s){var x=s.ss,C=x.cy,D=(s.days||[]).map(function(d){return d.dt}).filter(Boolean),d0=D.length?D.slice().sort()[0]:s.data,d1=D.length?D.slice().sort().pop():s.data,u=s.uid?find(s.uid):null;
+  return '<div class="info ssban">🗓 <b>Ciclo di '+(D.length||C.n)+' sedute a date</b> dal '+fdate(d0)+' al '+fdate(d1)+' · '+esc(CYAP[C.ap]||'')+'. Non sostituisce la scheda in corso e non cambia scadenze e semafori.'+
+   (D.length?'<br><span style="font-size:13px">'+(s.days||[]).map(function(d,k){return (k+1)+' · '+(d.dt?cyDayLbl(d.dt):'senza data')+(d.ph?' (fase '+d.ph+')':'')}).join(' · ')+'</span>':'')+
+   (s.id?'<span class="noprn" style="display:block;margin-top:8px"><button type="button" class="btn sm blk" data-act="cynext" data-id="'+esc(s.id)+'">⚡ Prepara la scheda completa'+(C.nx?' dal '+fdate(C.nx):'')+'</button> <span class="status">sull’obiettivo'+(u?': '+esc(cyObTxt(u)):'')+'</span></span>':'<span class="noprn status" style="display:block;margin-top:6px">Salva il ciclo: poi «⚡ Prepara la scheda completa» apre il generatore dalla data indicata.</span>')+'</div>'}
+function cyNext(id){var sc=findS(id);if(!sc||!sc.ss||!sc.ss.cy)return;var u=find(sc.uid);if(!u)return;
+  var D=(sc.cyd||[]).filter(Boolean).sort(),d1=D.length?D[D.length-1]:sc.data,nx=sc.ss.cy.nx&&sc.ss.cy.nx>d1?sc.ss.cy.nx:addDays(d1,2);
+  var go=function(){GCYS={uid:String(u.id),d:nx,sid:String(sc.id),n:D.length||sc.ss.cy.n,from:D[0]||sc.data,to:d1};suid=u.id;openGen()};
+  closeModal();if(cur==='ed'&&ED.dirty)guardGen(go);else go()}
+function gCyOn(u){return GCYS&&u&&String(GCYS.uid)===String(u.id)?GCYS:null}
+function gCyInfo(u){var G=gCyOn(u);return G?'<div class="info" style="margin:10px 0">🗓 Scheda completa dopo il <b>ciclo di '+G.n+' sedute</b> (dal '+fdate(G.from)+' al '+fdate(G.to)+'): inizio proposto il '+fdate(G.d)+', obiettivo <b>'+esc(cyObTxt(u))+'</b>. Se i test funzionali sono vecchi, conviene rifarli prima di salvare.</div>':''}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-act="cynew"],[data-act="cygo"],[data-act="cynext"]');if(!a)return;var k=a.getAttribute('data-act');
+  if(k==='cygo'){cyGo(a.getAttribute('data-uid'));return}
+  if(k==='cynext'){cyNext(a.getAttribute('data-id'));return}
+  var uid=a.getAttribute('data-uid')||(cur==='ed'?ED.uid:cur==='schede'||cur==='gen'?suid:null);if(!uid)return;
+  if(cur==='ed'||cur==='gen')guardGen(function(){cyModal(uid)});else cyModal(uid)});
+// link dell’atleta: seduta del ciclo da aprire (la prossima da fare) e carichi della seduta precedente uguale
+function avCyDay(){var C=AV&&AV.CY;if(!C||!C.length)return null;var t=todayIso();for(var i=0;i<C.length;i++)if(C[i]&&C[i]>=t)return i;return C.length-1}
 // ---- Tendina «Varia esercizio»: almeno 5 alternative dalla libreria per ogni esercizio della scheda ----
 var EQS={b:'bilanciere',d:'manubri',m:'macchina',c:'cavi',w:'corpo libero',k:'piccoli attrezzi'};
 function grpOf(e){return e.role==='main'||e.role==='acc'?'s':e.role}
@@ -6255,12 +6383,12 @@ function renderGen(){
   gctx=profile(u);var MG=macApply(u,gctx);gTouched=false;gDirty=false;GW={wu:[],cd:[],man:{},sig:{}};gLogBase='';
   GW.fem=femCan(u)?femNorm(u.fem,u):null;
   var uf=u.fin||{};GW.cdm=uf.cdm==='car'?'car':'';GW.cdc=uf.cdc?Object.assign({},uf.cdc):null;var dmo=u.dimo||{},dmOn=gctx.ob.indexOf('Dimagrimento')>-1||(gctx.mac&&gctx.mac.k==='pri')||!!(dimNutPlan(u,'')&&dimNutPlan(u,'').fase==='dim');GW.dim={on:dmOn,pa:u.peso||'',po:dmo.po||'',rt:dmo.rt||'',dd:dmo.dd&&dmo.dd>todayIso()?dmo.dd:''};
-  var td=gctx.mac&&!gctx.mac.trav&&gctx.mac.da>todayIso()?gctx.mac.da:todayIso(),names=EXDB.map(function(e){return e.n}),ps=pqState(u.pq),f=autoFreq(gctx),so=spOpts(gctx),sp=so.length?(GSPF&&so.indexOf(GSPF)>-1?GSPF:so[0]):splitFromPref(u.split,f);GSPF=null;if(SPSI[sp]==='judo12')f=autoFase12(gctx.garad)>=6?2:3;if(SPSI[sp]==='comb')f=(gctx.fase&&gctx.fase.sp==='comb'?gctx.fase.n:autoFase('comb',gctx.garad,''))===1&&!(+u.sfreq>=4||cbSum(u.cbs||[]).n>=4)?3:2;var cbm=isCbm(sp);if(cbm)GW.dim.on=false;GW.pw=null;var cbl0=typeof bwLast==='function'?bwLast(u):null,cbw0={pa:cbl0?cbl0.kg:(u.peso||''),pg:(u.cbw||{}).pg||'',cat:(u.cbw||{}).cat||''};
+  var td=gCyOn(u)?gCyOn(u).d:gctx.mac&&!gctx.mac.trav&&gctx.mac.da>todayIso()?gctx.mac.da:todayIso(),names=EXDB.map(function(e){return e.n}),ps=pqState(u.pq),f=autoFreq(gctx),so=spOpts(gctx),sp=so.length?(GSPF&&so.indexOf(GSPF)>-1?GSPF:so[0]):splitFromPref(u.split,f);GSPF=null;if(SPSI[sp]==='judo12')f=autoFase12(gctx.garad)>=6?2:3;if(SPSI[sp]==='comb')f=(gctx.fase&&gctx.fase.sp==='comb'?gctx.fase.n:autoFase('comb',gctx.garad,''))===1&&!(+u.sfreq>=4||cbSum(u.cbs||[]).n>=4)?3:2;var cbm=isCbm(sp);if(cbm)GW.dim.on=false;GW.pw=null;var cbl0=typeof bwLast==='function'?bwLast(u):null,cbw0={pa:cbl0?cbl0.kg:(u.peso||''),pg:(u.cbw||{}).pg||'',cat:(u.cbw||{}).cat||''};
   gCust=dayPlan(sp,f).days.map(function(d){return d.type});gSpPrev=sp;var kd=keyDates(td,gctx);
   var past=exNames(suid);Object.keys(past).forEach(function(k){if(!EXI[k])names.push(past[k])});
   document.getElementById('main').innerHTML=
    '<div class="ahead"><button class="back" data-act="gback">← Schede</button><div><div class="kick">Profilo atleta</div><h2 style="margin:0">'+esc(u.n+' '+u.c)+'</h2></div><span class="pqb '+ps+'">'+PQT[ps]+'</span><span class="sp"></span>'+steps('gen')+'</div>'+
-   '<div class="kick">Modulo 03 — Programmazione</div><h2 class="atitle">Nuova scheda di allenamento</h2>'+profSum(u,gctx)+
+   '<div class="kick">Modulo 03 — Programmazione</div><h2 class="atitle">Nuova scheda di allenamento</h2>'+profSum(u,gctx)+gCyInfo(u)+
    '<section class="asec"><h3>Impostazione</h3><div class="fg">'+fld('sc_n','Nome scheda *','','text',' placeholder="Es. Forza – mesociclo 1"')+
     '<label class="fl">Sedute a settimana<select id="sc_f">'+[1,2,3,4,5,6].map(function(n){return '<option'+(n===f?' selected':'')+'>'+n+'</option>'}).join('')+'</select></label>'+
     '<label class="fl">Split delle sedute<select id="sc_sp">'+so.concat(SPL).map(function(s){return '<option value="'+esc(s)+'"'+(s===sp?' selected':'')+'>'+esc(splLabel(s))+'</option>'}).join('')+'</select></label>'+
@@ -6269,7 +6397,7 @@ function renderGen(){
     '<p class="status" id="fasech"'+(SPSI[sp]?'':' hidden')+'>'+faseHint()+'</p>'+
     '<div class="custw" id="sc_custw" hidden><div class="kick" style="margin-bottom:8px">Split personalizzato: tipo di ogni seduta</div><div class="fg" id="sc_cust"></div></div>'+
     '<p class="status" style="margin-top:10px">Preferenza del cliente: <b>'+esc(u.split||'nessuna')+'</b> <span class="ptnote">La decisione finale spetta al Personal Trainer</span></p>'+
-    '<div class="genbar"><button type="button" class="btn blk" data-act="genauto">⚡ Genera proposta automatica</button><span class="status" id="sph">Incrocia obiettivi, sport, gruppi prioritari, livello e test funzionali. Poi puoi aggiungere, sostituire o modificare tutto.</span></div>'+
+    '<div class="genbar"><button type="button" class="btn blk" data-act="genauto">⚡ Genera proposta automatica</button><button type="button" class="btn" data-act="cynew" data-uid="'+esc(u.id)+'" title="Prima un numero di sedute a date precise, con progressione, poi questa scheda">🗓 Prima un ciclo di sedute a date</button><span class="status" id="sph">Incrocia obiettivi, sport, gruppi prioritari, livello e test funzionali. Poi puoi aggiungere, sostituire o modificare tutto.</span></div>'+
     '<div class="fg" style="margin-top:16px">'+afld('sc_logic','Logica di lavoro','','Es. mesociclo di forza: 4–6 ripetizioni a RIR 2, progressione lineare del carico, 3 sedute a settimana…')+'</div>'+
     '<div class="keyd"><h4>Tempistiche di programmazione</h4><div class="fg">'+fld('sc_start','Data di inizio',td,'date')+fld('sc_gara','Data della competizione',u.garad||'','date')+fld('sc_del','Settimana di scarico (deload) – inizio',kd.del,'date')+fld('sc_cam','Cambio scheda (orientativo)',kd.cam,'date')+'</div><p class="status" id="keyh"></p></div></section>'+
    '<section class="asec" id="cbsec"'+(cbm?'':' hidden')+'>'+cbSecHtml(u,cbw0,cbDefault(u))+'</section>'+
@@ -7147,7 +7275,7 @@ async function saveScheda(send){
   if(cbm&&GW.pw)sp+=' · programma fino alla gara';else if(SPSI[sp]&&gctx.fase&&gctx.fase.sp===SPSI[sp])sp+=' · '+FASI[gctx.fase.sp][gctx.fase.n].t;
   if(sp==='Personalizzato')sp='Personalizzato ('+dayPlan(sp,+gv('sc_f')||days.length,gCust).days.map(function(d){return DTT[d.type]}).join(' · ')+')';
   var hr=homeRead('sc'),hu=find(suid);
-  var o={uid:String(suid),nome:nome,data:start,deload:gv('sc_del'),cambio:gv('sc_cam'),freq:+gv('sc_f')||days.length,split:sp,logica:gv('sc_logic'),wuL:wuL,cdL:cdL,wu:wuText(wuL,'wu'),cd:wuText(cdL,'cd'),days:days,es:flat,luogo:hr.lu,heq:hr.lu==='casa'?hr.heq:[],car:carRead(gid('gcar')),v:2,ts:Date.now()};
+  var o={uid:String(suid),nome:nome,data:start,deload:gv('sc_del'),cambio:gv('sc_cam'),freq:+gv('sc_f')||days.length,split:sp,logica:(function(){var lg=gv('sc_logic'),G=gCyOn(find(suid));return G&&lg.indexOf('Dopo il ciclo di')<0?(lg?lg+'\n':'')+'• Dopo il ciclo di '+G.n+' sedute a date (dal '+fdate(G.from)+' al '+fdate(G.to)+'): scheda completa sull’obiettivo.':lg})(),wuL:wuL,cdL:cdL,wu:wuText(wuL,'wu'),cd:wuText(cdL,'cd'),days:days,es:flat,luogo:hr.lu,heq:hr.lu==='casa'?hr.heq:[],car:carRead(gid('gcar')),v:2,ts:Date.now()};
   o.dur=durReq()||'';if(GW.cdm==='car'&&GW.cdc&&GW.cdc.tp){o.cdm='car';o.cdc=f38Clean(GW.cdc);o.cdL=[];o.cd=finTxt(o.cdc,hu)}var dmS=cbm?null:dimSave(GW.dim,hu,start,o.cambio);if(dmS)o.dim=dmS;
   if(GW.fem&&(GW.fem.on||GW.fem.tc)){o.fem=Object.assign({},GW.fem);delete o.fem.tc}
   if(cbm&&GW.pw){var PW=JSON.parse(JSON.stringify(GW.pw));PW.wk[0].days=JSON.parse(JSON.stringify(days));o.pw={s:PW.s,f:PW.f,start:PW.start,gara:PW.gara,cap:PW.cap,wk:PW.wk};o.gara=cbG;o.deload='';o.dr=0;o.cambio=cbG;o.cbw=cbwRead();o.cbs=cbClean(cbRead());var cdc=cdiRead();if(cdc.on)o.cdi=cdc}
@@ -7156,7 +7284,7 @@ async function saveScheda(send){
   try{o.id=newId('s');await Store.put('schede',o);SCH.unshift(o);
     var hp=f38Patch(hu,o);if(hu&&o.pw){hp.cbs=o.cbs;hp.cdi=cdiRead();hp.cbw={pg:o.cbw.pg||'',cat:o.cbw.cat||''};if(o.gara&&o.gara!==hu.garad)hp.garad=o.gara}if(hu&&!(gctx&&gctx.mac&&gctx.mac.hl)&&((hu.luogo||'palestra')!==hr.lu||(hr.lu==='casa'&&JSON.stringify(hu.heq||[])!==JSON.stringify(hr.heq)))){hp.luogo=hr.lu;hp.heq=hr.heq}
     if(hu&&Object.keys(hp).length){var nu=Object.assign({},hu,hp);Store.put('utenti',nu).then(function(){var k=U.indexOf(hu);if(k>-1)U[k]=nu}).catch(function(){})}
-   gDirty=false;GMAC=null;cur='schede';render();window.scrollTo(0,0);if(send)sendModal(o.id);else viewScheda(o.id)}
+   gDirty=false;GMAC=null;GCYS=null;cur='schede';render();window.scrollTo(0,0);if(send)sendModal(o.id);else viewScheda(o.id)}
   catch(e){b.disabled=false;b.textContent='Salva scheda';st('scstat',saveErr())}
 }
 function schedaDays(sc){return sc.days&&sc.days.length?sc.days:[{t:'',es:sc.es||[]}]}
@@ -7667,7 +7795,7 @@ function edBuild(){
   var o={uid:String(ED.uid),nome:(s.nome||'').trim()||'Scheda',data:s.data||todayIso(),deload:s.deload||'',dr:+s.dr||0,cambio:s.cambio||'',freq:+s.freq||days.length||1,split:s.split||'',logica:s.logica||'',wuL:wuL,cdL:cdL,wu:wuL.length?wuText(wuL,'wu'):(s.wu||''),cd:cdL.length?wuText(cdL,'cd'):(s.cd||''),days:days,es:flat,luogo:s.luogo||'',heq:s.luogo==='casa'?(s.heq||[]):[],car:carList(s.car),v:2,ts:Date.now()};
   o.dur=+s.dur>=10?+s.dur:'';if(s.cdm==='car'&&s.cdc&&s.cdc.tp){o.cdm='car';o.cdc=f38Clean(s.cdc);o.cdL=[];o.cd=finTxt(o.cdc,find(ED.uid))}var dmS=dimSave(s.dim,find(ED.uid),o.data,o.cambio);if(dmS)o.dim=dmS;
   if(s.fem){o.fem=Object.assign({},s.fem);delete o.fem.tc}
-  if(s.ss){o.sing=1;o.ss=s.ss;o.deload='';o.cambio='';o.dr=0;o.freq=1}
+  if(s.ss){o.sing=1;o.ss=s.ss;o.deload='';o.cambio='';o.dr=0;o.freq=1;if(s.ss.cy){var cyD=days.map(function(d){return d.dt||''}),cyS=cyD.filter(Boolean).sort();o.cyd=cyD;if(cyS.length)o.data=cyS[0];o.freq=+s.freq||1;o.ss=JSON.parse(JSON.stringify(s.ss));o.ss.cy.n=days.length}}
   if(PWE){o.pw=PWE;o.gara=s.gara||PWE.gara;o.cbw=s.cbw||{};o.cbs=s.cbs||[];if(s.cdi&&s.cdi.on)o.cdi=cdiNorm(s.cdi);else{delete PWE.cdi;PWE.wk.forEach(function(x){delete x.cd;delete x.cdn})}o.deload='';o.dr=0;o.cambio=o.gara;delete o.dim}
   if(s.prev){o.prev=s.prev;if(s.rin)o.rin=s.rin}return o;
 }
@@ -7684,7 +7812,7 @@ async function edSave(asNew){
   var hu=find(ED.uid),hp=f38Patch(hu,o);if(hu&&o.pw&&ED.sc&&ED.sc.cdi&&JSON.stringify(cdiNorm(hu.cdi))!==JSON.stringify(cdiNorm(ED.sc.cdi)))hp.cdi=cdiNorm(ED.sc.cdi);if(hu&&Object.keys(hp).length){var nu=Object.assign({},hu,hp);Store.put('utenti',nu).then(function(){var j=U.indexOf(hu);if(j>-1)U[j]=nu}).catch(function(){})}
   var k=SCH.findIndex(function(x){return String(x.id)===String(o.id)});if(k>-1)SCH[k]=o;else SCH.unshift(o);
   var day=ED.day,wk0=ED.wk||0;edLoad(ED.uid,o.id);if(wk0&&ED.sc&&ED.sc.pw&&ED.sc.pw.wk[wk0]){ED.wk=wk0;ED.sc.days=edClone({days:ED.sc.pw.wk[wk0].days})}ED.day=Math.min(day,ED.sc.days.length-1);renderEd();renderNav();
-  st('edstat',asNew?'Salvata come nuova scheda: «'+o.nome+'».':'Scheda salvata.');
+  st('edstat',(asNew?'Salvata come nuova scheda: «'+o.nome+'».':'Scheda salvata.')+(o.ss&&o.ss.cy?' Ora puoi preparare la scheda completa con «⚡ Prepara la scheda completa».':''));
 }
 function edMark(){ED.dirty=true;var e=gid('edstat');if(e){e.textContent='Modifiche non salvate.';e.classList.add('dirty')}}
 function edUsed(){var u={};ED.sc.days.forEach(function(d){d.es.forEach(function(x){if(x.n)u[x.n]=(u[x.n]||0)+1})});return u}
@@ -7738,16 +7866,16 @@ function edBody(){
   var u=find(ED.uid),L=schedeOf(ED.uid,1),s=ED.sc,ps=pqState(u.pq);
   var h='<section class="asec"><div class="edtop"><div><div class="kick">Atleta</div><h3 style="margin:0">'+esc(u.n+' '+u.c)+'</h3><span class="status">'+esc([u.liv,(u.ob||[]).join(', ')].filter(Boolean).join(' · ')||'Anamnesi da completare')+'</span>'+(injText(u)?'<span class="status" style="display:block"><b>Infortuni:</b> '+esc(injText(u))+'</span>':'')+'</div><span class="pqb '+ps+'">'+PQT[ps]+'</span><span class="sp"></span>'+
    (L.length?'<label class="fl">Scheda<select id="edsel">'+(ED.sid?'':'<option value="" selected>'+(s?'Nuova scheda (non salvata)':'—')+'</option>')+L.map(function(x,i){return '<option value="'+esc(x.id)+'"'+(String(x.id)===String(ED.sid)?' selected':'')+'>'+(x.sing?'📅 ':'')+esc(x.nome)+' · '+fdate(x.data)+(x===schedeOf(ED.uid)[0]?' (attuale)':'')+'</option>'}).join('')+'</select></label>':'')+
-   (s?'<button type="button" class="btn sm" data-act="edren">✏ Rinomina</button>':'')+'<button type="button" class="btn sm" data-act="ednew">+ Scheda vuota</button><button type="button" class="btn sm" data-act="ssnew" data-uid="'+esc(u.id)+'">📅 Seduta singola</button><button type="button" class="btn sm blk" data-act="edgen">⚡ Generatore</button></div></section>';
+   (s?'<button type="button" class="btn sm" data-act="edren">✏ Rinomina</button>':'')+'<button type="button" class="btn sm" data-act="ednew">+ Scheda vuota</button><button type="button" class="btn sm" data-act="ssnew" data-uid="'+esc(u.id)+'">📅 Seduta singola</button><button type="button" class="btn sm" data-act="cynew" data-uid="'+esc(u.id)+'">🗓 Ciclo di sedute</button><button type="button" class="btn sm blk" data-act="edgen">⚡ Generatore</button></div></section>';
   if(!s)return h+'<div class="panel">'+esc(u.n)+' non ha ancora schede: creane una vuota qui oppure usa il generatore automatico.</div>';
   var D=s.days[ED.day]||s.days[0];
-  if(s.ss)h+=ssBanner({ss:s.ss,data:s.data});
+  if(s.ss)h+=ssBanner({id:ED.sid,uid:ED.uid,ss:s.ss,data:s.data,days:s.days});
   h+='<details class="asec edset" data-ko="set"'+(ED.open.set?' open':'')+'><summary><b>Impostazioni della scheda</b><span class="status">'+esc(s.nome||'Senza nome')+' · inizio '+fdate(s.data)+' · '+s.freq+(s.freq==1?' seduta':' sedute')+' a settimana</span></summary><div class="fg" style="margin-top:14px">'+
    edF('nome','Nome scheda',s.nome)+edF('data','Data di inizio',s.data,'date')+edF('deload','Settimana di scarico – inizio',s.deload,'date')+'<label class="fl">Ritmo carico / scarico<select data-sf="dr"><option value="0"'+(+s.dr>1?'':' selected')+'>Solo la settimana indicata</option><option value="4"'+(+s.dr===4?' selected':'')+'>3:1 · scarico ogni 4ª settimana</option><option value="3"'+(+s.dr===3?' selected':'')+'>2:1 · scarico ogni 3ª settimana</option></select></label>'+edF('cambio','Cambio scheda (orientativo)',s.cambio,'date')+
    '<label class="fl">Sedute a settimana<select data-sf="freq">'+[1,2,3,4,5,6,7].map(function(n){return '<option'+(n==s.freq?' selected':'')+'>'+n+'</option>'}).join('')+'</select></label>'+edF('split','Split',s.split)+
    edA('logica','Logica di lavoro',s.logica)+homeHtml('ed',s.luogo||u.luogo,s.luogo?s.heq:u.heq)+'</div>'+(s.ss||!femCan(u)?'':femHtml(femNorm(s.fem,u)))+'</details>';
   h+=edWkSel(s)+'<div id="edinj"></div><div class="dtabs" id="edtabs" role="tablist" aria-label="Sedute">'+edTabs()+'</div>';
-  h+='<section class="asec day"><div class="dayh"><span class="kick">Seduta '+(ED.day+1)+'</span><input class="day_t" data-sf="dayt" aria-label="Nome della seduta" value="'+esc(D.t)+'"><span class="sp"></span>'+
+  h+='<section class="asec day"><div class="dayh"><span class="kick">Seduta '+(ED.day+1)+'</span><input class="day_t" data-sf="dayt" aria-label="Nome della seduta" value="'+esc(D.t)+'">'+(s.ss&&s.ss.cy?'<label class="status" style="display:inline-flex;gap:6px;align-items:center">Data <input type="date" data-sf="dayd" aria-label="Data della seduta" value="'+esc(D.dt||'')+'"></label>':'')+'<span class="sp"></span>'+
    '<button type="button" class="mini" data-act="edlib">Libreria esercizi</button><button type="button" class="mini" data-act="edblock">+ Blocco</button><button type="button" class="mini" data-act="eddupday">Duplica seduta</button><button type="button" class="mini" data-act="edrmday"'+(s.days.length>1?'':' disabled')+'>Elimina seduta</button></div>'+
    '<div class="exs" id="edrows">'+edRows()+'</div>'+
    '<div class="genbar"><button type="button" class="addx" data-act="edaddex">+ Aggiungi esercizio</button><button type="button" class="addx" data-act="edblock">+ Aggiungi blocco</button><button type="button" class="addx" data-act="edlib">Cerca nella libreria</button></div></section>'+
@@ -7853,7 +7981,7 @@ document.addEventListener('input',function(e){
   if(t.id==='edq'){ED.q=t.value;edChips();return}
   if(t.id==='libq'||t.id==='edsel'||!ED.sc)return;
   var sf=t.getAttribute('data-sf');
-  if(sf){if(sf==='dayt'){ED.sc.days[ED.day].t=t.value;gid('edtabs').innerHTML=edTabs()}else if(sf==='freq'){ED.sc.freq=+t.value;gid('edvol').innerHTML=edVolHtml()}else ED.sc[sf]=t.value;edMark();if(sf==='dur'||sf==='freq'||sf==='dayt')durUpd();if(sf==='data'||sf==='cambio')dimUpd();return}
+  if(sf){if(sf==='dayd'){var DD=ED.sc.days[ED.day],od=DD.dt;DD.dt=t.value;if(od&&t.value&&DD.t.indexOf(cyDayLbl(od))>-1){DD.t=DD.t.replace(cyDayLbl(od),cyDayLbl(t.value));var it=document.querySelector('.day_t');if(it)it.value=DD.t}gid('edtabs').innerHTML=edTabs()}else if(sf==='dayt'){ED.sc.days[ED.day].t=t.value;gid('edtabs').innerHTML=edTabs()}else if(sf==='freq'){ED.sc.freq=+t.value;gid('edvol').innerHTML=edVolHtml()}else ED.sc[sf]=t.value;edMark();if(sf==='dur'||sf==='freq'||sf==='dayt')durUpd();if(sf==='data'||sf==='cambio')dimUpd();return}
   var f=t.getAttribute('data-f'),tr=t.closest('[data-i]');if(!f||!tr)return;
   var x=ED.sc.days[ED.day].es[+tr.getAttribute('data-i')];if(!x)return;
   x[f]=(f==='s'||f==='k'||f==='rec')?num(t.value):t.value;
@@ -8068,7 +8196,7 @@ function shareData(sc,u,lite){
   var r=function(v){return v==null?'':v},wl=function(L){return wuClean(L||[]).map(function(x){return [x.n,x.d||'',x.t]})};
   return {v:1,id:String(sc.id==='__ed'?(ED.sid||'nuova'):sc.id),a:u?u.n:'',n:sc.nome||'Scheda',d:sc.data||'',dl:sc.deload||'',dr:+sc.dr||0,fe:sc.term?(sc.fine||''):'',c:sc.cambio||'',t:todayIso(),
    D:schedaDays(sc).map(function(d){return [d.t||'',d.es.filter(function(e){return e&&e.n}).map(function(e){var x=EXI[ekey(e.n)],nt=r(e.nt);if(x&&nt===exNote(x))nt=1;return [e.n,r(e.s),r(e.r),r(e.rpe),tgK(e),r(e.rec),nt,'',r(e.g)]})]}),
-   W:wl(sc.wuL),C:wl(sc.cdL),ae:u?ageOf(u):'',K:carList(sc.car).map(function(x){var pl=u&&typeof carPlan==='function'?carPlan(x,u):null,pt=pl?carPlanTxt(pl,1):'';return carTxt(x)+(pt?' · '+pt:x.int&&!x.fc&&u?' · FC '+karv(u,x.int).split(' (')[0]:'')}),KT:u&&typeof axKT==='function'?(function(){try{var H=axAll(u),F=fcInfo(u,H);return carList(sc.car).map(function(x){var o=carPlan(x,u,H,F);return o?{tp:x.tp,fam:o.fam,kmin:o.kmin,kmax:o.kmax,v:o.v,fc:o.fc}:null}).filter(Boolean)}catch(e){return []}})():[],wt:sc.wuL&&sc.wuL.length?'':(sc.wu||''),ct:sc.cdL&&sc.cdL.length?'':(sc.cd||''),cm:sc.cdm==='car'?1:0,du:+sc.dur||0,sg:sc.sing?1:0,rb:u&&typeof rbOf==='function'?rbOf(u):null,gx:u&&typeof gxPay==='function'?gxPay(u,sc):null,FW:femShare(sc),G:sc.pw?(sc.gara||''):'',WD:sc.pw&&sc.pw.wk&&!lite?cbShareWD(sc):null,WT:sc.pw&&sc.pw.wk?sc.pw.wk.map(function(x){return [x.pt,x.tp||'',(x.nt||[]).join(' · ')]}):null,WC:cdiShare(sc,u,lite),CS:sc.pw?cbClean(sc.cbs).map(cbLine):null,CW:sc.pw&&sc.cbw&&sc.cbw.pg?{pa:sc.cbw.pa||'',pg:sc.cbw.pg,cat:sc.cbw.cat||''}:null};
+   W:wl(sc.wuL),C:wl(sc.cdL),ae:u?ageOf(u):'',K:carList(sc.car).map(function(x){var pl=u&&typeof carPlan==='function'?carPlan(x,u):null,pt=pl?carPlanTxt(pl,1):'';return carTxt(x)+(pt?' · '+pt:x.int&&!x.fc&&u?' · FC '+karv(u,x.int).split(' (')[0]:'')}),KT:u&&typeof axKT==='function'?(function(){try{var H=axAll(u),F=fcInfo(u,H);return carList(sc.car).map(function(x){var o=carPlan(x,u,H,F);return o?{tp:x.tp,fam:o.fam,kmin:o.kmin,kmax:o.kmax,v:o.v,fc:o.fc}:null}).filter(Boolean)}catch(e){return []}})():[],wt:sc.wuL&&sc.wuL.length?'':(sc.wu||''),ct:sc.cdL&&sc.cdL.length?'':(sc.cd||''),cm:sc.cdm==='car'?1:0,du:+sc.dur||0,sg:sc.sing?1:0,CY:sc.sing&&sc.cyd&&sc.cyd.length?sc.cyd:null,rb:u&&typeof rbOf==='function'?rbOf(u):null,gx:u&&typeof gxPay==='function'?gxPay(u,sc):null,FW:femShare(sc),G:sc.pw?(sc.gara||''):'',WD:sc.pw&&sc.pw.wk&&!lite?cbShareWD(sc):null,WT:sc.pw&&sc.pw.wk?sc.pw.wk.map(function(x){return [x.pt,x.tp||'',(x.nt||[]).join(' · ')]}):null,WC:cdiShare(sc,u,lite),CS:sc.pw?cbClean(sc.cbs).map(cbLine):null,CW:sc.pw&&sc.cbw&&sc.cbw.pg?{pa:sc.cbw.pa||'',pg:sc.cbw.pg,cat:sc.cbw.cat||''}:null};
 }
 // indirizzo del sito: quello della pagina se è pubblicata (GitHub Pages), altrimenti quello indicato dal PT
 function siteHere(){return /^https?:$/.test(location.protocol)&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)}
@@ -8096,7 +8224,7 @@ var SHL=null;
 // Con l'accesso al cloud il link è «sempre aggiornato» (#a=<token>): apre solo questa scheda, letta da link/{token},
 // e i carichi che l'atleta segna arrivano al PT. Senza cloud resta il link «fotografia» (#s=, scheda compressa nell'indirizzo).
 // copia della scheda per l’atleta, per creare PDF ed Excel sul suo telefono: senza logica di lavoro né dati dell’anamnesi (solo nome, età e FC a riposo per le zone cardio)
-function pubData(sc,u){var o={};['id','nome','data','deload','cambio','freq','split','days','es','wuL','cdL','wu','cd','car','luogo','heq','v','dur','cdm','cdc','sing','pw','gara','cbw','cbs','cdi'].forEach(function(k){if(sc[k]!=null)o[k]=sc[k]});
+function pubData(sc,u){var o={};['id','nome','data','deload','cambio','freq','split','days','es','wuL','cdL','wu','cd','car','luogo','heq','v','dur','cdm','cdc','sing','cyd','pw','gara','cbw','cbs','cdi'].forEach(function(k){if(sc[k]!=null)o[k]=sc[k]});
   return {s:o,u:u?{n:u.n||'',c:u.c||'',eta:ageOf(u),fcr:u.fcr||'',ob:u.ob||[],gara:u.gara||'',liv:u.liv||''}:null}}
 async function linkFor(id){
   var sc=findS(id);if(!sc)return null;var u=find(sc.uid);
@@ -8233,7 +8361,7 @@ async function athleteLive(tok){
   AV.tok=tok;AV.live=true;document.title=AV.n+' · S.peaking';pwaAthleteManifest();
   var sv=null;try{sv=JSON.parse(localStorage.getItem(avKey())||'null')}catch(e){}
   AVL=avMerge(remote,sv&&sv.l);AVLP=remote?JSON.stringify(remote):'';
-  var lf=null;try{lf=JSON.parse(localStorage.getItem(avFbKey())||'null')}catch(e){}AVF=avFbMerge(rfb,lf);AVFP=rfb?JSON.stringify(rfb):'';AVS={day:sv&&sv.s?Math.min(sv.s.day||0,Math.max(0,AV.D.length-1)):0,wk:avNowWk(),tm:sv&&sv.s&&sv.s.tm||{}};
+  var lf=null;try{lf=JSON.parse(localStorage.getItem(avFbKey())||'null')}catch(e){}AVF=avFbMerge(rfb,lf);AVFP=rfb?JSON.stringify(rfb):'';AVS={day:sv&&sv.s?Math.min(sv.s.day||0,Math.max(0,AV.D.length-1)):0,wk:avNowWk(),tm:sv&&sv.s&&sv.s.tm||{}};if(AV.CY)AVS.day=avCyDay();
   AVNT=off?'Senza connessione: vedi l’ultima versione scaricata della scheda. I carichi che segni arrivano al tuo PT quando riapri il link con internet.':'';
   bwaInit(tok,rbw);avRtInit(rrt);avAxInit(rax);avRender();
   var pend=false;try{pend=!!localStorage.getItem('spk_alp_'+tok)}catch(e){}
@@ -8247,7 +8375,10 @@ function avD(wk){var W=AV&&AV.WD;return W&&W.length?(W[(wk||AVS.wk)-1]||W[W.leng
 function avWeeks(){if(AV.sg)return 1;if(AV.WD&&AV.WD.length)return AV.WD.length;var w=AV.c&&AV.d?Math.round((Date.parse(AV.c)-Date.parse(AV.d))/6048e5):6;return Math.max(1,Math.min(12,w||6))}
 function avDlw(){return AV.dl&&AV.d?Math.floor((Date.parse(AV.dl)-Date.parse(AV.d))/6048e5)+1:0}
 function avNowWk(){if(!AV.d)return 1;var w=Math.floor(ago(AV.d)/7)+1;return Math.max(1,Math.min(avWeeks(),w))}
-function avPrev(k,wk){for(var w=wk-1;w>=1;w--){var S=(AVL[w]||{})[k];if(S&&S.some(function(x){return x&&(x.kg||x.rp)}))return {w:w,S:S}}return null}
+function avPrev(k,wk){for(var w=wk-1;w>=1;w--){var S=(AVL[w]||{})[k];if(S&&S.some(function(x){return x&&(x.kg||x.rp)}))return {w:w,S:S}}
+  if(AV&&AV.CY){var p=k.indexOf('|'),di=+k.slice(0,p),nm=k.slice(p+1),L=AVL[wk]||{},ord=AV.CY.map(function(d,j){return {d:d||'',j:j}}).filter(function(x){return x.j!==di&&x.d&&(!AV.CY[di]||x.d<AV.CY[di]||(x.d===AV.CY[di]&&x.j<di))}).sort(function(a,b){return b.d.localeCompare(a.d)||b.j-a.j});
+    for(var q=0;q<ord.length;q++){var S2=L[ord[q].j+'|'+nm];if(S2&&S2.some(function(x){return x&&(x.kg||x.rp)}))return {w:wk,S:S2,j:ord[q].j}}}return null}
+function avPvTxt(pv,dw){return pv.j!=null?'della seduta '+(pv.j+1)+(AV.CY[pv.j]?' del '+fdate(AV.CY[pv.j]).slice(0,5):''):'della settimana '+pv.w+(dw.indexOf(pv.w)>-1?' (scarico)':'')+(AV.d?', dal '+fdate(addDays(AV.d,(pv.w-1)*7)).slice(0,5):'')}
 function avNum(s){var m=String(s||'').match(/\d+/g);return m?Math.min(10,Math.max.apply(null,m.map(Number))):1}
 async function athleteMode(){
   document.body.classList.add('athm');
@@ -8259,7 +8390,7 @@ async function athleteMode(){
      '</div><p class="status" style="font-size:12px;margin-top:10px">Dettaglio per il PT: '+esc(em)+' · lunghezza '+location.hash.length+'</p></div>';return}
   document.title=AV.n+' · S.peaking';
   var sv=null;try{sv=JSON.parse(localStorage.getItem(avKey())||'null')}catch(e){}
-  AVL=sv&&sv.l||{};AVS={day:sv&&sv.s?Math.min(sv.s.day||0,AV.D.length-1):0,wk:avNowWk(),tm:sv&&sv.s&&sv.s.tm||{}};
+  AVL=sv&&sv.l||{};AVS={day:sv&&sv.s?Math.min(sv.s.day||0,AV.D.length-1):0,wk:avNowWk(),tm:sv&&sv.s&&sv.s.tm||{}};if(AV.CY)AVS.day=avCyDay();
   try{AVF=JSON.parse(localStorage.getItem(avFbKey())||'[]')||[]}catch(e){AVF=[]}
   avRtInit(null);avAxInit(null);avRender();
 }
@@ -8274,8 +8405,8 @@ function avRender(){
   var wopt='';for(var i=1;i<=W;i++)wopt+='<option value="'+i+'"'+(i===wk?' selected':'')+'>Settimana '+i+(AV.WT&&AV.WT[i-1]?' · '+String(AV.WT[i-1][0]).replace(/^(Fase \d|Settimane [\d–]+) · /,'')+(AV.WT[i-1][1]==='scarico'?' · scarico':''):'')+(dw.indexOf(i)>-1?' · scarico':'')+(i===now?' (questa)':'')+'</option>';
   var ws=AV.d?addDays(AV.d,(wk-1)*7):'';
   var h='<div class="atv"><div class="avh"><div class="kick">'+(AV.a?'Ciao '+esc(AV.a)+' · ':'')+'la tua scheda</div><h2>'+esc(AV.n)+'</h2>'+
-   '<p class="avd">'+(AV.sg?'📅 Seduta del '+fdate(AV.d):(AV.d?'Inizio '+fdate(AV.d):'')+(AV.G?' · 🏁 gara il '+fdate(AV.G):AV.c?' · cambio scheda '+fdate(AV.c):''))+(AV.du?' · ⏱ seduta di circa '+AV.du+' min':'')+'</p>'+
-   '<div class="avwk"><select id="avwk" aria-label="Settimana">'+wopt+'</select>'+(ws?'<span>dal '+fdate(ws).slice(0,5)+' al '+fdate(addDays(ws,6)).slice(0,5)+'</span>':'')+'</div>'+
+   '<p class="avd">'+(AV.CY?'🗓 Ciclo di '+AV.CY.length+' sedute dal '+fdate(AV.CY.filter(Boolean).sort()[0]||AV.d)+' al '+fdate(AV.CY.filter(Boolean).sort().pop()||AV.d):AV.sg?'📅 Seduta del '+fdate(AV.d):(AV.d?'Inizio '+fdate(AV.d):'')+(AV.G?' · 🏁 gara il '+fdate(AV.G):AV.c?' · cambio scheda '+fdate(AV.c):''))+(AV.du?' · ⏱ seduta di circa '+AV.du+' min':'')+'</p>'+
+   (AV.CY?'':'<div class="avwk"><select id="avwk" aria-label="Settimana">'+wopt+'</select>'+(ws?'<span>dal '+fdate(ws).slice(0,5)+' al '+fdate(addDays(ws,6)).slice(0,5)+'</span>':'')+'</div>')+
    (AV.P?'<div class="avfl"><button type="button" class="btn sm" data-act="avpdf">📄 Scarica il PDF</button><button type="button" class="btn sm" data-act="avxls">📊 Scarica l’Excel</button></div><p class="status" id="avfst" role="status" style="margin:6px 0 0;font-size:13px"></p>':'')+
    (AV.live?'<p class="avnet" id="avnet" role="status">'+esc(AVNT||'I kg e le ripetizioni che segni arrivano in automatico al tuo PT.')+'</p>':'')+
    avCbBox(wk)+(avFw(wk)?'<div class="avdl avfem"><b>'+esc(avFw(wk)[0])+'</b><br>'+esc(avFw(wk)[1])+'<br><small>Se il ciclo arriva prima o dopo, avvisa il tuo PT: conta sempre come ti senti.</small></div>':'')+avFbBox()+(AV.fe?'<div class="avdl avfe">🗄 Questa scheda è terminata il '+fdate(AV.fe)+'. Chiedi al tuo Personal Trainer la scheda nuova.</div>':'')+(dw.indexOf(wk)>-1?'<div class="avdl">Settimana di scarico: stessi esercizi con circa il 40% di serie in meno (già tolte qui sotto) e carichi un po’ più leggeri (RPE 6–7, RIR 3–4). Serve a smaltire la fatica e far arrivare la supercompensazione.</div>':'')+'</div>'+
@@ -8294,7 +8425,7 @@ function avRender(){
      '<div class="avp">'+(e[1]!==''?'<span><b>'+esc(e[1])+'</b> serie'+(n<avNum(e[1])?' <i class="avrc">'+(dw.indexOf(wk)>-1?'scarico '+n:'questa settimana '+n)+'</i>':'')+'</span>':'')+(e[2]!==''?'<span><b>'+esc(e[2])+'</b> rip.</span>':'')+(e[5]!==''?'<span>Rec. <b>'+esc(e[5])+' s</b></span>':'')+'</div>'+avTmBox(e,k)+
      avSafeCard(ex,d,cx)+(e[4]?'<div class="avtg">Carico: '+esc(e[4])+'</div>':'')+(e[6]?'<p class="avnt">'+esc(e[6])+'</p>':'')+
      (g&&d[1][j+1]&&d[1][j+1][8]===g?'<p class="avss">Superserie: passa subito all’esercizio successivo, recupera dopo.</p>':'')+
-     nxBox(e,k,wk,dw,ex,avSafeCard(ex,d,cx))+(pv?'<p class="avpvn">In trasparenza i kg e le ripetizioni della settimana '+pv.w+(dw.indexOf(pv.w)>-1?' (scarico)':'')+(AV.d?', dal '+fdate(addDays(AV.d,(pv.w-1)*7)).slice(0,5):'')+'. Scrivi sopra quelli di oggi; con ✓ su una serie vuota restano gli stessi kg.</p>':'')+
+     nxBox(e,k,wk,dw,ex,avSafeCard(ex,d,cx))+(pv?'<p class="avpvn">In trasparenza i kg e le ripetizioni '+avPvTxt(pv,dw)+'. Scrivi sopra quelli di oggi; con ✓ su una serie vuota restano gli stessi kg.</p>':'')+
      '<div class="avsh"><span>Serie</span><span>Kg</span><span>'+(avTmSec(e)!=null||avTmName(e[0])?'Rip. o secondi':'Ripetizioni')+'</span><span>Fatta</span></div>'+rows+
      (ex?'<details class="avg"><summary>Come si esegue</summary><div class="avgd">'+legendBody(ex)+'</div></details>':'')+'<button type="button" class="avfbx" data-avfbx="'+esc(e[0])+'">🩹 Fastidio o dolore in questo esercizio?</button></div>'}).join('')||'<p class="status">Nessun esercizio in questa seduta.</p>';
   h+=avWuList(AV.C,AV.ct,AV.cm?'🏃 Cardio di fine seduta':'🧘 Defaticamento')+wcrBox('av')+
@@ -11596,7 +11727,7 @@ document.addEventListener('click',async function(e){var a=e.target.closest&&e.ta
   for(var u of U){if(macOn(u)||hasSpk(u))continue;u.mac={on:true,ph:macDefault(y)};try{await Store.put('utenti',u);n++}catch(x){}}
   crmBody();setTimeout(function(){st('crmst','Macrociclo standard attivato per '+n+(n===1?' atleta.':' atleti.'))},0)});
 // reset della scelta di fase quando si esce dal generatore
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-act="gback"],[data-go]'))GMAC=null},true);
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-act="gback"],[data-go]')){GMAC=null;GCYS=null}},true);
 
 
 // ===================== Fase 29: wearable e Ready-to-Train Index, gamification (record, badge, classifiche) =====================
@@ -12317,7 +12448,7 @@ document.addEventListener('click',async function(e){var a=e.target.closest&&e.ta
 
 // ---------- schede e piani terminati ----------
 function periodTxt(a,b){if(!a)return '';var w=b?Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/6048e5)):0;return 'dal '+fdate(a)+(b?' al '+fdate(b)+(w?' ('+w+(w===1?' settimana':' settimane')+')':''):'')}
-function scStato(s){if(s.sing)return {c:'sing',t:'📅 Seduta singola',p:'il '+fdate(s.data)};if(s.term)return {c:'end',t:'✓ Terminata',p:periodTxt(s.data,s.fine)};var end=s.cambio||addDays(s.data,42);if(ago(end)>0)return {c:'exp',t:'Scaduta',p:periodTxt(s.data,end)};if(!scAvv(s))return {c:'wait',t:'Inizio '+fdate(s.data),p:'dal '+fdate(s.data)+' · non ancora iniziata'};return {c:'on',t:'In corso',p:periodTxt(s.data,end)}}
+function scStato(s){if(s.sing&&s.ss&&s.ss.cy){var D=(s.cyd||[]).filter(Boolean).sort();return {c:'sing',t:'🗓 Ciclo di sedute',p:'dal '+fdate(D[0]||s.data)+' al '+fdate(D[D.length-1]||s.data)}}if(s.sing)return {c:'sing',t:'📅 Seduta singola',p:'il '+fdate(s.data)};if(s.term)return {c:'end',t:'✓ Terminata',p:periodTxt(s.data,s.fine)};var end=s.cambio||addDays(s.data,42);if(ago(end)>0)return {c:'exp',t:'Scaduta',p:periodTxt(s.data,end)};if(!scAvv(s))return {c:'wait',t:'Inizio '+fdate(s.data),p:'dal '+fdate(s.data)+' · non ancora iniziata'};return {c:'on',t:'In corso',p:periodTxt(s.data,end)}}
 function nutFind(uid,pid){var u=find(uid);return u?(u.nut||[]).filter(function(x){return x.id===pid})[0]:null}
 function termModal(kind,id,uid,back){var o=kind==='sc'?findS(id):nutFind(uid,id);if(!o)return;var lbl=kind==='sc'?'la scheda':'il piano alimentare';
   var def=o.fine||(kind==='sc'&&o.cambio&&o.cambio<todayIso()?o.cambio:todayIso());
