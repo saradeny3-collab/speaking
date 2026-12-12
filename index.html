@@ -260,7 +260,7 @@ body.athm .side,body.athm .tabbar{display:none!important}body.athm main{width:10
 .avg{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.avg>summary{cursor:pointer;font-weight:700;color:var(--t-pur);font-size:14px}.avgd{font-size:13.5px}.avgd p{margin:6px 0}
 .avact{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}.avact .btn{flex:1 1 200px}.avft{font-size:12.5px;color:var(--muted);margin-top:18px}
 .avt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;align-items:center;background:#0b0b0b;color:#fff;border-radius:99px;padding:8px 10px 8px 18px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:calc(100% - 20px)}
-.avt b{font-size:22px;font-variant-numeric:tabular-nums;min-width:56px}.avt button{white-space:nowrap;font:inherit;font-weight:700;border:0;border-radius:99px;padding:8px 12px;background:#2a2a2a;color:#fff;cursor:pointer}.avt.end{background:#2e9b55}.avt.prep{background:#7a5a00}.avt.go{background:#4B0082}.avt>span{line-height:1.15;min-width:0;max-width:44vw}.avt small{display:block;font-size:11px;opacity:.85;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.avtm{margin:8px 0 6px;padding:10px;border:1px dashed var(--brand);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.avtm>span{font-weight:700;width:100%}.avtmm{display:flex;gap:6px;width:100%}.avtmm button{flex:1;white-space:nowrap;font-size:14px}.avtmc{display:flex;gap:6px;align-items:center}.avtmm button,.avtmc button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 10px;cursor:pointer}.avtmm button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}.avtmc b{font-size:20px;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}.avtmc[hidden]{display:none}.avtm .btn{margin-left:auto}.avlk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0 0}.avlk input{margin-top:3px}.avs.tfl{outline:2px solid #2e9b55;border-radius:8px}body.athm .atv{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.avt[hidden]{display:none}
+.avt b{font-size:22px;font-variant-numeric:tabular-nums;min-width:56px}.avt button{white-space:nowrap;font:inherit;font-weight:700;border:0;border-radius:99px;padding:8px 12px;background:#2a2a2a;color:#fff;cursor:pointer}.avt.end{background:#2e9b55}.avt.prep{background:#7a5a00}.avt.go{background:#4B0082}.avt>span{line-height:1.15;min-width:0;max-width:44vw}.avt small{display:block;font-size:11px;opacity:.85;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.avtm{margin:8px 0 6px;padding:10px;border:1px dashed var(--brand);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.avtm>span{font-weight:700;width:100%}.avtmm{display:flex;gap:6px;width:100%}.avtmm button{flex:1;white-space:nowrap;font-size:14px}.avtmc{display:flex;gap:6px;align-items:center}.avtmm button,.avtmc button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 10px;cursor:pointer}.avtmm button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}.avtmc b{font-size:20px;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}.avtmc[hidden]{display:none}.avtm .btn{margin-left:auto}.avlk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0 0}.avlk input{margin-top:3px}.avltm{display:block;border:1px solid #d9d9d9;border-radius:12px;padding:10px 12px;margin:10px 0 0}.avltm>b{display:block;font-size:14px;margin-bottom:4px}.avltm label{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0;cursor:pointer}.avltm input{margin-top:3px;flex:none}.avs.tfl{outline:2px solid #2e9b55;border-radius:8px}body.athm .atv{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.avt[hidden]{display:none}
 @media print{.avt,.avact,.avtabs,.avtm,.avlk{display:none!important}}
 .atv .ptx{display:none!important}
 .avfb{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 0;background:var(--surface)}.avfb.on{border-color:var(--line);border-left:4px solid #d62828;background:var(--t-red-bg)}.avfbh{font-weight:800;color:var(--t-red);margin-bottom:4px}.avfb ul{margin:0 0 6px;padding-left:18px}.avfb li{margin:4px 0}.avfb li .btn{margin-left:6px;padding:3px 10px;font-size:12px}.avfb p{margin:4px 0 8px;font-size:13.5px}
@@ -8301,7 +8301,9 @@ function avRender(){
    bwaBox()+avAxBox()+avGxBox()+(AV.live?pwaBox():'')+'<div class="avact"><button class="btn pri" data-act="avsend">Invia i risultati al PT</button><button class="btn" data-act="avcopy">Copia i risultati</button></div><p class="status" id="avst" role="status"></p>'+
    '<details class="glw"><summary>📖 Glossario dei termini tecnici</summary>'+glossHtml()+'</details>'+
    '<p class="avft">Scheda preparata dal tuo Personal Trainer il '+fdate(AV.t)+'. '+(AV.live?'Serie e kg che segni arrivano al tuo PT (serve internet) e restano anche su questo telefono. Questo link apre solo la tua scheda: non condividerlo.':'Serie e kg che segni restano solo su questo telefono.')+' Per ritrovarla: aggiungi la pagina alla schermata Home (iPhone: Condividi → Aggiungi alla schermata Home; Android: ⋮ → Aggiungi a schermata Home). Apri il link in Safari o Chrome, non dentro WhatsApp o Telegram, così i dati non si perdono.</p></div>'+
-   '<label class="avlk"><input type="checkbox" id="avlk"'+(ltOn()?' checked':'')+'><span><b>🔒 Timer anche con lo schermo bloccato</b><br>Il recupero e i timer degli esercizi a tempo restano sulla schermata di blocco, con 3 bip negli ultimi 3 secondi. Tieni il volume alto. Se ascolti musica, il timer la mette in pausa: in quel caso togli la spunta (il timer resta a schermo acceso).</span></label>'+
+   '<div class="avlk avltm" role="radiogroup" aria-label="Come funziona il timer"><b>⏱ Timer del recupero e degli esercizi a tempo</b>'+
+    '<label><input type="radio" name="avltm" value="mix"'+(ltOn()?'':' checked')+'><span><b>🎵 Con la musica</b> (Spotify o altre app): la musica non si ferma. Durante il timer lo schermo resta acceso con il conto alla rovescia e negli ultimi 3 secondi senti 3 bip sopra la musica'+(/iphone|ipad|ipod/i.test(navigator.userAgent)?' (su iPhone non con il tasto silenzioso attivo)':' e il telefono vibra')+'. Se blocchi il telefono il timer non si vede.</span></label>'+
+    '<label><input type="radio" name="avltm" value="lock"'+(ltOn()?' checked':'')+'><span><b>🔒 Sulla schermata di blocco</b>: il timer resta visibile anche a telefono bloccato, con i bip. Però <b>mette in pausa la musica</b>: iPhone e Android mostrano sulla schermata di blocco una sola app audio alla volta.</span></label></div>'+
    '<div class="avt" id="avt" hidden><span>Recupero</span><b>0:00</b><button data-act="avt15">+15 s</button><button data-act="avtx">Stop</button></div>';
   gid('main').innerHTML=h;[].forEach.call(document.querySelectorAll('.avc[data-j]'),rirCard);
 }
@@ -8311,7 +8313,15 @@ function avBeep(){try{if(!AVAC)return;var o=AVAC.createOscillator(),g=AVAC.creat
 // (silenzio + bip), che il telefono continua a riprodurre. La Media Session mostra nome e barra del tempo
 // sulla schermata di blocco (iPhone: «In riproduzione»; Android: notifica multimediale).
 var LT={a:null,u:null};
-function ltOn(){try{return localStorage.getItem('sp_lt')!=='0'}catch(e){return true}}
+function ltOn(){try{return localStorage.getItem('sp_ltm')==='lock'}catch(e){return false}}
+// fase 64: «Con la musica» (predefinita) = audio che si mescola alle altre app (iPhone: Audio Session «ambient»), schermo acceso durante il timer, bip solo negli ultimi 3 secondi
+function ltSess(){try{if(navigator.audioSession)navigator.audioSession.type=ltOn()?'auto':'ambient'}catch(e){}}
+var LTW={l:null,want:false,to:null};
+function ltWake(on){clearTimeout(LTW.to);LTW.want=!!on&&!ltOn();
+  if(LTW.want){if(!LTW.l&&navigator.wakeLock&&!document.hidden){try{navigator.wakeLock.request('screen').then(function(l){LTW.l=l;l.addEventListener('release',function(){if(LTW.l===l)LTW.l=null})}).catch(function(){})}catch(e){}}}
+  else if(LTW.l){try{LTW.l.release()}catch(e){}LTW.l=null}}
+function ltWakeLater(){clearTimeout(LTW.to);if(!LTW.want)return;LTW.to=setTimeout(function(){ltWake(false)},60000)}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&LTW.want&&!LTW.l)ltWake(true)});
 function ltWav(tot,mk){var sr=8000,n=Math.ceil(tot*sr),b=new ArrayBuffer(44+n),v=new DataView(b),w=function(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
   var u=new Uint8Array(b,44);u.fill(128);
@@ -8324,7 +8334,7 @@ function ltExWav(lead,n,sw){var mk=[{t:lead-3,f:660,d:.14,v:85},{t:lead-2,f:660,
   return ltWav(lead+n+.9,ltEnd(mk,lead+n).filter(function(m){return m.t>=lead}))}
 function ltMeta(ti,ar){try{if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:ti,artist:ar||'',album:'S.peaking',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'},{src:'icon-192.png',sizes:'192x192',type:'image/png'}]});navigator.mediaSession.playbackState='playing'}catch(e){}}
 function ltPos(){try{var a=LT.a;if(a&&navigator.mediaSession&&navigator.mediaSession.setPositionState&&isFinite(a.duration)&&a.duration>0)navigator.mediaSession.setPositionState({duration:a.duration,playbackRate:1,position:Math.min(a.currentTime,a.duration)})}catch(e){}}
-function ltPlay(blob,ti,ar){if(!ltOn())return false;
+function ltPlay(blob,ti,ar){if(!ltOn())return false;ltSess();
   try{var a=LT.a;if(!a){a=LT.a=new Audio();a.setAttribute('playsinline','');a.preload='auto';a.addEventListener('loadedmetadata',ltPos);a.addEventListener('playing',ltPos);
       if('mediaSession' in navigator){var h=function(k,f){try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}};
         h('pause',function(){avTStop()});h('stop',function(){avTStop()});h('play',function(){if(LT.a&&LT.a.src&&AVT)LT.a.play().catch(function(){})});
@@ -8351,6 +8361,7 @@ function avTBar(btns){var bar=gid('avt');bar.innerHTML='<span>Recupero</span><b>
 function avTimer(sec,o){
   o=o||{};var bar=gid('avt');if(!bar)return;clearInterval(AVT&&AVT.iv);var now=Date.now(),L=o.k&&o.k!=='rest'?5:0;
   AVT={k:o.k||'rest',n:o.n||'',key:o.key||'',sec:sec,t0:now+L*1000,end:now+(L+sec)*1000,lb:-1,done:false};
+  ltSess();if(!ltOn())ltWake(true);
   AVT.btn=AVT.k==='sw'?'<button data-act="avtx">Stop e segna</button>':'<button data-act="avt15">+15 s</button><button data-act="avtx">Stop</button>';avTBar(AVT.btn);
   bar.className='avt'+(L?' prep':'');AVT.cls=bar.className;
   if(o.audio!==false){var ar=(AVT.n?AVT.n+' · ':'')+'S.peaking';
@@ -8364,12 +8375,12 @@ function avTimer(sec,o){
     var l=Math.max(0,Math.ceil((AVT.end-t)/1000));bb.textContent=avMs(l);
     if(!AVT.done){if(AVT.k==='rest')avTL(sp,'Recupero',AVT.n);else avTL(sp,'Conto alla rovescia',AVT.n)}
     ltTitle((AVT.k==='rest'?'Recupero ':'⏱ ')+avMs(l)+(AVT.k==='rest'?'':' · '+AVT.n));
-    if(!LT.ok&&l>0&&l<=3&&l!==AVT.lb){AVT.lb=l;avBeep(880,.16)}
+    if(!LT.ok&&l>0&&l<=3&&l!==AVT.lb){AVT.lb=l;avBeep(880,.16);try{navigator.vibrate&&navigator.vibrate(90)}catch(e){}}
     if(l<=0&&!AVT.done){AVT.done=true;clearInterval(AVT.iv);bar.classList.remove('go');bar.classList.add('end');
       if(AVT.k==='rest'){avTL(sp,'Recupero finito','prossima serie');ltTitle('Recupero finito: prossima serie')}
       else{avFillSec(AVT.key,AVT.sec);avTL(sp,'Tempo!',AVT.sec+' s segnati · tocca ✓');ltTitle('Tempo! Tocca ✓ sulla serie')}
       try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}if(!LT.ok)avBeep(1320,.7);
-      setTimeout(function(){if(AVT&&AVT.done&&LT.a&&LT.a.ended)ltStop()},1500)}};
+      setTimeout(function(){if(AVT&&AVT.done&&LT.a&&LT.a.ended)ltStop()},1500);ltWakeLater()}};
   AVT.tick=tick;tick();AVT.iv=setInterval(tick,250);
 }
 function avT15(){if(!AVT||AVT.k==='sw')return;var now=Date.now();if(now<AVT.t0){AVT.t0+=15000;AVT.end+=15000;return avTimer(Math.round((AVT.end-AVT.t0)/1000),{k:AVT.k,n:AVT.n,key:AVT.key})}
@@ -8378,7 +8389,7 @@ function avT15(){if(!AVT||AVT.k==='sw')return;var now=Date.now();if(now<AVT.t0){
   ltPlay(ltRestWav(rem),(AVT.k==='rest'?'Recupero ':'⏱ ')+avMs(rem),(AVT.n?AVT.n+' · ':'')+'S.peaking')}
 function avTStop(){if(!AVT){ltStop();return}clearInterval(AVT.iv);var t=Date.now();
   if(!AVT.done&&AVT.k!=='rest'&&t>=AVT.t0){var el=AVT.k==='sw'?Math.floor((t-AVT.t0)/1000):Math.round((Math.min(t,AVT.end)-AVT.t0)/1000);if(el>0)avFillSec(AVT.key,el)}
-  ltStop();AVT=null;var b=gid('avt');if(b)b.hidden=true}
+  ltStop();ltWakeLater();AVT=null;var b=gid('avt');if(b)b.hidden=true}
 function avFillSec(key,sec){var R=document.querySelectorAll('.avs'),r=null;for(var i=0;i<R.length;i++)if(R[i].getAttribute('data-k')===key&&!R[i].classList.contains('ok')){r=R[i];break}
   if(!r)return;r.querySelector('.avrp').value=String(sec);avUpd(r);r.classList.add('tfl');setTimeout(function(){r.classList.remove('tfl')},4000);try{r.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&AVT&&AVT.tick)AVT.tick()});
@@ -8395,7 +8406,7 @@ function avUpd(r){var k=r.getAttribute('data-k'),s=+r.getAttribute('data-s'),lg=
   if(!a[s].ok)r.setAttribute('data-ri','');var ri=r.getAttribute('data-ri');if(ri!==''&&ri!=null)a[s].ri=+ri;avSave();
   var c=r.closest('.avc'),L=c.querySelectorAll('.avs'),n=c.querySelectorAll('.avs.ok').length;c.querySelector('.avcnt').textContent=n+'/'+L.length;c.classList.toggle('fin',n>=L.length);rirCard(c)}
 document.addEventListener('input',function(e){if(!AV)return;var r=e.target.closest&&e.target.closest('.avs');if(r)avUpd(r)});
-document.addEventListener('change',function(e){if(!AV)return;if(e.target.id==='avlk'){try{localStorage.setItem('sp_lt',e.target.checked?'1':'0')}catch(x){}if(!e.target.checked)ltStop();return}if(e.target.id==='avwk'){AVS.wk=+e.target.value;avSave();avRender()}});
+document.addEventListener('change',function(e){if(!AV)return;if(e.target.name==='avltm'){var lk=e.target.value==='lock';try{localStorage.setItem('sp_ltm',lk?'lock':'mix')}catch(x){}if(!lk){ltStop();if(AVT)ltWake(true)}else ltWake(false);ltSess();return}if(e.target.id==='avwk'){AVS.wk=+e.target.value;avSave();avRender()}});
 document.addEventListener('click',function(e){
   if(!AV)return;var t=e.target;
   var d=t.closest('[data-avd]');if(d){AVS.day=+d.getAttribute('data-avd');avSave();avRender();window.scrollTo(0,0);return}
@@ -8403,7 +8414,7 @@ document.addEventListener('click',function(e){
     if(on&&!r.querySelector('.avrp').value){var ph=r.querySelector('.avrp').placeholder,tp=r.getAttribute('data-trp')||'';if(/^\d+$/.test(tp))r.querySelector('.avrp').value=tp;else if(/^\d+$/.test(ph))r.querySelector('.avrp').value=ph}
     if(on&&!r.querySelector('.avkg').value&&r.getAttribute('data-pkg'))r.querySelector('.avkg').value=r.getAttribute('data-pkg');
     avUpd(r);
-    if(on){try{AVAC=AVAC||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}var rc=parseInt(r.getAttribute('data-rec'),10),c=r.closest('.avc');
+    if(on){ltSess();try{AVAC=AVAC||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}var rc=parseInt(r.getAttribute('data-rec'),10),c=r.closest('.avc');
       var ss=c.querySelector('.avss');if(rc>0&&!ss){var sn=c.querySelectorAll('.avs.ok').length,tn=c.querySelectorAll('.avs').length;avTimer(rc,{k:'rest',n:(c.querySelector('.avn').firstChild&&c.querySelector('.avn').childNodes.length?String(c.querySelector('.avn').textContent).replace(/\d+\/\d+$/,'').replace(/^SS [A-Z]\s*/,'').trim():'')+(sn<tn?' · poi serie '+(sn+1):' · esercizio finito')})}}
     return}
   var tmb=t.closest('[data-avtm],[data-avtmd],[data-avtmgo]');if(tmb){var bx=tmb.closest('.avtm'),kk=bx.getAttribute('data-k'),TM=(AVS.tm=AVS.tm||{});
@@ -8411,7 +8422,7 @@ document.addEventListener('click',function(e){
     var cfg=TM[kk]||(TM[kk]={m:'cd',s:avTmSec(e0)||30});
     if(tmb.hasAttribute('data-avtm')){cfg.m=tmb.getAttribute('data-avtm');[].forEach.call(bx.querySelectorAll('[data-avtm]'),function(b){b.setAttribute('aria-pressed',String(b===tmb))});bx.querySelector('.avtmc').hidden=cfg.m==='sw';avSave();return}
     if(tmb.hasAttribute('data-avtmd')){cfg.s=Math.max(5,Math.min(900,cfg.s+(+tmb.getAttribute('data-avtmd'))));bx.querySelector('.avtmc b').textContent=avMs(cfg.s);avSave();return}
-    try{AVAC=AVAC||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}
+    ltSess();try{AVAC=AVAC||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}
     avTimer(cfg.m==='sw'?0:cfg.s,{k:cfg.m==='sw'?'sw':'cd',n:e0?e0[0]:'',key:kk});return}
   var fx=t.closest('[data-avfbx]');if(fx){avFbForm(fx.getAttribute('data-avfbx'));return}
   var fi=t.closest('[data-avfi]');if(fi){AVFI=+fi.getAttribute('data-avfi');[].forEach.call(document.querySelectorAll('[data-avfi]'),function(b){b.setAttribute('aria-pressed',String(b===fi))});
