@@ -773,7 +773,7 @@ main input,main select,main textarea{background-color:#fff;color:#000}
 .trtoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1000;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:min(560px,94vw);background:#1d1d1d;color:#fff;border:1px solid #4B0082;border-left:5px solid #4B0082;border-radius:12px;padding:10px 12px;box-shadow:0 8px 26px rgba(0,0,0,.6);font-size:14px}
 .trtoast button{background:#4B0082;color:#fff;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}.trtoast .trx{background:none;padding:4px 8px;font-size:18px}
 .sttr{margin-top:14px;opacity:.9}
-.avnx{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-left:4px solid #4B0082;background:var(--t-pur-bg,#241040);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}.avnx.up{border-left-color:#2e9b55}.avcyn[hidden]{display:none}.cypt{margin:8px 0}.cypt summary{font-weight:700;cursor:pointer}.avnx.dn{border-left-color:#c2410c}.avnx span{font-size:13px;opacity:.9}.avnx .btn{align-self:flex-start;margin-top:4px}
+.avnx{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-left:4px solid #4B0082;background:var(--t-pur-bg,#241040);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}.avnx.up{border-left-color:#2e9b55}.avgmok{margin:6px 0;color:#2e9b55;font-size:14px}.avcyn[hidden]{display:none}.cypt{margin:8px 0}.cypt summary{font-weight:700;cursor:pointer}.avnx.dn{border-left-color:#c2410c}.avnx span{font-size:13px;opacity:.9}.avnx .btn{align-self:flex-start;margin-top:4px}
 .avbw summary small{font-weight:400;opacity:.8}.avbwb{padding:8px 14px 12px}.avbwf{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.avbwf label{display:flex;flex-direction:column;gap:3px;font-size:13px}.avbwf input{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%}
 .avbwl{list-style:none;margin:8px 0 0;padding:0}.avbwl li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.avbwl li span:nth-child(3){flex:1;opacity:.8;font-size:13px}
 .bwch{width:100%;height:auto;max-height:200px;margin:8px 0;color:var(--text)}.bwch .g{stroke:var(--line);stroke-width:1}.bwch .ln{fill:none;stroke:#B794F6;stroke-width:2.5}.bwch circle{fill:#B794F6}.bwch .tg{stroke:#2e9b55;stroke-width:1.5;stroke-dasharray:6 4}.bwch text{fill:currentColor;font-size:11px}.bwch .tgt{fill:#2e9b55}
@@ -1972,8 +1972,8 @@ function openUser(id){
   var u=find(id); if(!u)return;
   var j=function(a){return a&&a.length?a.join(', '):''};
   var pm=[u.peso?fnum(u.peso)+' kg':'',u.alt?fnum(u.alt)+' cm':''].filter(Boolean).join(' · ');
-  var rows=[['Età',ageOf(u)!==''?ageOf(u)+' anni':''],['Sesso',u.sx],['Livello',u.liv],['Peso e altezza',pm],['Ultimo peso segnato',(function(){var l=typeof bwLast==='function'?bwLast(u):null;return l?fnum(l.kg)+' kg il '+fdate(l.d)+(l.src==='at'?' (dall’atleta)':''):''})()],['Obiettivi',j(u.ob)],['Gara / sport obiettivo',u.gara],['Gruppi prioritari',j(u.mus)],['Infortuni',injText(u)],['Certificato medico',[u.cert,u.certd?'scade il '+fdate(u.certd):''].filter(Boolean).join(' · ')],['Split preferito',u.split],['Mesociclo',(function(){var b=prgNow(u);return b?PRGF[b.k].t+' (fino al '+fdate(b.a)+')':''})()],['Fase stagionale',(function(){var p=macFor(u);return p?macLbl(p)+' (fino al '+fdate(p.a)+')':macOn(u)?'macrociclo attivo, nessuna fase oggi':''})()],['Abbonamento',u.abb&&(u.abb.tipo||u.abb.scad)?[u.abb.tipo,u.abb.scad?'scade il '+fdate(u.abb.scad):''].filter(Boolean).join(' · '):''],['Prossimo check-in',u.ckp?fdate(u.ckp)+(u.ckpo?' alle '+u.ckpo:''):''],['Rivalutazione / test',u.rival?fdate(u.rival):''],['Prontezza',(function(){var r=typeof rtNow==='function'?rtNow(u):null;return r&&r.z?'indice '+r.s+' · '+RTZ[r.z].t+(r.e.d!==todayIso()?' (ieri)':''):''})()],['Telefono',u.t],['Email',u.e],['Ultimo check-in',u.ck?fdate(u.ck):'']];
-  rows=rows.filter(function(r){return r[1]||['Fase stagionale','Abbonamento','Prossimo check-in','Rivalutazione / test','Prontezza'].indexOf(r[0])<0});
+  var rows=[['Età',ageOf(u)!==''?ageOf(u)+' anni':''],['Sesso',u.sx],['Livello',u.liv],['Peso e altezza',pm],['Ultimo peso segnato',(function(){var l=typeof bwLast==='function'?bwLast(u):null;return l?fnum(l.kg)+' kg il '+fdate(l.d)+(l.src==='at'?' (dall’atleta)':l.src==='gm'?' (Garmin)':''):''})()],['Obiettivi',j(u.ob)],['Gara / sport obiettivo',u.gara],['Gruppi prioritari',j(u.mus)],['Infortuni',injText(u)],['Certificato medico',[u.cert,u.certd?'scade il '+fdate(u.certd):''].filter(Boolean).join(' · ')],['Split preferito',u.split],['Mesociclo',(function(){var b=prgNow(u);return b?PRGF[b.k].t+' (fino al '+fdate(b.a)+')':''})()],['Fase stagionale',(function(){var p=macFor(u);return p?macLbl(p)+' (fino al '+fdate(p.a)+')':macOn(u)?'macrociclo attivo, nessuna fase oggi':''})()],['Abbonamento',u.abb&&(u.abb.tipo||u.abb.scad)?[u.abb.tipo,u.abb.scad?'scade il '+fdate(u.abb.scad):''].filter(Boolean).join(' · '):''],['Prossimo check-in',u.ckp?fdate(u.ckp)+(u.ckpo?' alle '+u.ckpo:''):''],['Rivalutazione / test',u.rival?fdate(u.rival):''],['Garmin automatico',typeof gmPtTxt==='function'?gmPtTxt(u):''],['Prontezza',(function(){var r=typeof rtNow==='function'?rtNow(u):null;return r&&r.z?'indice '+r.s+' · '+RTZ[r.z].t+(r.e.d!==todayIso()?' (ieri)':''):''})()],['Telefono',u.t],['Email',u.e],['Ultimo check-in',u.ck?fdate(u.ck):'']];
+  rows=rows.filter(function(r){return r[1]||['Garmin automatico','Fase stagionale','Abbonamento','Prossimo check-in','Rivalutazione / test','Prontezza'].indexOf(r[0])<0});
   var btn=function(s,l){return (u[s+'Id']||u[s+'Blob'])?'<button data-act="dl" data-id="'+esc(u.id)+'" data-side="'+s+'">Scarica '+l+'</button>':''};
   var docs=btn('front','fronte')+btn('back','retro'),ps=pqState(u.pq);
   var dl=deadlines(u),ds=dl.filter(function(x){return x.left<=AVV});
@@ -4991,7 +4991,7 @@ function cbLogic(P,u,L,cbw){if(!P)return '';var A=[],s=P.s,disp='«Sport da comb
 // peso attuale → peso di gara (limite della categoria)
 function cbwCalc(w,start,gara){w=w||{};var pa=+w.pa,pg=+w.pg;if(!(pa>0&&pg>0))return null;var d=Math.round((pa-pg)*10)/10,wk=gara&&start&&gara>start?(Date.parse(gara)-Date.parse(start))/6048e5:0,pc=d/pa*100;
   return {pa:pa,pg:pg,d:d,pc:pc,wk:wk,r:wk?d/wk:0,rp:wk?pc/wk:0}}
-function cbwHtml(w,start,gara,u){var C=cbwCalc(w,start,gara),l=u&&typeof bwLast==='function'?bwLast(u):null,lt=l?'<p class="status" style="margin:6px 0 0">Ultimo peso segnato: '+fmt1(l.kg)+' kg il '+fdate(l.d)+(l.src==='at'?' (dall’atleta)':'')+'.</p>':'';
+function cbwHtml(w,start,gara,u){var C=cbwCalc(w,start,gara),l=u&&typeof bwLast==='function'?bwLast(u):null,lt=l?'<p class="status" style="margin:6px 0 0">Ultimo peso segnato: '+fmt1(l.kg)+' kg il '+fdate(l.d)+(l.src==='at'?' (dall’atleta)':l.src==='gm'?' (Garmin)':'')+'.</p>':'';
   if(!C)return '<p class="status" style="margin:6px 0 0">Indica peso attuale e peso di gara: l’app calcola quanto manca per rientrare nella categoria e il ritmo settimanale fino alla gara.</p>'+lt;
   var cat=w.cat?' '+esc(w.cat):'';
   if(C.d<=0)return '<div class="info" style="margin:8px 0 0">✓ <b>Già entro il limite della categoria'+cat+'</b>: '+fmt1(C.pa)+' kg rispetto a '+fmt1(C.pg)+' kg, margine '+fmt1(-C.d)+' kg. Obiettivo fino alla gara: mantenere il peso senza tagli dell’ultimo momento.</div>'+lt;
@@ -8206,7 +8206,7 @@ function shareData(sc,u,lite){
   var r=function(v){return v==null?'':v},wl=function(L){return wuClean(L||[]).map(function(x){return [x.n,x.d||'',x.t]})};
   return {v:1,id:String(sc.id==='__ed'?(ED.sid||'nuova'):sc.id),a:u?u.n:'',n:sc.nome||'Scheda',d:sc.data||'',dl:sc.deload||'',dr:+sc.dr||0,fe:sc.term?(sc.fine||''):'',c:sc.cambio||'',t:todayIso(),
    D:schedaDays(sc).map(function(d){return [d.t||'',d.es.filter(function(e){return e&&e.n}).map(function(e){var x=EXI[ekey(e.n)],nt=r(e.nt);if(x&&nt===exNote(x))nt=1;return [e.n,r(e.s),r(e.r),r(e.rpe),tgK(e),r(e.rec),nt,'',r(e.g)]})]}),
-   W:wl(sc.wuL),C:wl(sc.cdL),ae:u?ageOf(u):'',K:carList(sc.car).map(function(x){var pl=u&&typeof carPlan==='function'?carPlan(x,u):null,pt=pl?carPlanTxt(pl,1):'';return carTxt(x)+(pt?' · '+pt:x.int&&!x.fc&&u?' · FC '+karv(u,x.int).split(' (')[0]:'')}),KT:u&&typeof axKT==='function'?(function(){try{var H=axAll(u),F=fcInfo(u,H);return carList(sc.car).map(function(x){var o=carPlan(x,u,H,F);return o?{tp:x.tp,fam:o.fam,kmin:o.kmin,kmax:o.kmax,v:o.v,fc:o.fc}:null}).filter(Boolean)}catch(e){return []}})():[],wt:sc.wuL&&sc.wuL.length?'':(sc.wu||''),ct:sc.cdL&&sc.cdL.length?'':(sc.cd||''),cm:sc.cdm==='car'?1:0,du:+sc.dur||0,sg:sc.sing?1:0,CY:sc.sing&&sc.cyd&&sc.cyd.length?sc.cyd:null,rb:u&&typeof rbOf==='function'?rbOf(u):null,gx:u&&typeof gxPay==='function'?gxPay(u,sc):null,FW:femShare(sc),G:sc.pw?(sc.gara||''):'',WD:sc.pw&&sc.pw.wk&&!lite?cbShareWD(sc):null,WT:sc.pw&&sc.pw.wk?sc.pw.wk.map(function(x){return [x.pt,x.tp||'',(x.nt||[]).join(' · ')]}):null,WC:cdiShare(sc,u,lite),CS:sc.pw?cbClean(sc.cbs).map(cbLine):null,CW:sc.pw&&sc.cbw&&sc.cbw.pg?{pa:sc.cbw.pa||'',pg:sc.cbw.pg,cat:sc.cbw.cat||''}:null};
+   W:wl(sc.wuL),C:wl(sc.cdL),ae:u?ageOf(u):'',K:carList(sc.car).map(function(x){var pl=u&&typeof carPlan==='function'?carPlan(x,u):null,pt=pl?carPlanTxt(pl,1):'';return carTxt(x)+(pt?' · '+pt:x.int&&!x.fc&&u?' · FC '+karv(u,x.int).split(' (')[0]:'')}),KT:u&&typeof axKT==='function'?(function(){try{var H=axAll(u),F=fcInfo(u,H);return carList(sc.car).map(function(x){var o=carPlan(x,u,H,F);return o?{tp:x.tp,fam:o.fam,kmin:o.kmin,kmax:o.kmax,v:o.v,fc:o.fc}:null}).filter(Boolean)}catch(e){return []}})():[],wt:sc.wuL&&sc.wuL.length?'':(sc.wu||''),ct:sc.cdL&&sc.cdL.length?'':(sc.cd||''),cm:sc.cdm==='car'?1:0,du:+sc.dur||0,sg:sc.sing?1:0,CY:sc.sing&&sc.cyd&&sc.cyd.length?sc.cyd:null,rb:u&&typeof rbOf==='function'?rbOf(u):null,gx:u&&typeof gxPay==='function'?gxPay(u,sc):null,FW:femShare(sc),G:sc.pw?(sc.gara||''):'',WD:sc.pw&&sc.pw.wk&&!lite?cbShareWD(sc):null,WT:sc.pw&&sc.pw.wk?sc.pw.wk.map(function(x){return [x.pt,x.tp||'',(x.nt||[]).join(' · ')]}):null,WC:cdiShare(sc,u,lite),CS:sc.pw?cbClean(sc.cbs).map(cbLine):null,CW:sc.pw&&sc.cbw&&sc.cbw.pg?{pa:sc.cbw.pa||'',pg:sc.cbw.pg,cat:sc.cbw.cat||''}:null,GM:u&&u.gmo&&u.gmo.on?{os:u.gmo.os||''}:null};
 }
 // indirizzo del sito: quello della pagina se è pubblicata (GitHub Pages), altrimenti quello indicato dal PT
 function siteHere(){return /^https?:$/.test(location.protocol)&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)}
@@ -8357,7 +8357,7 @@ async function athleteLive(tok){
     try{var r3=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','rt'));if(r3.exists()){rrt=JSON.parse(r3.data().l||'[]');if(!Array.isArray(rrt))rrt=null}}catch(e){}
     try{var r2=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','fb'));if(r2.exists()){rfb=JSON.parse(r2.data().l||'[]');if(!Array.isArray(rfb))rfb=null}}catch(e){}
     try{var r4=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','ax'));if(r4.exists()){rax=JSON.parse(r4.data().l||'[]');if(!Array.isArray(rax))rax=null}}catch(e){}
-    try{var r5=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','axs'));if(r5.exists())AVHK={l:hkParse(r5.data().l||''),ts:r5.data().ts||null,ut:r5.updateTime||null}}catch(e){}
+    try{var r5=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','axs'));if(r5.exists())AVHK={l:hkParse(r5.data().l||''),m:hkMeta(String(r5.data().l||'')),ts:r5.data().ts||null,ut:r5.updateTime||null}}catch(e){}
     try{var r6=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','bw'));if(r6.exists()){rbw=JSON.parse(r6.data().l||'[]');if(!Array.isArray(rbw))rbw=null}}catch(e){}
     try{localStorage.setItem(ck,JSON.stringify({j:x.j,p:x.p||''}))}catch(e){}
   }catch(e){var c=String((e&&e.code)||(e&&e.message)||e).replace(/^firestore\//,'');
@@ -8373,7 +8373,7 @@ async function athleteLive(tok){
   AVL=avMerge(remote,sv&&sv.l);AVLP=remote?JSON.stringify(remote):'';
   var lf=null;try{lf=JSON.parse(localStorage.getItem(avFbKey())||'null')}catch(e){}AVF=avFbMerge(rfb,lf);AVFP=rfb?JSON.stringify(rfb):'';AVS={day:sv&&sv.s?Math.min(sv.s.day||0,Math.max(0,AV.D.length-1)):0,wk:avNowWk(),tm:sv&&sv.s&&sv.s.tm||{}};if(AV.CY)AVS.day=avCyDay();
   AVNT=off?'Senza connessione: vedi l’ultima versione scaricata della scheda. I carichi che segni arrivano al tuo PT quando riapri il link con internet.':'';
-  bwaInit(tok,rbw);avRtInit(rrt);avAxInit(rax);avRender();
+  bwaInit(tok,rbw);avRtInit(rrt);avAxInit(rax);gmAvApply();avRender();
   var pend=false;try{pend=!!localStorage.getItem('spk_alp_'+tok)}catch(e){}
   if(!off&&(pend||JSON.stringify(AVL)!==AVLP))avPush();
   if(!off&&AVF.length&&JSON.stringify(AVF)!==AVFP)avFbPush();
@@ -8440,7 +8440,7 @@ function avRender(){
      '<div class="avsh"><span>Serie</span><span>Kg</span><span>'+(avTmSec(e)!=null||avTmName(e[0])?'Rip. o secondi':'Ripetizioni')+'</span><span>Fatta</span></div>'+rows+(AV.CY?'<div class="avcyn avnx" role="status" hidden></div>':'')+
      (ex?'<details class="avg"><summary>Come si esegue</summary><div class="avgd">'+legendBody(ex)+'</div></details>':'')+'<button type="button" class="avfbx" data-avfbx="'+esc(e[0])+'">🩹 Fastidio o dolore in questo esercizio?</button></div>'}).join('')||'<p class="status">Nessun esercizio in questa seduta.</p>';
   h+=avWuList(AV.C,AV.ct,AV.cm?'🏃 Cardio di fine seduta':'🧘 Defaticamento')+wcrBox('av')+
-   bwaBox()+avAxBox()+avGxBox()+(AV.live?pwaBox():'')+'<div class="avact"><button class="btn pri" data-act="avsend">Invia i risultati al PT</button><button class="btn" data-act="avcopy">Copia i risultati</button></div><p class="status" id="avst" role="status"></p>'+
+   bwaBox()+avGmBox()+avAxBox()+avGxBox()+(AV.live?pwaBox():'')+'<div class="avact"><button class="btn pri" data-act="avsend">Invia i risultati al PT</button><button class="btn" data-act="avcopy">Copia i risultati</button></div><p class="status" id="avst" role="status"></p>'+
    '<details class="glw"><summary>📖 Glossario dei termini tecnici</summary>'+glossHtml()+'</details>'+
    '<p class="avft">Scheda preparata dal tuo Personal Trainer il '+fdate(AV.t)+'. '+(AV.live?'Serie e kg che segni arrivano al tuo PT (serve internet) e restano anche su questo telefono. Questo link apre solo la tua scheda: non condividerlo.':'Serie e kg che segni restano solo su questo telefono.')+' Per ritrovarla: aggiungi la pagina alla schermata Home (iPhone: Condividi → Aggiungi alla schermata Home; Android: ⋮ → Aggiungi a schermata Home). Apri il link in Safari o Chrome, non dentro WhatsApp o Telegram, così i dati non si perdono.</p></div>'+
    '<div class="avlk avltm" role="radiogroup" aria-label="Come funziona il timer"><b>⏱ Timer del recupero e degli esercizi a tempo</b>'+
@@ -11468,6 +11468,7 @@ function semOf(u){var R=[],Y=[],sc=scAtt(u),act=null,l;
   var rv=rivDate(u);if(rv&&!dlArch(u,'riv',rv.d)){l=-ago(rv.d);if(l>=0&&l<=5)Y.push({k:'riv',t:'Rivalutazione '+(l?'tra '+l+' gg':'oggi')});else if(l<0)R.push({k:'riv',t:'Rivalutazione da fare (era il '+fdate(rv.d)+')'})}
   var rn=typeof rtNow==='function'?rtNow(u):null;if(rn&&rn.z==='r')Y.push({k:'rt',t:'Prontezza bassa'+(rn.e.d===todayIso()?' oggi':' ieri')+' (indice '+rn.s+'): seduta ridotta'});
   try{var bws=typeof bwSem==='function'?bwSem(u):null;if(bws)Y.push(bws)}catch(e){}
+  try{var gms=typeof gmSem==='function'?gmSem(u):null;if(gms)Y.push(gms)}catch(e){}
   var sl=act?stalList(act.sc):[];if(sl.length)Y.push({k:'stal',t:'Forza in stallo: '+sl.map(function(x){return x.n}).join(', '),sid:act.sc.id});
   var pb=prgNext(u);if(pb){l=-ago(pb.da);if(l>=0&&l<=5)Y.push({k:'prg',t:'Cambio mesociclo: '+PRGF[pb.k].t+(l===1?' domani':' tra '+l+' gg')})}
   var nx=macNext(u);if(nx){l=-ago(nx.da);if(l>=0&&l<=5)Y.push({k:'mac',t:'Cambio fase stagionale: '+MACS[nx.k].t+(l?' tra '+l+' gg':' oggi')})}
@@ -11927,9 +11928,9 @@ document.addEventListener('change',function(e){if(!AV||e.target.id!=='avrcsv'||!
 var RTL={},GXT=0;
 async function gxScan(){if(!window.Cloud||!Cloud.user()||!Cloud.linkR)return;GXT=Date.now();var L=SCH.filter(function(s){return s.atok&&s.uid!=='__tpl'&&find(s.uid)}),ch=false;
   for(var i=0;i<L.length;i+=6){await Promise.all(L.slice(i,i+6).map(function(s){var a=JSON.stringify(ALOG[s.id]||null),b=JSON.stringify(RTL[s.id]||null);
-    return Promise.all([logFetch(s).catch(function(){}),Cloud.linkR(s.atok,'rt').then(function(r){RTL[s.id]=r&&Array.isArray(r.l)?r.l:[]},function(){}),Cloud.linkR(s.atok,'ax').then(function(r){RXL[s.id]=r&&Array.isArray(r.l)?r.l:[]},function(){}).then(function(){return Cloud.linkR(s.atok,'axs').then(function(r){if(r&&r.l)RXL[s.id]=(RXL[s.id]||[]).concat(hkParse(r.l))},function(){})})]).then(function(){if(JSON.stringify(ALOG[s.id]||null)!==a||JSON.stringify(RTL[s.id]||null)!==b)ch=true})}))}
+    return Promise.all([logFetch(s).catch(function(){}),Cloud.linkR(s.atok,'rt').then(function(r){RTL[s.id]=r&&Array.isArray(r.l)?r.l:[]},function(){}),Cloud.linkR(s.atok,'ax').then(function(r){RXL[s.id]=r&&Array.isArray(r.l)?r.l:[]},function(){}).then(function(){return Cloud.linkR(s.atok,'axs').then(function(r){if(r&&r.l){RXL[s.id]=(RXL[s.id]||[]).concat(hkParse(r.l));if(typeof r.l==='string')RGM[s.id]=hkMeta(r.l)}},function(){})})]).then(function(){if(JSON.stringify(ALOG[s.id]||null)!==a||JSON.stringify(RTL[s.id]||null)!==b)ch=true})}))}
   if(ch){if(cur==='crm')crmBody();renderNav()}}
-function rtAll(u){var A=[u.rt||[]];schedeOf(u.id,1).forEach(function(s){if(RTL[s.id])A.push(RTL[s.id])});return rtMergeL.apply(null,A)}
+function rtAll(u){var A=[u.rt||[]];schedeOf(u.id,1).forEach(function(s){if(RGM[s.id]&&RGM[s.id].M)A.push(RGM[s.id].M.filter(rtHas));if(RTL[s.id])A.push(RTL[s.id])});return rtMergeL.apply(null,A)}
 function rbOf(u){var H=rtAll(u),b=rtBase(H,addDays(todayIso(),1),null),f=rtNum(u.fcr);return {hr:b.hr||(f>=30&&f<=110?f:null),hrv:b.hrv}}
 function rtNow(u){var H=rtAll(u),e=H.filter(function(x){return x.d>=addDays(todayIso(),-1)}).pop();if(!e)return null;var r=rtCalc(e,H,{hr:rtNum(u.fcr)});if(r){r.e=e;r.H=H}return r}
 function gxSrc(u,skip){var logs=[],pr0={},c=null;schedeOf(u.id,1).forEach(function(s){if(String(s.id)===String(skip))return;var L=ALOG[s.id];if(L&&L.l)logs.push({data:s.data,l:L.l})});
@@ -12180,25 +12181,92 @@ function hkKm(v,tp){v=String(v||'').toLowerCase();var n=gmNum(v);if(n==null||n<=
   if(/\bmi\b|miglia|mile/.test(v))return n*1.609344;if(/km/.test(v))return n;if(/\bm\b|metri|meter|\bmt?$/.test(v))return n/1000;
   return n>60||(tp==='Nuoto'&&n>20)?n/1000:n}
 function hkParse(t){if(Array.isArray(t))return t;var out=[],seen={};
-  String(t||'').split(/\r?\n|\|/).forEach(function(l){var f=l.split(';').map(function(x){return x.trim()});if(f.length<2||!f[1])return;
+  String(t||'').split(/\r?\n|\|/).forEach(function(l){if(/^\s*@/.test(l))return;var f=l.split(';').map(function(x){return x.trim()});if(f.length<2||!f[1])return;
     var a=hkDate(f[1]),b=hkDate(f[2]);if(!a)return;var tp=gmType(f[0]),min=b&&b>a?Math.round((b-a)/60000):null;if(min!=null&&min>1440)min=null;
     var kc=gmNum(f[4]);if(kc!=null&&/kj/i.test(f[4]))kc=kc/4.184;
     var e=gmEntry({dt:a,tp:tp,ti:f[0],min:min,km:hkKm(f[3],tp),kcal:kc!=null?Math.round(kc):null,fc:gmNum(f[5]),fcx:gmNum(f[6]),hasT:true},'a');
     if(!e||seen[e.gk])return;var t0=a.getTime();if(out.some(function(o){return o.tp===e.tp&&Math.abs(o.ts-t0)<=3e5}))return;seen[e.gk]=1;
     var fo=String(f[7]||'').toLowerCase();e.src=/watch|apple/.test(fo)?'Apple Watch (automatico)':/garmin|connect/.test(fo)?'Garmin (automatico)':'Salute (automatico)';e.ts=t0;out.push(e)});return out}
 function hkUrl(tok){return 'https://firestore.googleapis.com/v1/projects/'+FB_CFG.projectId+'/databases/(default)/documents/link/'+tok+'/r/axs?key='+FB_CFG.apiKey}
-function hkHelp(tok){var u=tok?hkUrl(tok):'';
-  return '<details class="avri"><summary><b>⏰ Automatico ogni sera alle 21:00 (iPhone)</b>: Apple Watch o Garmin → Salute → la tua pagina</summary>'+
-   '<p>Lo prepari una volta sola, poi gli allenamenti arrivano da soli ogni sera, anche con il telefono bloccato e senza aprire questa pagina.</p><ol>'+
-   '<li><b>Apple Watch</b>: non serve fare nulla, gli allenamenti dell’app Allenamento (e delle app compatibili) finiscono già in Salute. <b>Garmin</b>: Garmin Connect → Altro (☰) → Impostazioni → App collegate → <i>Salute</i>: attiva la scrittura degli <i>Allenamenti</i>.</li>'+
-   '<li>App <b>Comandi</b> → «+» → nome «Orologio → S.peaking». Aggiungi le azioni:<ol type="a">'+
-    '<li>«Trova campioni di salute» (o «Trova allenamenti», se c’è): tipo <i>Allenamenti</i>, data di inizio <i>negli ultimi 30 giorni</i>.</li>'+
-    '<li>«Ripeti con ogni elemento». Dentro: due «Formatta data» (<i>Data di inizio</i> e <i>Data di fine</i> dell’elemento, formato <i>ISO 8601</i> con l’ora), poi «Testo» con, separati da punto e virgola:<br><code>Tipo;Inizio;Fine;Distanza;Energia attiva;FC media;FC max;Origine</code><br>(metti le variabili al posto delle parole; se un valore non c’è, lascia vuoto ma tieni il «;». «Origine» è la fonte del campione: serve a scrivere «Apple Watch» o «Garmin» nel diario). Fine della ripetizione.</li>'+
-    '<li>«Combina testo»: <i>Risultati della ripetizione</i>, con <i>Nuova riga</i>.</li>'+
+function hkHelp(tok,op){var u=tok?hkUrl(tok):'';
+  return '<details class="avri"'+(op?' open':'')+'><summary><b>⏰ iPhone: automatico ogni sera alle 21:00</b> · Garmin → Salute → la tua pagina</summary>'+
+   '<p>Lo prepari una volta sola, poi ogni sera alle 21:00 i dati arrivano da soli, anche con il telefono bloccato e senza aprire questa pagina.</p><ol>'+
+   '<li><b>Garmin Connect</b> → Altro (☰) → Impostazioni → <i>App collegate</i> → <i>Salute</i>: attiva la scrittura di tutto (Allenamenti, Passi, Sonno, Frequenza cardiaca, Peso). <b>Apple Watch</b>: non serve fare nulla.</li>'+
+   '<li>App <b>Comandi</b> → «+» → nome «Garmin → S.peaking». Aggiungi le azioni nell’ordine:<ol type="a">'+
+    '<li>«Data corrente» → «Formatta data» (<i>ISO 8601</i>, con l’ora) → «Testo»: <code>@Invio;</code> + la data formattata → «Aggiungi a variabile» <b>Dati</b>.</li>'+
+    '<li><b>Allenamenti</b>: «Trova campioni di salute» (o «Trova allenamenti»), tipo <i>Allenamenti</i>, data di inizio <i>negli ultimi 30 giorni</i> → «Ripeti con ogni elemento». Dentro: due «Formatta data» (<i>Data di inizio</i> e <i>Data di fine</i>, ISO 8601 con l’ora), poi «Testo»:<br><code>Tipo;Inizio;Fine;Distanza;Energia attiva;FC media;FC max;Origine</code><br>(le variabili al posto delle parole; se un valore manca lascia vuoto ma tieni il «;») → «Aggiungi a variabile» <b>Dati</b>. Fine della ripetizione.</li>'+
+    '<li><b>Dati di ogni giorno</b>: per <i>Passi</i>, <i>Frequenza cardiaca a riposo</i>, <i>Variabilità della frequenza cardiaca</i> e <i>Peso</i>, un «Trova campioni di salute» con data di inizio <i>negli ultimi 7 giorni</i> e <b>Raggruppa per: Giorno</b>, poi «Ripeti con ogni elemento» con «Formatta data» (Data di inizio, ISO 8601) e il «Testo»:<br><code>@Passi;Data;Valore</code> · <code>@FC riposo;Data;Valore</code> · <code>@HRV;Data;Valore</code> · <code>@Peso;Data;Valore</code><br>→ «Aggiungi a variabile» <b>Dati</b>.</li>'+
+    '<li><b>Sonno</b>: «Trova campioni di salute», tipo <i>Analisi del sonno</i>, <i>negli ultimi 7 giorni</i> (senza raggruppare) → «Ripeti con ogni elemento»: <code>@Sonno;Inizio;Fine;Valore</code> (Inizio e Fine con «Formatta data» ISO 8601) → «Aggiungi a variabile» <b>Dati</b>.</li>'+
+    '<li>«Combina testo»: <i>Dati</i>, con <i>Nuova riga</i>.</li>'+
     '<li>«Ottieni contenuti dell’URL»: l’indirizzo qui sotto, <b>Metodo PATCH</b>, Corpo della richiesta <b>JSON</b>: campo <code>fields</code> di tipo <i>Dizionario</i> → al suo interno <code>l</code> di tipo <i>Dizionario</i> → al suo interno <code>stringValue</code> di tipo <i>Testo</i> = il <i>Testo combinato</i>.</li></ol></li>'+
-   '<li>Comandi → <b>Automazione</b> → «+» → <i>Ora del giorno</i> → <b>21:00</b>, Ogni giorno → <i>Esegui subito</i> → scegli «Orologio → S.peaking».</li></ol>'+
+   '<li>Comandi → <b>Automazione</b> → «+» → <i>Ora del giorno</i> → <b>21:00</b>, <i>Ogni giorno</i> → <i>Esegui subito</i> (senza conferma) → scegli «Garmin → S.peaking».</li></ol>'+
    (u?'<div class="avrurl"><code id="hkurl">'+esc(u)+'</code><button type="button" class="btn sm" data-act="avhkcp">Copia l’indirizzo</button></div>':'<p class="status">Serve il link sempre aggiornato del tuo PT.</p>')+
-   '<p class="status">Prova: esegui il comando a mano, poi riapri questa pagina: gli allenamenti compaiono in «Le mie attività» con «Apple Watch» o «Garmin». Ogni sera manda gli ultimi 30 giorni, quindi un giorno saltato si recupera. Le attività già importate da file non si duplicano, e nemmeno lo stesso allenamento registrato da due orologi (stesso tipo, inizio entro 5 minuti). Funziona solo su iPhone: su Android continua con l’import dei file. Non condividere l’indirizzo: contiene il codice della tua scheda.</p></details>'}
+   '<p class="status">Prova: esegui il comando a mano, poi tocca «↻ Controlla l’ultimo invio»: compare «✓ Ultimo invio automatico» con i dati arrivati. Ogni sera manda gli ultimi 30 giorni di allenamenti e 7 di dati giornalieri, quindi una sera saltata si recupera. Niente doppioni con i file già importati né tra due orologi (stesso tipo, inizio entro 5 minuti). I dati che Garmin non scrive in Salute restano vuoti. Non condividere l’indirizzo: contiene il codice della tua scheda.</p></details>'}
+// ---- Fase 67: Garmin dell'atleta ogni sera alle 21:00 (su richiesta dell'atleta, attivato dal PT) ----
+// iPhone: Garmin Connect scrive in Salute; il Comando rapido (automazione «Ora del giorno» alle 21:00) manda a link/<codice>/r/axs
+// gli allenamenti (ultimi 30 giorni) e i dati di ogni giorno (ultimi 7): righe «@Invio;data», «@Passi;data;valore», «@FC riposo;data;valore»,
+// «@HRV;data;valore», «@Peso;data;valore», «@Sonno;inizio;fine;stato». Android: promemoria nel calendario alle 21:00 e caricamento del file.
+function hkMet(n){n=String(n||'').toLowerCase();return /invio|sent/.test(n)?'sent':/variab|hrv/.test(n)?'hrv':/ripos|resting|rhr/.test(n)?'hr':/pass|step/.test(n)?'stp':/sonn|sleep/.test(n)?'sh':/peso|weight|massa/.test(n)?'kg':''}
+function hkIso(a){return a.getFullYear()+'-'+('0'+(a.getMonth()+1)).slice(-2)+'-'+('0'+a.getDate()).slice(-2)}
+function hkMeta(t){var D={},SL={},sent=null,n=0;if(typeof t!=='string')return {M:[],sent:null,n:0};
+  t.split(/\r?\n|\|/).forEach(function(l){l=l.trim();if(!l)return;if(l.charAt(0)!=='@'){if(l.split(';').length>=2)n++;return}
+    var f=l.slice(1).split(';').map(function(x){return x.trim()}),k=hkMet(f[0]);if(!k)return;var a=hkDate(f[1]),d=a?hkIso(a):rtDate(f[1]);
+    if(k==='sent'){if(a&&(!sent||a>sent))sent=a;return}if(!d||!/^\d{4}-\d\d-\d\d$/.test(d))return;
+    if(k==='sh'){var b=hkDate(f[2]),key=b?hkIso(b):d,S=SL[key]=SL[key]||{as:0,bed:0,v:null},sv=String(f[3]||'');
+      if(a&&b&&b>a){var h=(b-a)/36e5;if(h>16||/svegl|awake/i.test(sv))return;if(/letto|in ?bed/i.test(sv))S.bed+=h;else S.as+=h}
+      else{var v=gmNum(f[2]);if(v==null)return;if(/min/i.test(f[2])||v>24)v=v/60;S.v=v}return}
+    var x=D[d]=D[d]||{d:d,_c:{}},raw=String(f[2]||''),v2=k==='stp'?parseInt(raw.replace(/[^\d]/g,''),10):gmNum(raw);if(v2==null||isNaN(v2))return;
+    if(k==='kg'&&/lb/i.test(raw))v2=v2*0.4536;
+    if(k==='stp')x.stp=(x.stp||0)+v2;else if(k==='kg')x.kg=Math.round(v2*10)/10;else{x._c[k]=(x._c[k]||0)+1;x[k]=x[k]==null?v2:x[k]+(v2-x[k])/x._c[k]}});
+  Object.keys(SL).forEach(function(d){var S=SL[d],h=S.v!=null?S.v:S.as>0?S.as:S.bed;if(h>0){var x=D[d]=D[d]||{d:d,_c:{}};x.sh=Math.round(h*10)/10}});
+  var M=Object.keys(D).sort().map(function(d){var x=D[d];delete x._c;var o=rtClean({d:d,ts:1,src:'Garmin (automatico)',stp:x.stp,hr:x.hr,hrv:x.hrv,sh:x.sh});if(x.kg>=25&&x.kg<=350)o.kg=x.kg;return o}).filter(function(o){return rtHas(o)||o.kg});
+  return {M:M,sent:sent,n:n}}
+function gmAgoTxt(dt){if(!dt)return '';var d=Math.max(0,ago(hkIso(dt))),hm=('0'+dt.getHours()).slice(-2)+':'+('0'+dt.getMinutes()).slice(-2);return (d===0?'oggi':d===1?'ieri':fdate(hkIso(dt)))+' alle '+hm}
+function gmMetTxt(M){var c={stp:0,sh:0,hr:0,hrv:0,kg:0};(M||[]).forEach(function(x){Object.keys(c).forEach(function(k){if(x[k]!=null)c[k]++})});
+  var L=[['stp','passi'],['sh','sonno'],['hr','FC a riposo'],['hrv','HRV'],['kg','peso']].filter(function(x){return c[x[0]]}).map(function(x){return x[1]});return L.length?L.join(', '):''}
+// --- lato atleta ---
+function gmAvApply(){if(!AV||!AVHK||!AVHK.m)return;var M=AVHK.m.M||[];if(!M.length)return;
+  try{var R=M.filter(rtHas);if(R.length){var a=JSON.stringify(AVR);AVR=rtMergeL(R,AVR);if(JSON.stringify(AVR)!==a)avRtSave()}}catch(e){}
+  try{if(BWA){var have={};BWA.L.forEach(function(x){if(x&&x.d)have[x.d]=1});var N=M.filter(function(x){return x.kg&&!have[x.d]}).map(function(x){return {d:x.d,kg:x.kg,ts:1,gm:1}});if(N.length){BWA.L=bwMerge(BWA.L,N);bwaLocal();bwaPush()}}}catch(e){}}
+function gmIos(){var o=AV&&AV.GM&&AV.GM.os;return o==='ios'?true:o==='and'?false:/iphone|ipad|ipod|macintosh/i.test(navigator.userAgent)}
+function avGmBox(){if(!AV||!AV.GM)return '';var m=AVHK&&AVHK.m,s=m&&m.sent,dd=s?ago(hkIso(s)):null,ios=gmIos(),M=m?m.M:[];
+  var stt=s?(dd>=2?'<div class="warn" style="margin:6px 0">⚠ L’ultimo invio automatico è di '+esc(gmAgoTxt(s))+': controlla che l’automazione delle 21:00 sia attiva (Comandi → Automazione) e che Garmin Connect sia sincronizzato.</div>':'<p class="avgmok">✓ Ultimo invio automatico: <b>'+esc(gmAgoTxt(s))+'</b>'+(m.n?' · '+m.n+(m.n===1?' allenamento':' allenamenti'):'')+(gmMetTxt(M)?' · '+esc(gmMetTxt(M)):'')+'</p>')
+    :'<p class="status" style="margin:6px 0">'+(ios?'Non è ancora arrivato nessun invio: preparalo una volta seguendo i passi qui sotto (5 minuti), poi i dati partono da soli ogni sera alle 21:00.':'Ogni sera alle 21:00 ti arriva il promemoria: carichi il file di Garmin Connect e i dati arrivano al tuo PT.')+'</p>';
+  var and='<details class="avri"'+(ios?'':' open')+'><summary><b>🤖 Android: ogni sera alle 21:00 con il promemoria</b></summary>'+
+    '<p>Su Android una pagina web non può leggere da sola i dati dell’orologio. Ogni sera alle 21:00 il calendario ti ricorda di farlo: tocchi il link del promemoria e carichi il file di Garmin Connect (circa un minuto).</p>'+
+    '<div class="avrtb"><button type="button" class="btn sm pri" data-act="avgmics">📅 Aggiungi il promemoria delle 21:00 al calendario</button></div>'+gmPick('avxgmf','avxgst')+gmPhone()+'</details>';
+  return '<details class="avc avgm"'+(!s||dd>=2?' open':'')+'><summary class="avn">⌚ Il tuo Garmin · ogni sera alle 21:00</summary>'+
+   '<p class="status" style="margin:4px 0 6px">Il tuo PT ha attivato il caricamento dei dati del tuo Garmin: allenamenti, passi, sonno, FC a riposo, HRV e peso, quelli che il tuo orologio registra. Li vede nel tuo diario e nella prontezza.</p>'+stt+
+   (ios?hkHelp(AV.tok,1)+and:and+hkHelp(AV.tok))+
+   '<div class="avrtb"><button type="button" class="btn sm" data-act="avgmre">↻ Controlla l’ultimo invio</button></div></details>'}
+function gmIcs(){var url=location.href.split('#')[0]+'#a='+AV.tok,t=todayIso(),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',tit='⌚ Carica i dati del Garmin su S.peaking';
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//S.peaking//Garmin//IT','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:spk-gm-'+AV.tok.slice(0,10)+'@speaking','DTSTAMP:'+now,
+   'DTSTART:'+icsD(t)+'T210000','DTEND:'+icsD(t)+'T211000','RRULE:FREQ=DAILY','SUMMARY:'+icsEsc(tit),'URL:'+url,
+   'DESCRIPTION:'+icsEsc('Apri la tua scheda e carica il file di Garmin Connect (Attività → Esporta CSV):\n'+url),
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(tit),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
+  saveBlob(new Blob([ics],{type:'text/calendar'}),'promemoria-garmin-21.ics').then(function(){st('avxgst','Aprilo e scegli «Aggiungi» nel calendario: il promemoria suona ogni sera alle 21:00 con il link della tua scheda.')},function(){st('avxgst','Download non riuscito.')})}
+document.addEventListener('click',function(e){if(!AV||!e.target.closest)return;var a=e.target.closest('[data-act="avgmics"],[data-act="avgmre"]');if(!a)return;e.preventDefault();
+  if(a.getAttribute('data-act')==='avgmics')gmIcs();else location.reload()});
+// --- lato PT ---
+var RGM={};
+function gmStat(u){var best=null;schedeOf(u.id,1).forEach(function(s){var m=RGM[s.id];if(m&&(!best||(m.sent&&(!best.sent||m.sent>best.sent))))best=m});return best}
+function gmOn(u){return !!(u&&u.gmo&&u.gmo.on)}
+function gmPtTxt(u){if(!gmOn(u))return '';var m=gmStat(u),os=u.gmo.os==='and'?'Android, promemoria alle 21:00':'iPhone, automatico alle 21:00';
+  return os+(m&&m.sent?' · ultimo invio '+gmAgoTxt(m.sent)+(gmMetTxt(m.M)?' ('+gmMetTxt(m.M)+')':''):u.gmo.os==='and'?'':' · nessun invio ancora')}
+function gmSem(u){if(!gmOn(u)||u.gmo.os==='and')return null;var m=gmStat(u),since=m&&m.sent?ago(hkIso(m.sent)):u.gmo.dt?ago(u.gmo.dt):0;if(!window.Cloud||!Cloud.user())return null;
+  if(since>=2)return {k:'gm',t:m&&m.sent?'Garmin: dati non arrivati da '+since+' giorni':'Garmin automatico attivato da '+since+' giorni, nessun invio'};return null}
+function gmPtBox(u){var g=u.gmo||{};return '<div class="keyd" style="margin:0 0 10px"><h4 style="margin:0 0 6px">⌚ Garmin dell’atleta ogni sera alle 21:00</h4>'+
+  '<label class="nck"><input type="checkbox" id="gmo_on"'+(g.on?' checked':'')+'> L’atleta chiede di caricare i dati del suo Garmin</label> '+
+  '<label class="fl" style="display:inline-flex;margin-left:10px">Telefono <select id="gmo_os"><option value="ios"'+(g.os!=='and'?' selected':'')+'>iPhone (automatico)</option><option value="and"'+(g.os==='and'?' selected':'')+'>Android (promemoria)</option></select></label> '+
+  '<button type="button" class="btn sm pri" data-act="gmosave" data-id="'+esc(u.id)+'">Salva</button>'+
+  '<p class="status" style="margin:6px 0 0">'+(g.on?esc(gmPtTxt(u))+'. ':'')+'Con la spunta, nel link della scheda l’atleta trova la guida: su iPhone un Comando rapido manda ogni sera alle 21:00 allenamenti, passi, sonno, FC a riposo, HRV e peso (Garmin Connect li scrive in Salute); su Android un promemoria alle 21:00 nel calendario e il caricamento del file. I dati entrano nel diario, nella prontezza e in «Peso e misure».</p></div>'}
+document.addEventListener('click',async function(e){var a=e.target.closest&&e.target.closest('[data-act="gmosave"]');if(!a)return;var u=find(a.getAttribute('data-id'));if(!u)return;
+  var on=!!(gid('gmo_on')&&gid('gmo_on').checked),os=gid('gmo_os')?gid('gmo_os').value:'ios',old=u.gmo||{},nu=Object.assign({},u,{gmo:on?{on:1,os:os,dt:old.on?(old.dt||todayIso()):todayIso()}:{on:0,os:os}});
+  try{await Store.put('utenti',nu);var k=U.indexOf(u);if(k>-1)U[k]=nu;u=nu}catch(er){st('axst',saveErr());return}
+  var L=SCH.filter(function(s){return String(s.uid)===String(u.id)&&s.atok&&!s.aoff}),ok=0,msg;
+  if(window.Cloud&&Cloud.user()){for(var i=0;i<L.length;i++){try{await Cloud.linkPut(L[i]);ok++}catch(er){}}}
+  msg=on?(L.length?(ok?'✓ Attivato: '+ok+(ok===1?' link aggiornato':' link aggiornati')+'. L’atleta trova «⌚ Il tuo Garmin» nella pagina della scheda.':'Attivato. Accedi al cloud: il link dell’atleta si aggiorna al prossimo salvataggio della scheda.'):'Attivato. L’atleta lo trova nel link della prossima scheda condivisa.'):'Disattivato: il riquadro sparisce dal link dell’atleta.';
+  axOpen(u.id,AXV.ws,msg)});
 // legge uno o più file: attività (CSV, FIT, ZIP, TCX, GPX) e, se il CSV è quello giornaliero, la FC a riposo per la prontezza
 async function gmFiles(files,by){var E=[],RT=[],err=[],lim=addDays(todayIso(),-366);
   var one=async function(name,buf){try{if(/\.zip$/i.test(name)){for(var z of await unzipAll(buf))await one(z.name,z.buf);return}
@@ -12259,10 +12327,10 @@ function axKT(u,H,F){var sc=schedeOf(u.id).filter(function(s){return carList(s.c
 
 // ---------- lato PT: diario dell'atleta ----------
 var AXV={uid:null,ws:''};
-async function axFetch(u){if(!window.Cloud||!Cloud.user()||!Cloud.linkR)return;await Promise.all(schedeOf(u.id,1).filter(function(s){return s.atok}).slice(0,4).map(function(s){return Cloud.linkR(s.atok,'ax').then(function(r){RXL[s.id]=r&&Array.isArray(r.l)?r.l:[]},function(){}).then(function(){return Cloud.linkR(s.atok,'axs').then(function(r){if(r&&r.l)RXL[s.id]=(RXL[s.id]||[]).concat(hkParse(r.l))},function(){})})}))}
+async function axFetch(u){if(!window.Cloud||!Cloud.user()||!Cloud.linkR)return;await Promise.all(schedeOf(u.id,1).filter(function(s){return s.atok}).slice(0,4).map(function(s){return Cloud.linkR(s.atok,'ax').then(function(r){RXL[s.id]=r&&Array.isArray(r.l)?r.l:[]},function(){}).then(function(){return Cloud.linkR(s.atok,'axs').then(function(r){if(r&&r.l){RXL[s.id]=(RXL[s.id]||[]).concat(hkParse(r.l));if(typeof r.l==='string')RGM[s.id]=hkMeta(r.l)}},function(){})})}))}
 function axOpen(uid,ws,msg){var u=find(uid);if(!u)return;AXV.ws=ws||(String(AXV.uid)===String(uid)&&AXV.ws)||wkKey(todayIso());AXV.uid=uid;var H=axAll(u),F=fcInfo(u,H),W=axWeek(H,AXV.ws),A=axAcwr(H,F),KT=axKT(u,H,F);
   modal('<h3>🗓 Diario attività · '+esc(u.n+' '+u.c)+'</h3><p class="status" style="margin:0 0 10px">Tutto quello che fa fuori dalla scheda e in palestra: cardio, judo, sport. Le attività arrivano dall’orologio Garmin (file esportati), dal link dell’atleta o le segni qui. Entrano nel calcolo dei km massimi e del carico settimanale.</p>'+
-   wkNav('ax',AXV.ws)+axSumHtml(W,F,KT)+(A?'<p>'+acwrTxt(A)+'</p>':'')+
+   gmPtBox(u)+wkNav('ax',AXV.ws)+axSumHtml(W,F,KT)+(A?'<p>'+acwrTxt(A)+'</p>':'')+
    '<p class="status">FC: '+esc(fcSrcTxt(F)||'aggiungi età e FC a riposo nell’anamnesi o importa i dati dell’orologio')+'.</p>'+
    axRowsHtml(W,F,'ax',function(){return true})+'<div class="status" id="axst" role="status">'+esc(msg||'')+'</div>'+
    '<div class="mrow"><button data-act="axback" data-id="'+esc(u.id)+'">← Atleta</button><button data-act="axcsv">Esporta CSV</button><button data-act="axref">↻ Aggiorna dal link</button><button class="blk" data-act="axgm">⌚ Importa da Garmin</button><button class="pri" data-act="axadd">+ Aggiungi attività</button></div>');
@@ -13117,6 +13185,7 @@ async function bwScan(){if(!window.Cloud||!Cloud.user()||typeof U==='undefined')
   for(var i=0;i<U.length;i+=4){var r=await Promise.all(U.slice(i,i+4).map(function(u){return bwFetchU(u).catch(function(){return false})}));if(r.some(Boolean))ch=true}
   if(ch){if(cur==='crm'&&typeof crmBody==='function')crmBody();renderNav()}}
 function bwAll(u){if(!u)return [];var B=bwl(),A=[(u.bw||[]).map(function(x){return Object.assign({},x,{src:'pt'})})];
+  schedeOf(u.id,1).forEach(function(s){var m=RGM[s.id];if(m&&m.M)A.push(m.M.filter(function(x){return x.kg}).map(function(x){return {d:x.d,kg:x.kg,ts:1,src:'gm'}}))});
   bwToks(u).forEach(function(t){if(B[t])A.push(B[t].map(function(x){return Object.assign({},x,{src:'at'})}))});
   return bwShow(bwMerge.apply(null,A))}
 function bwLast(u){var K=bwAll(u).filter(function(x){return +x.kg>0});return K.length?K[K.length-1]:null}
@@ -13168,7 +13237,7 @@ document.addEventListener('click',async function(e){var a=e.target.closest&&e.ta
   bwModal(u.id,v==='anam'?'Peso dell’anamnesi aggiornato.':v==='rm'?'Misura eliminata.':'✓ Misura salvata.');renderNav()},true);
 // nutrizione: ultimo peso segnato rispetto a quello del piano
 function bwNutHtml(P,u){if(!P||!u)return '';var l=bwLast(u);if(!l)return '';var pk=+P.kg||+u.peso||0,diff=pk?l.kg-pk:0,K=bwAll(u);
-  return '<div class="info" style="margin:10px 0 0">⚖️ Ultimo peso segnato: <b>'+fmt1(l.kg)+' kg</b> il '+fdate(l.d)+(l.src==='at'?' (dall’atleta)':'')+(pk?' · nel piano '+fmt1(pk)+' kg':'')+'. '+bwTrendTxt(K)+'.'+
+  return '<div class="info" style="margin:10px 0 0">⚖️ Ultimo peso segnato: <b>'+fmt1(l.kg)+' kg</b> il '+fdate(l.d)+(l.src==='at'?' (dall’atleta)':l.src==='gm'?' (Garmin)':'')+(pk?' · nel piano '+fmt1(pk)+' kg':'')+'. '+bwTrendTxt(K)+'.'+
    (pk&&Math.abs(diff)>=0.5?'<div class="mrow" style="justify-content:flex-start;margin-top:6px"><button type="button" class="btn sm" data-bwnut="'+esc(String(l.kg))+'">Usa '+fmt1(l.kg)+' kg nel fabbisogno del piano</button></div>':'')+'</div>'}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-bwnut]');if(!a||typeof NU==='undefined'||!NU.P)return;e.preventDefault();e.stopPropagation();
   NU.P.kg=+a.getAttribute('data-bwnut');NU.dirty=true;if(typeof nutEditor==='function')nutEditor();showNotice('Peso del piano aggiornato a '+fmt1(NU.P.kg)+' kg: salva il piano per aggiornare calorie e grammature.')},true);
