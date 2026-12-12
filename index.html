@@ -6077,6 +6077,7 @@ function ssRead(){var g=function(c){return [].map.call(document.querySelectorAll
 // costruisce la giornata con le stesse regole del generatore (profilo, PAR-Q, test, infortuni, attrezzi) più le richieste
 function ssBuild(u,o){
   var c=profile(u),rit=o.appr==='rit',rig=o.appr==='rig',tg=function(k){return o.tags.indexOf(k)>-1},ph=rit?ssPh(o.n,o.fer):0,P=SSPH[ph];
+  if(o.pen)Object.keys(o.pen).forEach(function(n){c.bonus[n]=(c.bonus[n]||0)-4*o.pen[n]});
   if(u.luogo==='casa')c.home=homeOf('casa',u.heq);
   if(rit){c.lvl=1;c.avoid.pl=1}if(tg('noj')||rig)c.avoid.pl=1;
   EXDB.forEach(function(e){if(tg('mac')){if(hasEq(e,'m')||hasEq(e,'c'))c.bonus[e.n]=(c.bonus[e.n]||0)+3;else if(e.role==='main'||e.role==='acc'||e.role==='iso')c.avoidN[e.n]=1}
@@ -6141,6 +6142,9 @@ function cyPh(i,N,ap,fer){
   if(ap==='rit'){var b=Math.min(3,ssPh(i,fer)),q=N>=4?Math.max(1,Math.floor(N/4)):0;return q&&i>N-q?4:b}
   if(ap==='ob')return Math.min(4,2+Math.floor((i-1)*3/N));
   return Math.min(4,1+Math.floor((i-1)*4/N))}
+// fase 65b: varianti a rotazione, così almeno 3 sedute di fila sono diverse prima che una si ripeta (Full Body A, B, C · Upper A, Lower A, Upper B, Lower B…)
+function cyVar(T){var K=[],V=[];T.forEach(function(t,i){var v=0;while(v<3&&K.slice(Math.max(0,i-2),i).indexOf(t+'|'+v)>-1)v++;V.push(v);K.push(t+'|'+v)});return V}
+function cyVL(t,v,T,V){var multi=T.some(function(x,i){return x===t&&V[i]>0});return DTT[t]+(multi?' '+'ABC'.charAt(v):'')}
 function cyObTxt(u){return (u&&u.ob&&u.ob.length?u.ob.join(', '):'obiettivo dell’anamnesi')}
 function cyP(ph,c,u){var P;
   if(ph<4)P=Object.assign({},SSPH[ph]);
@@ -6165,7 +6169,7 @@ function cyModal(uid){var u=find(uid);if(!u)return;var opt=function(L,v){return 
    '<label class="fl">Tipo delle sedute<select id="cy_pat">'+opt(CYPAT,'F')+'</select></label>'+
    '<label class="fl">Durata complessiva (min)<input id="cy_dur" type="number" min="15" max="240" step="5" inputmode="numeric" value="'+esc(u.tdur||'')+'" placeholder="es. 60"></label></div>'+
    '<div class="kick" style="margin:12px 0 6px">Giorni della settimana (per proporre le date)</div><div class="sstags">'+[1,2,3,4,5,6,0].map(function(w){return '<label class="nck"><input type="checkbox" class="cy_wd" value="'+w+'"'+((f>=4?[1,2,4,5]:f===2?[2,5]:[1,3,5]).indexOf(w)>-1?' checked':'')+'> '+CYWD[w]+'</label>'}).join('')+'</div>'+
-   '<div class="kick" style="margin:14px 0 6px">Le sedute · data, tipo e fase</div><p class="status" style="margin:0 0 6px">Ogni data si cambia a mano; le date si ricalcolano solo cambiando prima seduta o giorni.</p><div id="cyrows"></div><p class="status" id="cyhint" style="margin:6px 0 0"></p>'+
+   '<div class="kick" style="margin:14px 0 6px">Le sedute · data, tipo e fase</div><p class="status" style="margin:0 0 6px">Le sedute ruotano: almeno 3 sedute di fila sono sempre diverse (es. Full Body A, B, C oppure Upper A, Lower A, Upper B, Lower B), poi la rotazione si ripete. Ogni data si cambia a mano; le date si ricalcolano solo cambiando prima seduta o giorni.</p><div id="cyrows"></div><p class="status" id="cyhint" style="margin:6px 0 0"></p>'+
    '<div class="kick" style="margin:14px 0 6px">Richieste del cliente</div><div class="sstags">'+SSTAG.map(function(x){return '<label class="nck"><input type="checkbox" class="cy_tag" value="'+x[0]+'"> '+esc(x[1])+'</label>'}).join('')+'</div>'+
    '<div class="kick" style="margin:12px 0 6px">Muscoli da curare di più (facoltativo)</div><div class="sstags">'+SSFOC.map(function(m){return '<label class="nck"><input type="checkbox" class="cy_foc" value="'+m+'"> '+esc(m)+'</label>'}).join('')+'</div>'+
    '<label class="fl full" style="margin-top:10px">Altre richieste o note (vanno nella logica di lavoro)<textarea id="cy_note" rows="2" placeholder="Es. può venire solo martedì e venerdì; vuole imparare i fondamentali prima della scheda"></textarea></label>'+
@@ -6183,7 +6187,8 @@ function cyFill(mode){var box=gid('cyrows');if(!box)return;var n=Math.max(1,Math
 function cySync(){var box=gid('cyrows');if(!box)return;var ap=gid('cy_ap').value,fer=gid('cy_fer').value,R=cyRowsRead(),N=R.length,gb=document.querySelector('[data-act="cygo"]'),u=gb?find(gb.getAttribute('data-uid')):null,c=u?profile(u):null;
   [].forEach.call(document.querySelectorAll('.cyrit'),function(e){e.hidden=ap!=='rit'});
   var ord=R.map(function(r,i){return {i:i,d:r.d}}).sort(function(a,b){return String(a.d).localeCompare(String(b.d))||a.i-b.i}),pos={};ord.forEach(function(x,k){pos[x.i]=k+1});
-  [].forEach.call(box.querySelectorAll('.cyr'),function(r,i){var ph=cyPh(pos[i],N,ap,fer),P=cyP(ph,c,u);r.querySelector('.cy_ph').textContent=(R[i].d?cyDayLbl(R[i].d)+' · ':'')+'fase '+ph+' · '+(P.t||'')+' · '+cyPhTxt(P)});
+  var oT=ord.map(function(x){return R[x.i].t}),oV=cyVar(oT);
+  [].forEach.call(box.querySelectorAll('.cyr'),function(r,i){var ph=cyPh(pos[i],N,ap,fer),P=cyP(ph,c,u);r.querySelector('.cy_ph').textContent=(R[i].d?cyDayLbl(R[i].d)+' · ':'')+cyVL(R[i].t,oV[pos[i]-1],oT,oV)+' · fase '+ph+' · '+(P.t||'')+' · '+cyPhTxt(P)});
   var D=ord.map(function(x){return x.d}).filter(Boolean),h=[];
   var OT=ord.filter(function(x){return x.d}).map(function(x){return R[x.i].t});
   for(var k=1;k<D.length;k++){var g=Math.round((Date.parse(D[k])-Date.parse(D[k-1]))/864e5);if(g===0)h.push('due sedute il '+fdate(D[k]));else if(g===1&&(OT[k]===OT[k-1]||OT[k]==='F'||OT[k-1]==='F'))h.push('stessi muscoli in giorni consecutivi il '+fdate(D[k-1]).slice(0,5)+' e il '+fdate(D[k]).slice(0,5))}
@@ -6203,17 +6208,21 @@ function cyPresc(r,P,ph,rep){var R=exRole(r);
 function cyBuild(u,o){
   var R=o.rows.map(function(r,i){return {d:r.d,t:r.t,i:i}}).sort(function(a,b){return String(a.d).localeCompare(String(b.d))||a.i-b.i}),N=R.length,base={},c=null,rit=o.ap==='rit';
   var tags=o.tags.slice();if(o.ap!=='ob'&&tags.indexOf('noj')<0)tags.push('noj');
-  R.forEach(function(r){if(base[r.t])return;var B=ssBuild(u,{d:r.d,appr:rit?'rit':'req',t:r.t,dur:o.dur,fer:o.fer,n:3,tags:tags,focus:o.focus,note:''});base[r.t]={es:B.sc.days[0].es,cdc:B.sc.cdc};if(!c)c=B.c});
-  var cnt={},phs={},days=R.map(function(r,k){var ph=cyPh(k+1,N,o.ap,o.fer),P=cyP(ph,c,u),key=ph+'|'+r.t;cnt[key]=(cnt[key]||0)+1;(phs[ph]=phs[ph]||[]).push(k+1);
-    var es=JSON.parse(JSON.stringify(base[r.t].es)).filter(function(x){return x.n}).map(function(x){return cyPresc(x,P,ph,cnt[key])});
+  var T=R.map(function(r){return r.t}),V=cyVar(T);R.forEach(function(r,k){r.v=V[k]});
+  R.slice().sort(function(a,b){return a.v-b.v}).forEach(function(r){var bk=r.t+'|'+r.v;if(base[bk])return;var pen={};for(var w=0;w<r.v;w++)(base[r.t+'|'+w]?base[r.t+'|'+w].es:[]).forEach(function(x){if(x.n)pen[x.n]=(pen[x.n]||0)+1});
+    var B=ssBuild(u,{d:r.d,appr:rit?'rit':'req',t:r.t,dur:o.dur,fer:o.fer,n:3,tags:tags,focus:o.focus,note:'',pen:pen});base[bk]={es:B.sc.days[0].es,cdc:B.sc.cdc};if(!c)c=B.c});
+  var cnt={},phs={},days=R.map(function(r,k){var ph=cyPh(k+1,N,o.ap,o.fer),P=cyP(ph,c,u),key=ph+'|'+r.t+'|'+r.v;cnt[key]=(cnt[key]||0)+1;(phs[ph]=phs[ph]||[]).push(k+1);
+    var es=JSON.parse(JSON.stringify(base[r.t+'|'+r.v].es)).filter(function(x){return x.n}).map(function(x){return cyPresc(x,P,ph,cnt[key])});
     var mob=es.filter(function(x){return exRole(x)==='mob'}),oth=es.filter(function(x){return exRole(x)!=='mob'});if(oth.length>P.max)es=oth.slice(0,P.max).concat(mob);
-    return {t:(k+1)+' · '+cyDayLbl(r.d)+' · '+DTT[r.t],es:es.length?es:[{}],dt:r.d,ph:ph}});
+    return {t:(k+1)+' · '+cyDayLbl(r.d)+' · '+cyVL(r.t,r.v,T,V),es:es.length?es:[{}],dt:r.d,ph:ph}});
   var D=R.map(function(r){return r.d}),d0=D[0],d1=D[N-1],wks=Math.max(1,Math.ceil((Math.round((Date.parse(d1)-Date.parse(d0))/864e5)+1)/7)),fr=Math.max(1,Math.min(7,Math.round(N/wks)));
-  var wuL=autoWU(days,c),cdL=autoCD(days,c),cdc=base[R[0].t].cdc;
+  var wuL=autoWU(days,c),cdL=autoCD(days,c),cdc=base[R[0].t+'|0'].cdc;
   var L=['Ciclo di '+N+(N===1?' seduta':' sedute')+' a date precise, dal '+fdate(d0)+' al '+fdate(d1)+' ('+CYAPS[o.ap]+'): costruisce le basi con una progressione da una seduta all’altra; dopo l’ultima seduta parte la scheda completa sull’obiettivo ('+cyObTxt(u)+').'];
-  L.push('Calendario: '+days.map(function(d,k){return 'seduta '+(k+1)+' '+cyDayLbl(d.dt)+' '+DTT[R[k].t]+' (fase '+d.ph+')'}).join('; ')+'.');
+  L.push('Calendario: '+days.map(function(d,k){return 'seduta '+(k+1)+' '+cyDayLbl(d.dt)+' '+cyVL(R[k].t,R[k].v,T,V)+' (fase '+d.ph+')'}).join('; ')+'.');
   L.push('Progressione: '+Object.keys(phs).map(function(p){var P=cyP(+p,c,u),s=phs[p];return (P.t||'')+' (sedute '+(s.length>1?s[0]+'–'+s[s.length-1]:s[0])+'): '+cyPhTxt(P)}).join(' → ')+'.');
-  L.push('Gli stessi esercizi restano per tutto il ciclo, così i carichi segnati si confrontano: quando una seduta si ripete nella stessa fase, +1 ripetizione o +2,5% del carico se l’ultima serie è uscita facile. Nelle prime sedute niente cedimento, macchine e movimenti guidati per primi, tecnica e respirazione (niente apnea).');
+  var NV={};R.forEach(function(r){NV[r.t+'|'+r.v]=cyVL(r.t,r.v,T,V)});var NVL=Object.keys(NV).map(function(k){return NV[k]});
+  if(N>=3)L.push('Rotazione: '+NVL.length+' sedute diverse ('+NVL.join(', ')+'): almeno 3 sedute di fila sono sempre diverse, poi la rotazione si ripete; le varianti cambiano gli esercizi sugli stessi schemi motori.');
+  L.push('Ogni seduta della rotazione tiene gli stessi esercizi quando si ripete, così i carichi segnati si confrontano: quando una seduta si ripete nella stessa fase, +1 ripetizione o +2,5% del carico se l’ultima serie è uscita facile. Nelle prime sedute niente cedimento, macchine e movimenti guidati per primi, tecnica e respirazione (niente apnea).');
   if(rit){var F=SSFER.filter(function(x){return x[0]===o.fer})[0];L.push('Rientro dopo una lunga pausa (fermo da '+(F?F[1].toLowerCase():'molto tempo')+'): le fasi seguono le regole del rientro (chi è fermo da oltre un anno resta una seduta in più per fase). L’indolenzimento dei primi giorni (DOMS) è normale: se è forte, la seduta dopo resta nella stessa fase.')}
   L.push('Lasciare 48–72 ore tra due sedute che allenano gli stessi muscoli.');
   if(o.nx)L.push('Dopo il ciclo: scheda completa sull’obiettivo dal '+fdate(o.nx)+' (Generatore; se mancano, prima i test funzionali).');
