@@ -4204,7 +4204,178 @@ var EXRAW9=[
   'Ingressi alle gambe (double-leg) esplosivi':{ginoc:2,lomb:1,cerv:1},'Uscite d’anca (hip escape) con elastico':{lomb:1},'Difese e contrattacchi a coppie':{spalla:1},'Transizioni in piedi e a terra':{spalla:1,ginoc:1,lomb:1,cerv:1},
   'Lotta a terra a posizione (situazionale)':{cerv:1,spalla:1,gomito:1,ginoc:1},'Sparring condizionato':{cerv:1,spalla:1,polso:1,ginoc:1},'Lotta a tempo (in piedi e a terra)':{cerv:2,spalla:2,ginoc:2,lomb:1}};
  EXRAW9.forEach(function(r){EXM[r[0]]={spo:'comb',iz:Z[r[0]]||{}};if(r[2]==='t')EXM[r[0]].cs=1})})();
-var EXDB=EXRAW.concat(EXRAW2,EXRAW3,EXRAW4,EXRAW5,EXRAW6,EXRAW7,EXRAW8,EXRAW9).map(function(r,i){return {n:r[0],p:r[1],sub:r[2],m:r[3],sy:r[4]?r[4].split(','):[],lv:r[5],role:r[6],fl:r[7]?r[7].split(','):[],mp:r[8],ms:r[9],sc:r[10],as:r[11],ec:r[12],co:r[13],si:r[14],eq:(r[15]||EQO[r[0]]||'w').split(','),x:i>=EXRAW.length?1:0}});
+// Esercizi della dispensa «Triathlon» (fase 63): nuoto, bici, corsa, combinati e transizioni
+var EXRAW10=[
+['Nuoto: tecnica a stile libero','Carry','k','','',1,'cond','','Dorsali, deltoidi, tricipiti, core','Battuta di gambe, rotatori della spalla',
+ 'Esercizi di tecnica per assetto, scivolamento e coordinazione della bracciata: la base di tutta la preparazione a nuoto, soprattutto per chi impara da adulto.',
+ 'In piscina, dopo 200–400 m di riscaldamento a stile libero. Pull-buoy e tavoletta a portata di mano; boccaglio frontale facoltativo.',
+ 'Scivolamento dal bordo senza gambe; nuotata con un braccio solo (l’altro avanti o lungo il fianco); alternato in alto (pausa del braccio prima della presa); asimmetrico 3/6 (pausa con le braccia opposte, respiro dopo 6 gambate); remate per sentire mano e avambraccio.',
+ 'Ogni esercizio per 25–50 m, poi 25–50 m di stile completo cercando le stesse sensazioni: presa con il gomito alto, trazione, spinta fino alla coscia, recupero rilassato.',
+ 'Corpo orizzontale e disteso, testa all’altezza delle spalle, gambe distese senza «pedalare». Meglio poche vasche fatte bene: la tecnica conta più dei metri.','w'],
+['Nuoto: aerobico continuo (A1–A2)','Carry','k','','',1,'cond','','Sistema aerobico, dorsali, deltoidi','Core, gambe',
+ 'Nuotata a ritmo tranquillo (codici A1–A2: sotto la soglia anaerobica) per costruire la base aerobica e «avere la distanza nelle braccia».',
+ 'Piscina o acque libere con assistenza; meglio a tempo (es. 20–45 minuti) che contando le vasche.',
+ 'Nuota a stile libero con ritmo regolare, curando scivolamento e respirazione.',
+ 'Puoi inserire 25 m più veloci ogni tanto o qualche vasca a dorso per sciogliere le spalle.',
+ 'Ritmo che si tiene a lungo senza affanno: se la nuotata si scompone, rallenta.','w'],
+['Nuoto: ripetute in soglia (B1)','Carry','k','','',1,'cond','','Sistema aerobico alla soglia anaerobica, dorsali, deltoidi','Core, gambe',
+ 'Ripetute da 100 a 800 m intorno alla soglia anaerobica (codice B1): alzano la velocità di base a nuoto. Lavoro della fase centrale della preparazione (fino a 3000–4000 m in atleti esperti).',
+ 'Dopo riscaldamento e qualche vasca di attivazione; cronometro o orologio da piscina per partenze e recuperi.',
+ 'Nuota ogni ripetuta allo stesso ritmo (passo al 100 m del test), con partenza a tempo fisso o recupero breve.',
+ 'Le ultime ripetute devono avere lo stesso tempo delle prime; chiudi con 100–200 m sciolti.',
+ 'Ritmo sostenuto ma tollerabile. Il passo si ricava dal test di 2000 o 3000 m (vedi la dispensa).','w'],
+['Nuoto: ripetute veloci e ritmo gara (C–D)','Carry','k','','',1,'cond','','Sistema anaerobico e aerobico, dorsali, deltoidi, tricipiti','Core, gambe',
+ 'Tratti brevi (25–100 m) veloci o al ritmo di gara (codici C–D), con recupero: velocità e cambi di ritmo per la partenza e la boa. Rifinitura prima delle gare, al massimo 2000 m in atleti evoluti.',
+ 'Dopo un riscaldamento completo; tempi di partenza decisi prima.',
+ 'Alterna i tratti forti (es. 25 m forte + 50 m sciolti) secondo lo schema della seduta.',
+ 'Nei tratti sciolti respira con calma e recupera la tecnica.',
+ 'Veloce non vuol dire scomposto: se la bracciata perde efficacia, accorcia il tratto forte.','w'],
+['Nuoto: simulazione acque libere','Carry','k','','',1,'cond','','Dorsali, deltoidi, collo, core','Gambe',
+ 'Esercitazioni che riproducono la gara in mare o al lago: nuotata a testa alta per vedere la boa, traiettorie, nessuna spinta dal bordo, uscite dall’acqua, nuoto in gruppo e partenze di massa.',
+ 'In piscina con la corsia libera o in acque libere con assistenza e boa di riferimento; muta se la gara la prevede.',
+ 'Ogni 6–10 bracciate alza lo sguardo per 2–3 bracciate più corte e frequenti; nuota senza spingerti dal muro in partenza e in virata.',
+ 'Prova anche partenze affiancate e tratti in scia di un compagno; alcuni giri con uscita dall’acqua e corsa sul bordo.',
+ 'Testa alta = gambe più basse: aumenta la battuta di gambe. Nelle acque libere mai da soli.','w'],
+['Nuoto: braccia con pull-buoy e palette','Carry','k','','',1,'cond','','Dorsali, deltoidi, tricipiti','Core',
+ 'Nuotata con le sole braccia (pull-buoy tra le cosce), con o senza palette: forza specifica della bracciata e sensibilità sull’acqua.',
+ 'Pull-buoy; palette solo se la spalla è sana e la tecnica è buona.',
+ 'Nuota a stile libero tenendo le gambe ferme sul pull-buoy, corpo allineato.',
+ 'Cura la presa e la spinta fino alla coscia; respirazione regolare.',
+ 'Con fastidio alla spalla niente palette e meno metri.','w'],
+['Bici: fondo lento in agilità','Carry','k','','',1,'cond','','Sistema aerobico, quadricipiti, glutei','Polpacci, core',
+ 'Uscita a ritmo tranquillo e costante con cadenza agile (90–100 RPM): crea la base aerobica, la confidenza con il mezzo e la posizione in sella.',
+ 'Bici regolata, casco, borraccia e cibo per le uscite lunghe; percorso pianeggiante o colline facili, strade secondarie.',
+ 'Pedala in zona 2 (circa 60–75% della FC massima) con pedalata rotonda, senza punti morti.',
+ 'In salita scala marcia per restare agile e seduto; bevi a piccoli sorsi ogni 20 minuti circa.',
+ 'Mai sotto le 60–70 RPM per non sovraccaricare le ginocchia. Con lo stesso tempo, cyclette o rulli vanno bene.','w'],
+['Bici: SFR (salite forza-resistenza)','Carry','k','','',1,'cond','','Quadricipiti, glutei, ischiocrurali','Polpacci, core',
+ 'Ripetute in salita leggera (3–4%) seduti con un rapporto duro e cadenza bassa (non meno di 50 RPM): forza muscolare specifica con la frequenza cardiaca bassa.',
+ 'Salita lunga e regolare; riscaldamento di 20–30 minuti in agilità.',
+ 'Sali seduto, busto fermo e pedalata rotonda, per 1–10 minuti (secondo la seduta).',
+ 'Recupera per la stessa durata pedalando agile (100–120 RPM), di solito in discesa, poi riparti.',
+ 'Il lavoro di forza ha senso se dura almeno 30 minuti in tutto. Con fastidio al ginocchio o lombare: rapporto più agile o niente SFR.','w'],
+['Bici: variazioni di ritmo in pianura','Carry','k','','',1,'cond','','Sistema aerobico alla soglia, quadricipiti, glutei','Core',
+ 'In pianura si indurisce il rapporto a intervalli fissi fino a quello più lungo, poi si recupera agili: resistenza in soglia per le gare lunghe; con allunghi e scatti, cambi di ritmo per le gare con scia.',
+ 'Tratto pianeggiante e sicuro, dopo 30 minuti di riscaldamento.',
+ 'Mantieni la cadenza mentre indurisci il rapporto: velocità e frequenza cardiaca salgono.',
+ 'Dopo ogni tratto recupera con rapporto molto agile e velocità contenuta.',
+ 'Mai sotto le 60–70 RPM. Sono tratti brevi: la durata la decide la seduta.','w'],
+['Bici: scatti e uscita di gruppo (gare con scia)','Carry','k','','',2,'cond','','Quadricipiti, glutei, sistema anaerobico','Core, braccia',
+ 'Per sprint e olimpico, dove la scia è ammessa: uscite in gruppo, stare a ruota, cambi in testa, scatti e rilanci per non perdere il gruppo.',
+ 'In gruppo su strade secondarie, rispettando il codice della strada; casco sempre.',
+ 'Scatti brevi fuori sella (es. 15") seguiti da 30" di mantenimento della velocità.',
+ 'Recupero lungo e agile tra uno scatto e l’altro (3–4 minuti).',
+ 'Prima di pedalare in gruppo serve una buona guida del mezzo: curve, frenate, aggancio e sgancio dei pedali.','w'],
+['Bici: lungo a ritmo gara (no-draft)','Carry','k','','',1,'cond','','Sistema aerobico, quadricipiti, glutei','Core, collo, spalle',
+ 'Uscita lunga a cadenza costante vicino al ritmo gara, in posizione aerodinamica: è la preparazione della frazione in bici di medio e Ironman, dove la scia non è ammessa.',
+ 'Bici e posizione di gara, piano di alimentazione e idratazione da provare (barrette o gel ogni 30–40 minuti, acqua ogni 20).',
+ 'Pedala individualmente a ritmo costante, senza picchi in salita.',
+ 'Gestisci le energie pensando alla corsa che segue: arriva in fondo con margine.',
+ 'La durata cresce gradualmente; la posizione deve permettere di pedalare ore senza dolori.','w'],
+['Corsa: fondo medio','Carry','k','','',1,'cond','','Sistema aerobico, quadricipiti, polpacci, glutei','Core',
+ 'Corsa continua a velocità costante più veloce del fondo lento (circa +8–10%, 80–85% della FC massima): aumenta la capacità aerobica. Nella settimana del triathleta: un fondo medio e una seduta di ripetute.',
+ 'Dopo 10–15 minuti di corsa lenta (ed eventualmente le andature).',
+ 'Porta il ritmo al medio e tienilo costante.',
+ 'Chiudi con 10 minuti di defaticamento lento.',
+ 'Durata ponderata: se il ritmo non si tiene, è sopra il medio. Meglio una seduta un po’ più facile ma completata.','w'],
+['Corsa: ripetute brevi (2–3 min)','Carry','k','','',1,'cond','','Sistema aerobico ad alta intensità, gambe','Core',
+ 'Ripetute di 2–3 minuti al 90–95% della velocità massima, con recupero completo: resistenza alla velocità e consumo di ossigeno. Si usano vicino alle gare.',
+ 'Dopo il riscaldamento, qualche esercizio di mobilità e 3–4 allunghi.',
+ 'Aumenta il ritmo a ogni ripetuta: solo l’ultima arriva al massimo.',
+ 'Recupero di corsa lenta finché il respiro torna normale (o la FC sotto 120 negli atleti allenati).',
+ 'Non sono sprint: il ritmo resta sotto il massimale.','w'],
+['Corsa: ripetute in salita','Carry','k','','',1,'cond','','Quadricipiti, glutei, polpacci','Core, piedi e caviglie',
+ 'Ripetute brevi in salita: potenziamento naturale di gambe e piedi oltre alla velocità. Si fanno nella fase centrale della preparazione, non a ridosso delle gare.',
+ 'Salita regolare, dopo 15–20 minuti di corsa lenta.',
+ 'Sali in progressione di velocità, passo corto e spinta dell’avampiede, busto eretto.',
+ 'Recupera tornando giù camminando.',
+ 'Possono sovraccaricare muscoli e tendini: niente salite con fastidi al tendine d’Achille.','w'],
+['Andature di tecnica di corsa','Carry','k','','',1,'cond','','Piedi, caviglie, polpacci','Quadricipiti, flessori dell’anca, core',
+ 'Esercizi per i piedi e andature (spinte, rullata tacco-punta, skip, doppio skip, calciata): appoggio più economico e meno infortuni, utile soprattutto per correre dopo la bici. Almeno una volta a settimana.',
+ 'Dopo il riscaldamento, su superficie morbida (erba) o al chiuso davanti allo specchio.',
+ 'Spinte da fermo dal tallone alla punta; rullata camminando; skip e calciata sentendo l’avampiede, anche alte, sguardo avanti.',
+ '20–30 m per esercizio, ritorno al passo; poi qualche allungo.',
+ 'Niente tonfi: si deve sentire appena l’appoggio. Le prime volte meglio con un tecnico.','w'],
+['Combinato bici + corsa (brick)','Carry','k','','',1,'cond','','Sistema aerobico, quadricipiti, polpacci, glutei','Core',
+ 'Corsa subito dopo la bici (cambio in meno di 5 minuti): adatta muscoli e metabolismo al passaggio dalla pedalata alla corsa, previene i crampi e serve a provare materiali, integrazione e ritmi di gara.',
+ 'Scarpe da corsa pronte, borraccia e cibo per le uscite lunghe; percorso di corsa vicino all’arrivo della bici.',
+ 'Pedala secondo la seduta (estensivo, oppure con variazioni o in progressione).',
+ 'Scendi, cambia le scarpe e corri: primi 300–400 m a passi corti e rilassati, poi allunga la falcata fino al ritmo indicato.',
+ 'Le gambe «pesanti» nei primi minuti sono normali: è proprio quello che si allena.','w'],
+['Mini-triathlon ripetuto','Carry','k','','',1,'cond','','Tutto il corpo, sistema aerobico e anaerobico','Core',
+ 'Nuoto, bici e corsa su distanze brevi, ripetuti 2–4 volte a ritmo gara con recupero completo: allena transizioni e ritmi di gara. Fondamentale per sprint e olimpico, vicino alle gare importanti.',
+ 'Zona cambio sicura (o rulli a bordo piscina), percorsi brevi lontani dal traffico.',
+ 'Esegui ogni frazione al ritmo di gara, curando i cambi (casco allacciato prima di prendere la bici).',
+ 'Recupero di 5–10 minuti tra un giro e l’altro; alla fine 20 minuti di bici agile o 10 minuti di nuoto sciolto.',
+ 'Lavoro di qualità: meglio pochi giri ben fatti.','w'],
+['Enduro (mini-triathlon continuo)','Carry','k','','',2,'cond','','Tutto il corpo, sistema aerobico','Core',
+ 'Mini-triathlon ripetuti senza mai fermarsi, anche invertendo l’ordine delle frazioni: automatizza le transizioni e gli adattamenti neuromuscolari, a intensità più bassa del mini-triathlon.',
+ 'Come per il mini-triathlon; distanze un po’ più lunghe (es. olimpico: 500 m + 15 km + 3 km).',
+ 'Una frazione può essere di qualità (es. nuoto in soglia) e le altre di recupero.',
+ 'Cura ogni transizione come in gara.',
+ 'Defatica sempre alla fine.','w'],
+['Prove di transizione (zona cambio)','Carry','k','','',1,'cond','','Gambe, coordinazione','Core',
+ 'Le transizioni sono parte della gara: correre spingendo la bici dritta (dal manubrio o dalla sella), salire e scendere al volo, scarpe fissate ai pedali, sfilare la muta, sistemare il materiale.',
+ 'Parcheggio o spazio libero e sicuro; le prime volte con scarpe da ginnastica.',
+ 'Corri accanto alla bici fino a un punto, monta in sella al volo come su un monopattino e pedala; poi scendi al volo e corri spingendola.',
+ 'Quando il gesto è sicuro prova con le scarpette fissate ai pedali con elastici, infilandole pedalando.',
+ 'In gara il casco va allacciato prima di toccare la bici e slacciato solo dopo averla riposta.','w']
+];
+(function(){var sw={spalla:2,cerv:1},bk={ginoc:1,lomb:1},rn={cavig:2,ginoc:1,anca:1},IND=' · dosaggio indicativo',
+ d={'Nuoto: tecnica a stile libero':[{spalla:1},{s:1,r:'400-600 m',tg:'Esercizi di 25–50 m: scivolamento, braccio solo, alternato in alto, 3/6, remate',rpe:'3–4',rec:''}],
+  'Nuoto: aerobico continuo (A1–A2)':[sw,{s:1,r:'20-40 min',tg:'A1–A2, ritmo regolare',rpe:'4–5',rec:''}],
+  'Nuoto: ripetute in soglia (B1)':[sw,{s:6,r:'200 m',tg:'B1 · passo dal test · recupero 20–30"',rpe:'7',rec:25}],
+  'Nuoto: ripetute veloci e ritmo gara (C–D)':[sw,{s:8,r:'75 m',tg:'25 m forte + 50 m sciolti · recupero 20–30"',rpe:'8',rec:25}],
+  'Nuoto: simulazione acque libere':[sw,{s:1,r:'400 m',tg:'Testa alta ogni 6–10 bracciate, senza spinte dal bordo',rpe:'6',rec:''}],
+  'Nuoto: braccia con pull-buoy e palette':[{spalla:2},{s:4,r:'100 m',tg:'Solo braccia con pull-buoy, A2',rpe:'5',rec:20}],
+  'Bici: fondo lento in agilità':[bk,{s:1,r:'1h30',tg:'Zona 2, 90–100 RPM',rpe:'4',rec:''}],
+  'Bici: SFR (salite forza-resistenza)':[{ginoc:2,lomb:1},{s:5,r:'4 min',tg:'Salita 3–4% seduti, 50–60 RPM · recupero uguale agile (100–120 RPM)',rpe:'6–7',rec:240}],
+  'Bici: variazioni di ritmo in pianura':[bk,{s:5,r:'3 min',tg:'Rapporto via via più duro, mai sotto 60–70 RPM · recupero 3\' agile',rpe:'7',rec:180}],
+  'Bici: scatti e uscita di gruppo (gare con scia)':[bk,{s:4,r:'15"',tg:'Scatto fuori sella + 30" di mantenimento · recupero 3\'30"',rpe:'9',rec:210}],
+  'Bici: lungo a ritmo gara (no-draft)':[bk,{s:1,r:'2h-3h',tg:'Ritmo gara della distanza, posizione aerodinamica, piano di alimentazione',rpe:'6',rec:''}],
+  'Corsa: fondo medio':[rn,{s:1,r:'20-40 min',tg:'80–85% FC max, ritmo costante',rpe:'6–7',rec:''}],
+  'Corsa: ripetute brevi (2–3 min)':[rn,{s:5,r:'3 min',tg:'90–95% della velocità massima, in progressione · recupero completo',rpe:'8–9',rec:300}],
+  'Corsa: ripetute in salita':[{cavig:2,ginoc:1},{s:8,r:'60 m',tg:'In progressione · recupero camminando in discesa',rpe:'8',rec:90}],
+  'Andature di tecnica di corsa':[{cavig:2,ginoc:1},{s:1,r:'10-15 min',tg:'Spinte, rullata, skip, doppio skip, calciata · 20–30 m ciascuna',rpe:'4',rec:''}],
+  'Combinato bici + corsa (brick)':[{ginoc:1,cavig:2,lomb:1},{s:1,r:'1h30 + 20 min',tg:'Cambio in meno di 5\' · primi 300–400 m a passi corti',rpe:'6',rec:''}],
+  'Mini-triathlon ripetuto':[{spalla:1,ginoc:1,cavig:2},{s:3,r:'300 m + 8 km + 1 km',tg:'Ritmo gara · recupero 5–10\' tra i giri',rpe:'8',rec:420}],
+  'Enduro (mini-triathlon continuo)':[{spalla:1,ginoc:1,cavig:2},{s:2,r:'500 m + 15 km + 3 km',tg:'Senza soste, transizioni come in gara',rpe:'7',rec:''}],
+  'Prove di transizione (zona cambio)':[{cavig:1},{s:1,r:'10-15 min',tg:'Salita e discesa al volo, corsa spingendo la bici',rpe:'5',rec:''}]};
+ Object.keys(d).forEach(function(n){EXM[n]={spo:'tri',iz:d[n][0],pz:d[n][1]}});
+ var C='Triathlon',Z=function(n,t){DZX[n]=(DZX[n]||[]).concat([[C,t]])};
+ Z('Nuoto: tecnica a stile libero','Inizio della preparazione: molta tecnica e ritmi aerobici. Fasi della bracciata: scivolamento, presa, trazione, spinta, recupero.');
+ Z('Nuoto: aerobico continuo (A1–A2)','Codici A1 (molto blando) e A2 (sotto la soglia): capacità aerobica. Coprire la distanza di gara senza fermarsi; come test mentale, nuoto continuo a tempo.');
+ Z('Nuoto: ripetute in soglia (B1)','B1 intorno alla soglia anaerobica: è l’intensità a cui il triathleta medio dovrebbe allenarsi per gestire la prima frazione. Sedute di soglia fino a 3000–4000 m nella fase centrale.');
+ Z('Nuoto: ripetute veloci e ritmo gara (C–D)','C1–C3 lattacidi e velocità, D ritmi gara: rifinitura prima delle gare, sedute corte (al massimo 2000 m in atleti evoluti).');
+ Z('Nuoto: simulazione acque libere','Nuotata a testa alta, traiettorie verso un riferimento, niente spinte dal muro, uscite dall’acqua, nuoto in gruppo: soprattutto nel periodo vicino alle gare.');
+ Z('Nuoto: braccia con pull-buoy e palette','Forza specifica a nuoto: palette e pull-buoy nelle serie di braccia.');
+ Z('Bici: fondo lento in agilità','Prima fase della preparazione in bici: uscite tranquille, agili e regolari per la base aerobica e la posizione. Cadenza più redditizia 90–110 RPM.');
+ Z('Bici: SFR (salite forza-resistenza)','Salita al 3–4%, seduti, rapporto duro, almeno 50 RPM; ripetute da 1 a 10 minuti con recupero uguale in agilità (100–120 RPM). Lavori di forza di almeno 30 minuti in tutto.');
+ Z('Bici: variazioni di ritmo in pianura','Rapporto indurito a intervalli fino al più lungo, mai sotto 60–70 RPM: resistenza in soglia (gare lunghe); con scatti, cambi di ritmo (gare con scia).');
+ Z('Bici: scatti e uscita di gruppo (gare con scia)','Sprint e olimpico: uscite di gruppo, stare a ruota, cambi di ritmo, partenze veloci e rilanci. Utili anche le granfondo e mediofondo come allenamento.');
+ Z('Bici: lungo a ritmo gara (no-draft)','Medio e Ironman: cadenza costante vicino alla soglia e posizione comoda per pedalare ore senza sprechi; alimentazione provata in allenamento.');
+ Z('Corsa: fondo medio','Circa l’8–10% più veloce del fondo lento, 80–85% della FC massima. Nella settimana del triathleta non mancano un fondo medio e una seduta di ripetute.');
+ Z('Corsa: ripetute brevi (2–3 min)','Vicino alle gare: ripetute di 2–3 minuti al 90–95%, recupero completo (es. 5 × 3\' con 5\' di corsa lenta).');
+ Z('Corsa: ripetute in salita','Ripetute in salita brevi, recupero camminando in discesa: nella fase centrale della preparazione, non a ridosso delle gare.');
+ Z('Andature di tecnica di corsa','Esercizi per i piedi e andature almeno una volta a settimana dopo il riscaldamento: corsa più economica, utile dopo la bici.');
+ Z('Combinato bici + corsa (brick)','Bici-corsa estensivi da fine inverno (bici 90\' per l’olimpico, 3 ore o più per le lunghe; corsa lenta 30–60\'); oppure bici come riscaldamento o affaticamento prima delle ripetute di corsa.');
+ Z('Mini-triathlon ripetuto','Es. 3 × (200–300 m + 6–8 km + 1 km) a ritmo gara, recupero completo di 5–10\'.');
+ Z('Enduro (mini-triathlon continuo)','Es. olimpico: 2–3 × (500 m + 15 km + 3 km) senza fermarsi, una frazione di qualità e le altre di recupero.');
+ Z('Prove di transizione (zona cambio)','Spingere la bici dritta, montare e smontare al volo, scarpe fissate ai pedali con gli elastici.');
+ Z('Lungo lento','Corsa: fondo lento per la capacità aerobica, 40–120 minuti; nelle gare lunghe anche percorsi collinari.');
+ Z('Corsa lenta rigenerante','Corsa: fondo lento come recupero dopo una gara o una seduta intensa, o nella prima fase della preparazione.');
+ Z('Medio progressivo','Corsa: progressivo, es. 30\' lento + 20\' medio + 10\' veloce, poi 10\' di defaticamento.');
+ Z('Fartlek / corsa ritmica','Corsa: variazioni di ritmo su terreno vario (fartlek), rendono la seduta meno monotona.');
+ Z('Allunghi (strides)','Corsa: allunghi di 80 m prima dei lavori veloci o a fine seduta.');
+ Z('Bici o ellittica (cross-training)','Alternativa senza impatto quando la corsa è ferma per infortunio (scelta dell’app).');
+ [['Plank','Forza: prima i muscoli posturali (addominali, lombari, dorsali, glutei).'],['Side plank','Forza: muscoli posturali e stabilità del tronco.'],['Hyperextension 45°','Forza: lombari, muscoli posturali.'],
+  ['Leg press','Forza in palestra: 3–4 serie da 15–20 ripetizioni al 60–70% del massimale, recupero 1\' circa.'],['Leg extension','Forza: quadricipiti, 3–4 × 15–20 al 60–70%.'],['Leg curl','Forza: femorali, 3–4 × 15–20 al 60–70%.'],
+  ['Calf raise','Forza: polpacci, 3–4 × 15–20.'],['Affondi','Forza: affondi con manubri, 3–4 × 15–20 al 60–70%.'],['Lat machine','Forza: dorsali per la bracciata, 3–4 × 15–20 al 60–70%.'],['Chest press','Forza: pettorali, 3–4 × 15–20 al 60–70%.'],
+  ['Abductor machine','Forza: abduttori e glutei.'],['Adductor machine','Forza: adduttori.'],['Circuito Y-T-W-L','Prevenzione della spalla del nuotatore (scelta dell’app, non è nel libro): stabilizzatori della scapola.'],
+  ['Stretching polpacci alla parete','Stretching statico 20–30 s dopo l’allenamento, mai a freddo.'],['Allungamento flessori dell’anca','Stretching statico 20–30 s dopo la bici e la corsa.'],['Allungamento femorali con elastico','Stretching statico 20–30 s.'],
+  ['Mobilità di spalla e colonna toracica','Mobilità delle articolazioni più sollecitate: spalle, anche e ginocchia.']].forEach(function(x){Z(x[0],x[1])});
+})();
+var EXDB=EXRAW.concat(EXRAW2,EXRAW3,EXRAW4,EXRAW5,EXRAW6,EXRAW7,EXRAW8,EXRAW9,EXRAW10).map(function(r,i){return {n:r[0],p:r[1],sub:r[2],m:r[3],sy:r[4]?r[4].split(','):[],lv:r[5],role:r[6],fl:r[7]?r[7].split(','):[],mp:r[8],ms:r[9],sc:r[10],as:r[11],ec:r[12],co:r[13],si:r[14],eq:(r[15]||EQO[r[0]]||'w').split(','),x:i>=EXRAW.length?1:0}});
 // Esercizi a catena posteriore classificati come complementari nel manuale CSEN
 ['Ponte glutei','Hyperextension 45°','Nordic curl'].forEach(function(n){EXDB.forEach(function(e){if(e.n===n)e.cx=1})});
 EXDB.forEach(function(e){var m=EXM[e.n];if(m)Object.assign(e,m)});
@@ -4295,8 +4466,8 @@ function profile(u){
   var txt=[u.gara,(u.sp||[]).join(' '),u.spAlt].join(' ').toLowerCase();
   SPORTP.forEach(function(s){if(s.k.test(txt)){c.sportT.push(s.t);s.x.forEach(function(n){if(c.sport.indexOf(n)<0)c.sport.push(n);bon(n,3)})}});
   // obiettivo Hyrox o judo nel campo gara/sport: programma a fasi della dispensa
-  c.spk=[];var gtx=String(u.gara||'').toLowerCase();if(/hyrox/.test(gtx))c.spk.push('hyrox');if(/judo/.test(gtx))c.spk.push('judo');if(corsaIn(gtx))c.spk.push('corsa');if(/judo|lotta|wrestl|grappl|bjj|jiu|\bmma\b|boxe|pugil|kick|muay|karate|taekwondo|sambo|combattim/.test(gtx))c.spk.push('comb');c.cgrap=/judo|lotta|wrestl|grappl|bjj|jiu|sambo/.test(gtx);c.spd=c.spk.slice();if(c.spk.indexOf('comb')>-1){if(c.spd.indexOf('judo')<0)c.spd.push('judo')}else if(c.spk.indexOf('judo')>-1)c.spd.push('comb');c.cdist=corsaDist(gtx);
-  c.garad=u.garad||'';var sk0=c.spk[0]==='corsa'?c.cdist:c.spk[0];c.fase=c.spk.length?{sp:sk0,n:autoFase(sk0,c.garad)}:null;
+  c.spk=[];var gtx=String(u.gara||'').toLowerCase();if(/hyrox/.test(gtx))c.spk.push('hyrox');if(/judo/.test(gtx))c.spk.push('judo');if(triIn(gtx))c.spk.push('tri');if(corsaIn(gtx))c.spk.push('corsa');if(/judo|lotta|wrestl|grappl|bjj|jiu|\bmma\b|boxe|pugil|kick|muay|karate|taekwondo|sambo|combattim/.test(gtx))c.spk.push('comb');c.cgrap=/judo|lotta|wrestl|grappl|bjj|jiu|sambo/.test(gtx);c.spd=c.spk.slice();if(c.spk.indexOf('comb')>-1){if(c.spd.indexOf('judo')<0)c.spd.push('judo')}else if(c.spk.indexOf('judo')>-1)c.spd.push('comb');c.cdist=corsaDist(gtx);c.tdist=triDist(gtx);
+  c.garad=u.garad||'';var sk0=c.spk[0]==='corsa'?c.cdist:c.spk[0]==='tri'?c.tdist:c.spk[0];c.fase=c.spk.length?{sp:sk0,n:autoFase(sk0,c.garad)}:null;
   var fr=+u.sfreq||0,ss=+u.ssess||1,du=+u.sdur||0,rp=+u.srpe||0;
   if(fr&&du){var sed=fr*ss;c.extraDays=fr;c.hiLoad=sed>=5||(rp>0&&sed*du*rp>=2500)}
   var v=(u.test&&u.test.v)||{},both=function(k,re){return re.test(v[k+'_dx']||'')||re.test(v[k+'_sx']||'')};
@@ -4337,7 +4508,7 @@ function profile(u){
 var femProf0=profile;profile=function(u){var c=femProf0(u);if(u&&u.fem&&u.fem.on&&femCan(u))femSet(c,u.fem);return c};
 function autoFreq(c){
   if(c.master&&!(c.spk&&c.spk.length))return c.lvl===1||c.fall||c.mac?2:3;
-  if(c.spk&&c.spk.length)return c.spk[0]==='corsa'?5:c.fase&&c.fase.n===4&&c.spk[0]==='judo'?2:3;
+  if(c.spk&&c.spk.length)return c.spk[0]==='corsa'?5:c.spk[0]==='tri'?4:c.fase&&c.fase.n===4&&c.spk[0]==='judo'?2:3;
   var f=c.lvl===3?4:3;if(c.ob.indexOf('Ipertrofia')>-1&&c.lvl>=2)f=4;
   if(c.extraDays>=4)f=Math.min(f,2);else if(c.extraDays>=2)f=Math.min(f,3);
   return f;
@@ -4404,7 +4575,7 @@ function dayPlan(sp,f,cust){
 // di tutte le parti (judo agonistico, judo 12 settimane, 20/10, repertorio combattimento); restano fuori solo quelli del tatami
 // e, per gli sport di colpo, quelli con il judogi o le tecniche di presa del judo.
 function judoOnly(e,c){return e.sub==='t'||(!(c&&c.cgrap)&&/judogi|\bgi\b|kumi|uchi|nage|ukemi|cintura|randori/i.test(e.n||''))}
-function spkHas(c,e){var k=c&&c.spk||[];if(k.indexOf(e.spo)>-1)return true;if(e.spo==='judo'&&k.indexOf('comb')>-1)return !judoOnly(e,c);if(e.spo==='comb'&&k.indexOf('judo')>-1)return true;return false}
+function spkHas(c,e){var k=c&&c.spk||[];if(k.indexOf(e.spo)>-1)return true;if(e.spo==='corsa'&&k.indexOf('tri')>-1)return true;if(e.spo==='judo'&&k.indexOf('comb')>-1)return !judoOnly(e,c);if(e.spo==='comb'&&k.indexOf('judo')>-1)return true;return false}
 function okEx(e,c,lvMax){return e.lv<=lvMax&&!c.avoidN[e.n]&&hasEquip(e,c)&&!(c.avoidRe&&c.avoidRe.some(function(re){return re.test(e.n)}))&&!(c.avoid.oh&&hasF(e,'oh'))&&!(c.avoid.pl&&e.role==='plyo')&&injHit(e,c).lvl!=='avoid'}
 function pick(sl,c,used,day,relax){
   var lvMax=Math.min(3,c.lvl+(relax?1:0)),best=null,bs=-1e9;
@@ -4652,6 +4823,7 @@ function faseEnd(sp,n,garad,start){
   if(garad&&weeksTo(garad,start)>=0){var b=FASB[sp];return n===4?garad:addDays(garad,-7*b[n-1])}
   return addDays(start,7*FASL[sp][n])}
 function spDose(o,d,e,c){
+  if(d&&d.lv){d=Object.assign({},d,d.lv[(c&&c.lvl)||2]||{});delete d.lv}
   var WM=c&&c.wmod;if(WM){d=Object.assign({},d);if(d.pct&&WM.dp)d.pct=[Math.min(92,d.pct[0]+WM.dp),Math.min(92,d.pct[1]+WM.dp)];if(WM.dl&&typeof d.s==='number')d.s=Math.max(1,Math.round(d.s*0.6))}
   if(d.s!=null)o.s=d.s;if(d.r!=null)o.r=d.r;if(d.rec!=null)o.rec=d.rec;o.k='';
   var pct=d.pct,rir=d.rir||'',x=[];
@@ -4687,7 +4859,7 @@ function sportPlan(u,c,f,sp){
     return {type:k,t:D.t+(tot[k]>1?' '+String.fromCharCode(64+n[k]):''),es:es,extra:0};
   });
   if(s==='comb')days.forEach(function(d){var t=(CTT[ph]||{})[d.type];if(t)d.t=t+(tot[d.type]>1?' '+d.t.slice(-1):'')});
-  var note=s==='judo12'?(seq.length===1&&+f>1?'La seduta si ripete '+f+' volte a settimana.':seq.length!==+f?seq.length+' sessioni del blocco per '+f+(f==1?' seduta':' sedute')+' a settimana: si alternano a rotazione.':''):f>4&&ph===4&&!CDIST[s]?'In tapering bastano 3–4 sedute: le altre restano leggere.':'';
+  var note=s==='judo12'?(seq.length===1&&+f>1?'La seduta si ripete '+f+' volte a settimana.':seq.length!==+f?seq.length+' sessioni del blocco per '+f+(f==1?' seduta':' sedute')+' a settimana: si alternano a rotazione.':''):f>4&&ph===4&&!CDIST[s]&&!TDIST[s]?'In tapering bastano 3–4 sedute: le altre restano leggere.':'';
   return {days:days,note:note,logic:sportLogic(u,c,f,s,ph,seq,sub)};
 }
 // ---- Programma «Proposta di workout per il judo agonistico»: 12 settimane, 20 sedute, verso la gara ----
@@ -5137,7 +5309,7 @@ function corsaDist(t){t=String(t||'').toLowerCase();
   if(/\b10\s?(k|km)\b|10\.000|diecimila/.test(t))return 'c10';
   if(/\b5\s?(k|km)\b|5\.000|cinquemila/.test(t))return 'c5';
   return 'c10'}
-function corsaIn(t){t=String(t||'').toLowerCase();return !/hyrox/.test(t)&&/corsa|podis|running|\brun\b|marato|marathon|mezza|\b(5|10|21|42)\s?(k|km)\b|strada/.test(t)}
+function corsaIn(t){t=String(t||'').toLowerCase();return !/hyrox/.test(t)&&!triIn(t)&&/corsa|podis|running|\brun\b|marato|marathon|mezza|\b(5|10|21|42)\s?(k|km)\b|strada/.test(t)}
 function corsaLogic(u,c,f,s,ph,seq,sub){
   var F=FASI[s][ph],L=[],w=weeksTo(c.garad),dn=CDIST[s];
   L.push('Programma dalla dispensa «Manuale metodologico di corsa su strada · Preparazione atletica alla corsa», distanza '+dn+': '+F.t+' ('+F.w+').'+(c.garad?' Gara il '+fdate(c.garad)+(w>=0?': mancano '+w+(w===1?' settimana.':' settimane.'):' (data già passata: aggiorna l’anamnesi).'):' Senza data della gara la fase si sceglie a mano (aggiungila nell’anamnesi per il calcolo automatico).'));
@@ -5162,6 +5334,143 @@ function corsaLogic(u,c,f,s,ph,seq,sub){
   L.push('Dosaggi presi dalla dispensa; dove la dispensa non li indica sono segnati «dosaggio indicativo» e vanno validati dal Personal Trainer.');
   return '• '+L.join('\n• ');
 }
+// ---- Programma dalla dispensa «Triathlon» (fase 63): sprint, olimpico, medio (70.3), Ironman ----
+// Uno split per distanza (ts, to, tm, ti), 4 fasi: base, preparazione fondamentale, preparazione specifica, scarico pre-gara.
+// Dosi per livello (d.lv[1|2|3]: condizione di partenza medio/bassa, buona, alta), come le tabelle del libro.
+var TDIST={ts:'sprint',to:'olimpico',tm:'medio (70.3)',ti:'Ironman'},TORD=['ts','to','tm','ti'],TLONG={tm:1,ti:1};
+TORD.forEach(function(k){var nm={ts:'Triathlon sprint',to:'Triathlon olimpico',tm:'Triathlon medio / 70.3',ti:'Triathlon Ironman'}[k];SPS[k]=nm+' (dispensa)';SPSI[SPS[k]]=k;SPNAME[k]=nm});
+SPNAME.tri='Triathlon';
+(function(){
+ var WB=['oltre 12 settimane alla gara','12–4 settimane alla gara','3–2 settimane alla gara','ultima settimana'],WL=['oltre 13 settimane alla gara','13–6 settimane alla gara','5–3 settimane alla gara','ultime 2 settimane'],
+  O=['tecnica nelle tre discipline (soprattutto nella più debole) e base aerobica: nuoto con esercizi e ritmi lenti, bici in agilità, corsa a fondo lento con le andature',
+   'preparazione fondamentale (circa 2–3 mesi dall’obiettivo): volume e soglia nelle tre discipline, forza specifica (SFR, salite), primi combinati bici-corsa',
+   'preparazione specifica vicino alla gara: ritmi gara e velocità, simulazione delle acque libere, mini-triathlon o combinati al ritmo di gara, transizioni',
+   'scarico pre-gara: volume ridotto del 40–50% con qualche richiamo al ritmo gara, transizioni e materiali pronti; arrivare riposati al via'],
+  T=['Fase 1 · Base: tecnica e aerobico','Fase 2 · Preparazione fondamentale','Fase 3 · Preparazione specifica','Fase 4 · Scarico pre-gara'];
+ TORD.forEach(function(k){var W=TLONG[k]?WL:WB;FASI[k]=[null].concat(T.map(function(t,i){return {t:t,w:W[i],o:O[i]}}))});
+ FASB.ts=FASB.to=[12,3,1];FASB.tm=FASB.ti=[13,5,2];
+ FASL.ts=FASL.to=[0,6,8,3,1];FASL.tm=FASL.ti=[0,8,10,3,2];
+ var IND=' · dosaggio indicativo',
+  Y=function(n,a,b,lv,o){return X(n,a,Object.assign({},b,lv?{lv:lv}:{}),o)},
+  NUA='=Nuoto: aerobico continuo (A1–A2)|Bici: fondo lento in agilità|Bici o ellittica (cross-training)',
+  BKA='=Bici: fondo lento in agilità|Bici o ellittica (cross-training)|Nuoto: aerobico continuo (A1–A2)',
+  RNA='=Corsa lenta rigenerante|Bici o ellittica (cross-training)|Nuoto: aerobico continuo (A1–A2)',
+  TEC=function(m,t){return Y('Nuoto: tecnica a stile libero',NUA,{s:1,r:m,tg:(t||'Dopo 200–400 m di riscaldamento (completo, gambe, braccia): scivolamento, braccio solo dx e sx, alternato in alto, 3/6, remate · 25–50 m ciascuno'),rpe:'3–4',rec:''})},
+  OW=function(m,t,rpe){return Y('Nuoto: simulazione acque libere',NUA,{s:1,r:m,tg:t,rpe:rpe||'6',rec:''})};
+ // dosi per gruppo di distanza: b = sprint e olimpico (scia ammessa), l = medio e Ironman (no-draft)
+ var D={b:{},l:{}};
+ // ---------- NUOTO 1: tecnica e ripetute ----------
+ D.b.TN={1:[TEC('400-600 m'),Y('Nuoto: aerobico continuo (A1–A2)',NUA,{s:4,r:'100 m',tg:'A2 in progressione interna · recupero 30" · poi 100 m a dorso sciolti',rpe:'5',rec:30},{1:{s:4,r:'100 m',tg:'A2 in progressione interna · recupero 45" · seduta ≈ 1,6 km'},2:{s:6,r:'150 m',tg:'A2 in progressione interna · recupero 30" · seduta ≈ 2,4 km'},3:{s:8,r:'150 m',tg:'A2 in progressione interna · recupero 20" · seduta ≈ 3,2 km'}}),
+   Y('Nuoto: braccia con pull-buoy e palette',NUA,{s:4,r:'50 m',tg:'Solo braccia con pull-buoy, A2 · recupero 20" · poi 150 m sciolti di defaticamento',rpe:'5',rec:20},{2:{s:4,r:'100 m'},3:{s:6,r:'100 m'}})],
+  2:[TEC('400 m'),Y('Nuoto: ripetute in soglia (B1)',NUA,{s:8,r:'150 m',tg:'B1 · 2 serie da 4: la 1ª solo braccia con pull-buoy, la 2ª completo · 200 m sciolti tra le serie',rpe:'7',rec:20},{1:{s:4,r:'200 m',tg:'1 sciolto + 1 in progressione, alternati · recupero 45" · seduta ≈ 2,2 km',rpe:'6'},2:{s:8,r:'150 m',tg:'B1 · 2 serie da 4 (1ª braccia con pull-buoy, 2ª completo) · partenza ogni 2\'40"–2\'50" · seduta ≈ 2,8 km'},3:{s:8,r:'150 m',tg:'B1 · 2 serie da 4 (1ª braccia con pull-buoy, 2ª completo) · partenza ogni 2\'30" · seduta ≈ 4 km'}}),
+   Y('Nuoto: ripetute veloci e ritmo gara (C–D)',NUA,{s:8,r:'75 m',tg:'25 m forte + 50 m sciolti · recupero 20"',rpe:'8',rec:20},{1:{s:4,r:'75 m',tg:'25 m forte + 50 m sciolti · recupero 30" · poi 100 m di defaticamento'},3:{s:16,r:'75 m',tg:'2 serie da 8: prima 25 m forte + 50 sciolti (rec. 20"), poi 50 m forte + 25 sciolti (rec. 30") · 200 m a dorso tra le serie'}})],
+  3:[TEC('300-500 m','Riscaldamento 400–500 m, poi esercizi di tecnica brevi (alternato in alto, braccio solo, dorso alternato)'),Y('Nuoto: ripetute veloci e ritmo gara (C–D)',NUA,{s:10,r:'100 m',tg:'2 in progressione interna + 4 solo braccia + 4 FORTE · partenza ogni 2\'15"',rpe:'8',rec:20},{1:{s:8,r:'100 m',tg:'4 solo braccia + 4 completi FORTE · recupero 45"',rec:45},3:{s:12,r:'100 m',tg:'2 in progressione + 4 solo braccia + 6 FORTE · partenza ogni 1\'50"–2\''}}),
+   OW('400 m','Stile libero continuo con 25 m di cambio di ritmo ogni 75 m e qualche bracciata a testa alta, senza spinte dal bordo','7')],
+  4:[TEC('300 m','Riscaldamento 300 m e tecnica leggera · scarico pre-gara'),OW('300-400 m','2–3 partenze veloci di 25 m, poi nuotata regolare a testa alta ogni tanto · niente fatica','5'),Y('Nuoto: ripetute veloci e ritmo gara (C–D)',NUA,{s:4,r:'50 m',tg:'Al ritmo gara, non oltre · recupero ampio · scarico',rpe:'7',rec:60})]};
+ D.l.TN={1:D.b.TN[1],2:D.b.TN[2],
+  3:[TEC('300-500 m','Riscaldamento 400–500 m, poi esercizi di tecnica brevi'),Y('Nuoto: ripetute in soglia (B1)',NUA,{s:4,r:'400 m',tg:'Al ritmo gara della distanza lunga · recupero 30"',rpe:'7',rec:30},{1:{s:3,r:'400 m',rec:40},3:{s:5,r:'400 m',tg:'Al ritmo gara · partenza a tempo fisso (recupero 20–25")',rec:20}}),
+   OW('400-600 m','Nuotata continua a testa alta ogni 6–10 bracciate, senza spinte dal bordo; con la muta se la gara la prevede','6')],
+  4:D.b.TN[4]};
+ // ---------- NUOTO 2: soglia e acque libere ----------
+ D.b.TN2={1:[Y('Nuoto: aerobico continuo (A1–A2)',NUA,{s:1,r:'30 min',tg:'Nuoto continuo A1–A2 dopo 300 m di riscaldamento, tecnica curata',rpe:'4–5',rec:''},{1:{r:'20 min'},3:{r:'45 min'}}),OW('200 m','Senza spinte dal muro, orientamento verso un riferimento','5')],
+  2:[Y('Nuoto: ripetute in soglia (B1)',NUA,{s:6,r:'300 m',tg:'B1 al passo del test · recupero 30"',rpe:'7',rec:30},{1:{s:5,r:'200 m',tg:'Ritmo regolare (prima del test: tieni lo stesso tempo su tutte) · recupero 30"'},3:{s:5,r:'400 m',tg:'B1 al passo del test · recupero 20"',rec:20}}),OW('400 m','Testa alta ogni 6–10 bracciate, partenze affiancate a un compagno se possibile','6')],
+  3:[Y('Nuoto: ripetute veloci e ritmo gara (C–D)',NUA,{s:8,r:'100 m',tg:'D · ritmo gara della frazione · recupero 20"',rpe:'8',rec:20},{1:{s:6,r:'100 m',rec:30},3:{s:10,r:'100 m'}}),OW('400-600 m','Nuoto in gruppo o partenze di massa simulate, tratti in scia, uscita dall’acqua e corsa sul bordo','7')],
+  4:[OW('300 m','Nuoto sciolto con qualche tratto a testa alta · scarico','4')]};
+ D.l.TN2={1:[Y('Nuoto: aerobico continuo (A1–A2)',NUA,{s:1,r:'40 min',tg:'Nuoto continuo A1–A2, tecnica curata',rpe:'4–5',rec:''},{1:{r:'30 min'},3:{r:'60 min'}}),OW('200 m','Senza spinte dal muro','5')],
+  2:[Y('Nuoto: ripetute in soglia (B1)',NUA,{s:5,r:'400 m',tg:'B1 al passo del test · recupero 30"',rpe:'7',rec:30},{1:{s:4,r:'300 m'},3:{s:4,r:'800 m',tg:'Ritmo gara lunga · recupero 40"',rec:40}}),OW('400 m','Testa alta ogni 6–10 bracciate','6')],
+  3:[Y('Nuoto: aerobico continuo (A1–A2)',NUA,{s:1,r:'2500 m',tg:'Prova della distanza: nuoto continuo regolare, a tempo, possibilmente in acque libere con la muta',rpe:'6',rec:''},{1:{r:'1500 m'},3:{r:'3500 m'}}),OW('200 m','Uscite dall’acqua e ripartenze','5')],
+  4:D.b.TN2[4]};
+ // ---------- BICI ----------
+ var BF=function(r,lv,tg){return Y('Bici: fondo lento in agilità',BKA,{s:1,r:r,tg:tg||'Zona 2 (60–75% FC max), 90–100 RPM, pianura o colline facili',rpe:'4',rec:''},lv)};
+ D.b.TB={1:[BF('1h30',{1:{r:'1h15'},3:{r:'2h'}})],
+  2:[BF('30 min',null,'Riscaldamento in agilità'),Y('Bici: SFR (salite forza-resistenza)',BKA,{s:5,r:'4 min',tg:'Salita 3–4% seduti, 50–60 RPM · recupero uguale in discesa agile (100–120 RPM) · uscita ≈ 2h su percorso collinare',rpe:'6–7',rec:240},{1:{s:4,r:'3 min',tg:'Salita 3–4% seduti, 55–60 RPM · recupero uguale agile · uscita ≈ 1h30',rec:180},3:{s:6,r:'5 min',tg:'Salita 3–4% seduti, 50 RPM · recupero uguale agile · uscita ≈ 2h45',rec:300}})],
+  3:[BF('30 min',null,'Riscaldamento in fondo lento'),Y('Bici: variazioni di ritmo in pianura',BKA,{s:5,r:'3 min',tg:'30" allungo fuori sella + 2\'30" regolare al medio · recupero 3\'',rpe:'7',rec:180}),Y('Bici: scatti e uscita di gruppo (gare con scia)',BKA,{s:4,r:'15"',tg:'Scatto fuori sella + 30" di mantenimento · recupero 3\'30" · poi 20\' di defaticamento',rpe:'9',rec:210},{1:{s:3}})],
+  4:[BF('45-60 min',null,'Agile, con 3–4 accelerazioni di 1\' al ritmo gara · scarico')]};
+ D.l.TB={1:[BF('2h30',{1:{r:'2h'},3:{r:'3h'}})],
+  2:[BF('30 min',null,'Riscaldamento in agilità'),Y('Bici: SFR (salite forza-resistenza)',BKA,{s:6,r:'5 min',tg:'Salita 3–4% seduti, 50–60 RPM · recupero uguale agile · uscita ≈ 3h',rpe:'6–7',rec:300},{1:{s:4,r:'4 min',tg:'Salita 3–4% seduti, 55–60 RPM · recupero uguale agile · uscita ≈ 2h',rec:240},3:{s:6,r:'8 min',tg:'Salita 3–4% seduti, 50 RPM · recupero uguale agile · uscita ≈ 3h30',rec:480}})],
+  3:[BF('30 min',null,'Riscaldamento in fondo lento'),Y('Bici: variazioni di ritmo in pianura',BKA,{s:4,r:'10 min',tg:'Rapporto via via più duro fino al più lungo, mai sotto 60–70 RPM: resistenza in soglia · recupero 5\' agile',rpe:'7',rec:300},{1:{s:3,r:'8 min'},3:{s:5,r:'12 min'}}),Y('Bici: lungo a ritmo gara (no-draft)',BKA,{s:1,r:'1h30',tg:'Il resto dell’uscita a ritmo gara in posizione aerodinamica, con il piano di alimentazione',rpe:'6',rec:''},{1:{r:'1h'},3:{r:'2h'}})],
+  4:[BF('1h',null,'Agile, con 3–4 tratti di 3\' al ritmo gara · scarico')]};
+ // ---------- CORSA + FORZA (palestra) ----------
+ var FZ=function(n,a,s,r,pct,tg,o){return X(n,a,Object.assign({s:s,r:r,tg:tg?tg+IND:'dosaggio indicativo',rec:60},pct?{pct:pct}:{rpe:'6'},o||{}),{g:1})},
+  FO={1:[FZ('Plank','core',3,'30-45 s',null,'Muscoli posturali per primi'),FZ('Leg press','sb',3,'15-20',[60,70],'Esecuzione controllata, velocità media'),FZ('Leg curl','hh',3,'15-20',[60,70]),FZ('Lat machine','lv',3,'15-20',[60,70],'Dorsali per la bracciata'),FZ('Circuito Y-T-W-L','li',2,'8 per lettera',null,'Stabilità della scapola (spalla del nuotatore)',{rpe:'5'})],
+   2:[FZ('Hyperextension 45°','hh',3,'15',null,'Lombari'),FZ('Affondi','su',3,'15 per lato',[60,70],'Con manubri'),FZ('Calf raise','si:Polpacci',3,'15-20',null,'Discesa lenta'),FZ('Lat machine','lv',3,'15-20',[60,70]),FZ('Side plank','core',2,'30 s per lato')],
+   3:[FZ('Plank','core',2,'30-45 s',null,'Mantenimento'),FZ('Leg press','sb',2,'15',[60,70],'Mantenimento del tono'),FZ('Lat machine','lv',2,'15',[60,70],'Mantenimento'),FZ('Calf raise','si:Polpacci',2,'15',null,'Mantenimento')],
+   4:[FZ('Plank','core',2,'30 s',null,'Leggero · scarico',{rpe:'4'}),FZ('Circuito Y-T-W-L','li',1,'8 per lettera',null,'Leggero · scarico',{rpe:'4'})]};
+ var RL=function(r,lv,tg){return Y('Corsa lenta rigenerante',RNA,{s:1,r:r,tg:tg||'Fondo lento (60–75% FC max) dopo 10–15\' di riscaldamento',rpe:'4',rec:''},lv)},
+  AND=Y('Andature di tecnica di corsa',RNA,{s:1,r:'10-15 min',tg:'Spinte, rullata tacco-punta, skip, doppio skip, calciata · 20–30 m ciascuna, dopo il riscaldamento',rpe:'4',rec:''}),
+  ALL=function(s){return Y('Allunghi (strides)',RNA,{s:s||6,r:'80 m',tg:'Recupero camminando',rpe:'6',rec:60})};
+ D.b.TR={1:[RL('40 min',{1:{r:'30 min'},3:{r:'50 min'}}),AND].concat(FO[1]),
+  2:[Y('Corsa: fondo medio',RNA,{s:1,r:'20 min',tg:'Dopo 15\' di riscaldamento e le andature: 80–85% FC max, ritmo costante · 10\' di defaticamento',rpe:'6–7',rec:''},{1:{r:'15 min',tg:'Dopo 15\' di riscaldamento e le andature: 10\' di fondo lento + 5\' a ritmo sostenuto · 5\' blandi'},3:{r:'30 min'}}),ALL(6)].concat(FO[2]),
+  3:[Y('Corsa: ripetute brevi (2–3 min)',RNA,{s:5,r:'3 min',tg:'90–95% della velocità massima, in progressione (solo l’ultima al massimo) · recupero 5\' di corsa lenta',rpe:'8–9',rec:300},{1:{s:4,r:'2 min',tg:'Ritmo sostenuto in progressione · recupero completo camminando o di corsa lenta'},3:{s:6,r:'3 min'}})].concat(FO[3]),
+  4:[RL('25-30 min',null,'Corsa lenta facile · scarico'),ALL(4)].concat(FO[4])};
+ D.l.TR={1:D.b.TR[1],
+  2:[Y('Corsa: fondo medio',RNA,{s:2,r:'15 min',tg:'80% FC max, alternati a 10\' di corsa leggera al 60% · prima 15\' di riscaldamento',rpe:'6–7',rec:600},{1:{s:2,r:'10 min'},3:{s:3,r:'20 min',tg:'3 × 20\' all’80% FC max, alternati a 10\' leggeri al 60%'}})].concat(FO[2]),
+  3:[Y('Medio progressivo',RNA,{s:1,r:'60 min',tg:'30\' fondo lento + 20\' medio + 10\' ritmo gara (o più veloce) · poi 10\' di defaticamento',rpe:'7',rec:''},{1:{r:'45 min',tg:'20\' lento + 15\' medio + 10\' ritmo gara · poi 10\' di defaticamento'},3:{r:'75 min',tg:'35\' lento + 25\' medio + 15\' ritmo gara · poi 10\' di defaticamento'}})].concat(FO[3]),
+  4:D.b.TR[4]};
+ // ---------- CORSA 2: lungo e variazioni ----------
+ D.b.TR2={1:[Y('Lungo lento',RNA,{s:1,r:'60 min',tg:'Fondo lento su percorso pianeggiante o ondulato · poi 6 × 80 m di allunghi',rpe:'4–5',rec:''},{1:{r:'45 min'},3:{r:'75 min'}})],
+  2:[RL('20 min',null,'Riscaldamento a fondo lento'),Y('Corsa: ripetute in salita',RNA,{s:8,r:'60 m',tg:'In progressione di velocità · recupero camminando in discesa · poi 15\' in progressione fino al ritmo sostenuto',rpe:'8',rec:90},{1:{s:6,r:'30 m'},3:{s:10,r:'80 m'}})],
+  3:[Y('Fartlek / corsa ritmica',RNA,{s:1,r:'60 min',tg:'15\' fondo lento + 30\' di fartlek corto in pianura: 5 × (2\'30" tra lento e medio + 1\' fino alla soglia + 2\'30" blandi) + 15\' fondo lento',rpe:'7',rec:''},{1:{r:'50 min',tg:'15\' fondo lento + 20\' di fartlek: 4 × (2\' medio + 1\' sostenuto + 2\' blandi) + 15\' fondo lento'}})],
+  4:[RL('20-30 min',null,'Corsa facile · scarico')]};
+ D.l.TR2={1:[Y('Lungo lento',RNA,{s:1,r:'75 min',tg:'Fondo lento, anche su percorso collinare (rinforzo naturale e propriocezione)',rpe:'4–5',rec:''},{1:{r:'60 min'},3:{r:'90 min'}})],
+  2:[Y('Lungo lento',RNA,{s:1,r:'90 min',tg:'Fondo lento regolare: la durata cresce gradualmente',rpe:'4–5',rec:''},{1:{r:'70 min'},3:{r:'1h45'}})],
+  3:[Y('Lungo lento',RNA,{s:1,r:'90 min',tg:'Ultimo lungo prima dello scarico, al fondo lento con gli ultimi 15\' al ritmo gara',rpe:'5–6',rec:''},{1:{r:'75 min'},3:{r:'2h'}})],
+  4:[RL('30-40 min',null,'Corsa facile · scarico')]};
+ // ---------- COMBINATI ----------
+ var BR=function(r,tg,lv,rpe){return Y('Combinato bici + corsa (brick)','=Bici: fondo lento in agilità|Bici o ellittica (cross-training)',{s:1,r:r,tg:tg,rpe:rpe||'5–6',rec:''},lv)},
+  TRN=Y('Prove di transizione (zona cambio)','',{s:1,r:'10-15 min',tg:'Corsa spingendo la bici, salita e discesa al volo, scarpe fissate ai pedali',rpe:'5',rec:''});
+ D.b.TC={1:[BR('1h15 + 20 min','Bici in fondo lento (estensivo), cambio in meno di 5\', corsa lenta: primi 300–400 m a passi corti',{1:{r:'1h + 15 min'},3:{r:'1h30 + 30 min'}},'5')],
+  2:[BR('1h40 + 20 min','Bici su percorso misto collinare (salite agili in sella e brevi di forza fuori sella), poi corsa in progressione dal medio alla soglia',{1:{r:'1h20 + 15 min'},3:{r:'2h + 25 min'}},'6–7'),TRN],
+  3:[Y('Mini-triathlon ripetuto','=Combinato bici + corsa (brick)|Bici: fondo lento in agilità',{s:3,r:'300 m + 8 km + 1 km',tg:'Ritmo gara, transizioni come in gara · recupero 5–10\' tra i giri · alla fine 20\' di bici agile',rpe:'8',rec:420},{1:{s:2,r:'200 m + 6 km + 1 km'},3:{s:4,r:'300 m + 8 km + 1,5 km'}}),TRN],
+  4:[TRN,BR('30 min + 10 min','Bici agile con 2–3 tratti di 2\' al ritmo gara, poi corsa breve al ritmo gara · scarico',null,'5')]};
+ D.l.TC={1:[BR('2h + 30 min','Bici costante e moderata (estensivo), cambio in meno di 5\', corsa lenta: abitua alle gambe pesanti',{1:{r:'1h30 + 20 min'},3:{r:'3h + 45 min'}},'5')],
+  2:[BR('2h30 + 40 min','Bici estensiva su percorso non troppo impegnativo, poi corsa a fondo lento',{1:{r:'2h + 30 min'},3:{r:'3h30 + 60 min'}},'5–6'),TRN],
+  3:[BR('2 × (1h + 20 min)','Nuoto aerobico facoltativo prima; bici al ritmo gara lunga + corsa in progressione da lento a medio, ripetuto 2 volte (la seconda corsa fino al ritmo sub-massimale)',{1:{r:'1h30 + 30 min',tg:'Bici al ritmo gara lunga + corsa in progressione da lento a medio'},3:{r:'2 × (1h30 + 30 min)'}},'7'),TRN],
+  4:[TRN,BR('45 min + 15 min','Bici agile con qualche tratto al ritmo gara, corsa breve al ritmo gara · scarico',null,'5')]};
+ // ---------- sedute e sequenze ----------
+ var TT={TN:'Nuoto: tecnica e ripetute',TN2:'Nuoto: soglia e acque libere',TB:'Bici: fondo, forza e ritmo',TR:'Corsa + forza in palestra',TR2:'Corsa: lungo e variazioni',TC:'Combinato bici + corsa'},
+  MB={TN:['ms'],TN2:['ms'],TB:['mh','mf'],TR:['mk','mh','mf','mi'],TR2:['mk','mh','mi'],TC:['mk','mh','mf']},
+  sq=[['TR'],['TN','TR'],['TN','TB','TR'],['TN','TB','TR','TC'],['TN','TB','TR','TN2','TC'],['TN','TB','TR','TN2','TR2','TC']];
+ TORD.forEach(function(k){var G=D[TLONG[k]?'l':'b'];SPT[k]={};Object.keys(TT).forEach(function(s){SPT[k][s]={t:TT[s],f:G[s]};DTT[s]=TT[s];MOBN[s]=MB[s];DM[s]=DM.F});SPO[k]={1:sq,2:sq,3:sq,4:sq}});
+})();
+// distanza dal campo gara dell’anamnesi (olimpico se non è indicata)
+function triIn(t){return /triathlon|triatl|ironman|iron man|\b70[.,]3\b|half iron/.test(String(t||'').toLowerCase())}
+function triDist(t){t=String(t||'').toLowerCase();
+  if(/ironman|iron man|full|lungo|long distance|\b3[,.]8\s?km|\b180\s?km/.test(t)&&!/70[.,]3|half|mezzo|medio/.test(t))return 'ti';
+  if(/70[.,]3|half|mezzo|medio|middle|\b1[,.]9\s?km|\b90\s?km/.test(t))return 'tm';
+  if(/sprint|super ?sprint|\b750\s?m/.test(t))return 'ts';
+  return 'to'}
+function triZones(u){var a=+ageOf(u||{});if(!a)return '';var mx=220-a,r=+(u&&u.fcr)||0,k=r>30&&r<mx,z=function(p,q){return k?Math.round(r+(mx-r)*p)+'–'+Math.round(r+(mx-r)*q):Math.round(mx*p)+'–'+Math.round(mx*q)};
+  return 'Zone di frequenza cardiaca per l’atleta (FC max teorica 220 − età = '+mx+(k?', con la FC a riposo '+r+' (Karvonen)':'')+'): fondo lento '+z(.6,.75)+' bpm · medio '+z(.8,.85)+' · soglia '+z(.85,.9)+' · ripetute brevi '+z(.9,.95)+'. Con il test (Conconi in bici, Cooper o Léger nella corsa, 2000/3000 m a nuoto) le zone diventano individuali: ripeti i test ogni mese circa.'}
+function triLogic(u,c,f,s,ph,seq,sub){
+  var F=FASI[s][ph],L=[],w=weeksTo(c.garad),lg=!!TLONG[s];
+  L.push('Programma dalla dispensa «Triathlon» (Martina Dogana, Hoepli 2014; tabelle di Sergio Contin), distanza '+TDIST[s]+': '+F.t+' ('+F.w+').'+(c.garad?' Gara il '+fdate(c.garad)+(w>=0?': mancano '+w+(w===1?' settimana.':' settimane.'):' (data già passata: aggiorna l’anamnesi).'):' Senza data della gara la fase si sceglie a mano (aggiungila nell’anamnesi per il calcolo automatico).'));
+  L.push('Obiettivo della fase: '+F.o+'.');
+  L.push(f+(f==1?' seduta':' sedute')+' a settimana: '+seq.map(function(k){return DTT[k]}).join(' · ')+'. La scelta finale spetta al Personal Trainer.'+(f<6?' Le sedute di nuoto, bici e corsa che l’atleta fa da solo vanno pianificate a parte (nel libro la settimana dell’amatore ha 2 sedute per disciplina più un combinato).':''));
+  L.push({ts:'Sprint: 750 m di nuoto, 20 km di bici, 5 km di corsa. Gara breve e intensa, con scia ammessa in bici: contano l’uscita dall’acqua, la transizione rapida e i cambi di ritmo. È la distanza consigliata per iniziare.',
+   to:'Olimpico: 1,5 km di nuoto, 40 km di bici, 10 km di corsa. Scia ammessa in bici (nelle gare che non dicono altro): uscite di gruppo, cambi di ritmo, partenze veloci; nella corsa si arriva già affaticati.',
+   tm:'Medio / 70.3: 1,9 km di nuoto, 90 km di bici, 21,1 km di corsa. No-draft (scia vietata, distanza di 7–12 m da chi precede): cadenza costante vicino alla soglia e posizione comoda per pedalare ore; alimentazione provata in allenamento.',
+   ti:'Ironman: 3,8 km di nuoto, 180 km di bici, 42,195 km di corsa. No-draft. Richiede molte ore e una buona esperienza sulle distanze più corte prima di affrontarlo; l’alimentazione in gara va collaudata in allenamento.'}[s]);
+  L.push(['','Fase 1: molta tecnica a nuoto (scivolamento, braccio solo, alternato in alto, 3/6, remate) e ritmi aerobici; bici in agilità (90–100 RPM) per la base e la posizione; corsa a fondo lento con le andature una volta a settimana. All’inizio più lavoro sulla disciplina più debole.',
+   'Fase 2 · preparazione fondamentale (circa 2–3 mesi dall’obiettivo): nuoto con ripetute in soglia (B1) e tratti veloci brevi; bici con SFR (salita 3–4%, seduti, almeno 50 RPM, recupero uguale in agilità) su percorso collinare; corsa con fondo medio, allunghi e ripetute in salita (solo in questa fase, non a ridosso delle gare); primi combinati bici-corsa estensivi.',
+   'Fase 3 · preparazione specifica: nuoto al ritmo gara e simulazione delle acque libere (testa alta, niente spinte dal muro, nuoto in gruppo); bici con variazioni di ritmo'+(lg?' e lungo a ritmo gara in posizione aerodinamica':', scatti e uscite di gruppo')+'; corsa con '+(lg?'medio progressivo e lunghi':'ripetute brevi di 2–3 minuti al 90–95% con recupero completo')+'; '+(lg?'combinati lunghi bici-corsa al ritmo gara lunga':'mini-triathlon ripetuti al ritmo di gara')+' e prove di transizione. Dopo 2–3 settimane di specifica arriva lo scarico.',
+   'Fase 4 · scarico pre-gara ('+(lg?'2 settimane per medio e Ironman':'1 settimana')+'): volume ridotto, qualche richiamo breve al ritmo gara, transizioni e materiali pronti (muta, scarpe con elastici, sacche per le gare lunghe).'][ph]);
+  L.push('Livello: '+(c.lvl===1?'condizione di partenza medio/bassa (livello 1 delle tabelle): volumi più bassi, priorità alla tecnica; l’app adatta le dosi.':c.lvl===3?'condizione di partenza alta (livello 3 delle tabelle): volumi più alti.':'condizione di partenza buona (livello 2 delle tabelle).'));
+  L.push('Intensità a nuoto (codici internazionali): A1 molto blanda, A2 sotto la soglia (capacità aerobica); B1 intorno alla soglia, B2 intorno al VO₂max (potenza aerobica); C1–C3 lattacidi e velocità; D ritmi gara. Il triathleta medio lavora soprattutto intorno alla soglia, per gestire la prima frazione nell’economia della gara.');
+  L.push('Passo di soglia a nuoto dal test: test di 2000 m a ritmo costante quasi massimale, tempo in secondi ÷ 20 = passo al 100 m; per le ripetute da 400 m aggiungi 3–4", da 200 m 1", da 100 m togli 1". Con il test di 3000 m (Olbrecht): tempo ÷ 30 = passo per le ripetute da 400 m; da 200 m ×2 − 2"; da 100 m − 1,5". Il test vale solo se il ritmo resta costante (1–2" di differenza tra i 100 m).');
+  L.push('Ritmi di corsa: fondo lento (si parla senza affanno, 60–75% della FC max), fondo medio (circa 8–10% più veloce del lento, 80–85%), soglia (vicino al massimale), ritmo gara. In bici cadenza agile 90–110 RPM e mai sotto 60–70 RPM.');
+  var zz=triZones(u);if(zz)L.push(zz);
+  L.push('Combinati: '+(lg?'bici-corsa estensivi (bici 2–3 ore o più, cambio in meno di 5\', corsa lenta 30–60\') per abituarsi alle gambe pesanti; vicino alla gara combinati al ritmo gara lunga (es. bici 90\' + corsa 30\' in progressione, ripetuti).':'bici-corsa estensivi a inizio preparazione (bici 90\' + corsa lenta 30–60\'); poi bici come riscaldamento o affaticamento prima delle ripetute di corsa; mini-triathlon (es. 3 × 200–300 m + 6–8 km + 1 km a ritmo gara, recupero 5–10\') ed enduro vicino alle gare.')+' Primi 300–400 m di corsa a passi corti e rilassati, poi si allunga la falcata.');
+  L.push('Forza in palestra (nella seduta di corsa): prima i muscoli posturali (addominali, lombari, dorsali, glutei), poi gambe e braccia, anche con le macchine (pressa, leg extension, leg curl, calf, lat machine). 3–4 serie da 15–20 ripetizioni al 60–70% del massimale, recupero di circa 1 minuto, senza aumentare troppo la massa; mantenimento anche in stagione. Mobilità di spalle, anche e ginocchia; stretching statico di 20–30 secondi a fine seduta, mai a freddo. Il circuito Y-T-W-L per la spalla è una scelta dell’app.');
+  if(ph<4)L.push('Progressione: '+(lg?'mesociclo di 3 settimane di carico e 1 di scarico; prima della gara 2 settimane di scarico (medio e Ironman).':'mesociclo di 3 settimane di carico e 1 di scarico; prima della gara 1 settimana di scarico.')+' Ripeti i test circa ogni mese per aggiornare ritmi e zone.');
+  L.push('Alimentazione e idratazione nelle sedute lunghe (oltre le 2 ore) e in gara: bere a piccoli sorsi ogni 20 minuti circa (sali minerali col caldo), mangiare poco e spesso ogni 30–40 minuti, soprattutto in bici; il piano di gara si prova in allenamento. Per un piano personalizzato: medico, dietista o biologo nutrizionista.');
+  if(c.hiLoad)L.push('Carico degli sport extra elevato: tienine conto nella distribuzione della fatica (ACWR nel Diario attività).');
+  if(sub.length)L.push('Sostituzioni per il profilo dell’atleta: '+sub.join('; ')+'.');
+  c.notes.forEach(function(n){L.push(n)});
+  L.push('Sedute costruite dalle tabelle e dai consigli del libro, adattate a distanza, fase e livello; le durate delle fasi e i dosaggi non indicati dal libro sono indicativi e vanno validati dal Personal Trainer.');
+  return '• '+L.join('\n• ');
+}
+
 // ---- Dispensa «Allenamento Over 55–70» (fase 19): età dall’anamnesi (data di nascita o età) → regole Master e scheda Total Body A/B ----
 function isMaster(u){var a=+ageOf(u||{});return a>=55}
 var MPAT=[['iper','Ipertensione arteriosa'],['osteo','Osteoporosi / osteopenia'],['ernia','Ernia del disco / lombalgia'],['gon','Artrosi del ginocchio (gonartrosi)'],['imp','Impingement di spalla / cuffia dei rotatori'],['sarc','Sarcopenia severa / fragilità']];
@@ -5312,6 +5621,7 @@ function sportLogic(u,c,f,s,ph,seq,sub){
   if(s==='comb')return combLogic(u,c,f,s,ph,seq,sub);
   if(s==='m55')return masterLogic(u,c,f,s,ph,seq,sub);
   if(CDIST[s])return corsaLogic(u,c,f,s,ph,seq,sub);
+  if(TDIST[s])return triLogic(u,c,f,s,ph,seq,sub);
   var F=FASI[s][ph],L=[],w=weeksTo(c.garad);
   L.push('Programma dalla dispensa '+(s==='hyrox'?'«Periodizzazione e programmazione HYROX»':'«Preparazione fisica per il judo agonistico di alto livello»')+': '+F.t+' ('+F.w+' del macrociclo di 24 settimane).'+(c.garad?' Gara il '+fdate(c.garad)+(w>=0?': mancano '+w+(w===1?' settimana.':' settimane.'):' (data già passata: aggiorna l’anamnesi).'):' Senza data della gara la fase si sceglie a mano (aggiungila nell’anamnesi per il calcolo automatico).'));
   L.push('Obiettivo della fase: '+F.o+'.');
@@ -6000,13 +6310,13 @@ function updGen(){
   if(cbOn()){var gd=cbGara();gid('keyh').textContent=!gd?'Indica la data della competizione: il programma arriva fino alla gara.':s&&gd<s?'La data della competizione deve venire dopo la data di inizio.':GW.pw?'Programma di '+GW.pw.wk.length+(GW.pw.wk.length===1?' settimana':' settimane')+' dal '+fdate(GW.pw.start)+' alla gara del '+fdate(gd)+'. Fase, scarichi e cambio degli esercizi sono già programmati settimana per settimana.':''}
   var days=readDays(),es=flatEs(days),f=+gid('sc_f').value||1,n=days.length||1;
   ['wu','cd'].forEach(function(k){if(GW.man[k])return;var L=k==='wu'?autoWU(days,gctx):autoCD(days,gctx),sg=JSON.stringify(L);if(sg!==GW.sig[k]){GW[k]=L;GW.sig[k]=sg;wuRender(k)}});
-  gid('vol').innerHTML=(n!==f?'<p class="status" style="margin-top:0">La scheda ha '+n+(n===1?' seduta diversa':' sedute diverse')+' per '+f+(f==1?' allenamento':' allenamenti')+' a settimana: si ripetono a rotazione e il volume è calcolato di conseguenza.</p>':'')+volHtml(es,f/n,find(suid))+(CDIST[SPSI[gid('sc_sp').value]]?'<p class="status">Programma '+esc(SPNAME[SPSI[gid('sc_sp').value]])+': la corsa non è conteggiata; il volume riguarda solo gli esercizi di forza e di core. MEV e MRV sono riferimenti per l’ipertrofia: qui contano i dosaggi della dispensa.</p>':SPSI[gid('sc_sp').value]?'<p class="status">Programma '+esc(SPNAME[SPSI[gid('sc_sp').value]])+': il conteggio include stazioni, trasporti e salti, quindi gambe e glutei possono risultare «oltre MRV». MEV e MRV sono riferimenti per l’ipertrofia: qui contano i dosaggi della dispensa. Corsa ed ergometri non sono conteggiati.</p>':'');
+  gid('vol').innerHTML=(n!==f?'<p class="status" style="margin-top:0">La scheda ha '+n+(n===1?' seduta diversa':' sedute diverse')+' per '+f+(f==1?' allenamento':' allenamenti')+' a settimana: si ripetono a rotazione e il volume è calcolato di conseguenza.</p>':'')+volHtml(es,f/n,find(suid))+(CDIST[SPSI[gid('sc_sp').value]]||TDIST[SPSI[gid('sc_sp').value]]?'<p class="status">Programma '+esc(SPNAME[SPSI[gid('sc_sp').value]])+': nuoto, bici e corsa non sono conteggiati; il volume riguarda solo gli esercizi di forza e di core. MEV e MRV sono riferimenti per l’ipertrofia: qui contano i dosaggi della dispensa.</p>':SPSI[gid('sc_sp').value]?'<p class="status">Programma '+esc(SPNAME[SPSI[gid('sc_sp').value]])+': il conteggio include stazioni, trasporti e salti, quindi gambe e glutei possono risultare «oltre MRV». MEV e MRV sono riferimenti per l’ipertrofia: qui contano i dosaggi della dispensa. Corsa ed ergometri non sono conteggiati.</p>':'');
   setLeg(gid('leg'),legendHtml(es,GW.wu.concat(GW.cdm==='car'?[]:GW.cd)));
   [].forEach.call(document.querySelectorAll('#days .exr'),function(r){var w=r.querySelector('.inw');if(w)w.innerHTML=injTagN(r.querySelector('.ex_n').value,gctx)});
   var ch=gid('gcar_h');if(ch)ch.textContent=carAdvice(carRead(gid('gcar')),find(suid),gctx).join(' ');
   refreshAlts();durUpd();dimUpd();
 }
-function spOpts(c){var o=[];(c.spk||[]).forEach(function(s){if(s==='corsa'){o.push(SPS[c.cdist]);CORD.forEach(function(k){if(k!==c.cdist)o.push(SPS[k])})}else if(s==='judo'){if(useJ12(c))o.push(SPS.judo12,SPS.judo);else o.push(SPS.judo,SPS.judo12)}else if(SPS[s]&&o.indexOf(SPS[s])<0)o.push(SPS[s])});if(c.master)o.push(SPS.m55);return o}
+function spOpts(c){var o=[];(c.spk||[]).forEach(function(s){if(s==='tri'){o.push(SPS[c.tdist]);TORD.forEach(function(k){if(k!==c.tdist)o.push(SPS[k])})}else if(s==='corsa'){o.push(SPS[c.cdist]);CORD.forEach(function(k){if(k!==c.cdist)o.push(SPS[k])})}else if(s==='judo'){if(useJ12(c))o.push(SPS.judo12,SPS.judo);else o.push(SPS.judo,SPS.judo12)}else if(SPS[s]&&o.indexOf(SPS[s])<0)o.push(SPS[s])});if(c.master)o.push(SPS.m55);return o}
 function spFase(c){var e=gid('sc_sp');return c&&c.fase&&e&&SPSI[e.value]===c.fase.sp?c.fase:null}
 function faseOpts(sp){var s=SPSI[sp];if(!s)return '';if(!gctx.fase||gctx.fase.sp!==s)gctx.fase={sp:s,n:s==='m55'?m55Fase(gctx):autoFase(s,gctx.garad,gid('sc_start')?gid('sc_start').value:'')};
   return FASI[s].slice(1).map(function(F,i){return '<option value="'+(i+1)+'"'+(gctx.fase.n===i+1?' selected':'')+'>'+esc(F.t+' ('+F.w.replace('settimane','sett.')+')')+'</option>'}).join('')}
@@ -6018,8 +6328,9 @@ function keyDates(start,c){var cam=addDays(start,42),del=addDays(start,21),why='
   else if(sf&&sf.sp==='m55'){why='Dispensa Over 55–70: una settimana di scarico ogni 3–4 settimane di carico (volume −30/40%) e rivalutazione funzionale ogni 6–8 settimane: cambio scheda dopo 6 settimane, con i test Chair Stand, Arm Curl, Single Leg Stance e Timed Up and Go.'}
   else if(sf){var s=sf.sp,n=sf.n,end=faseEnd(s,n,c.garad,start);
     if(s==='hyrox'&&n<4){cam=addDays(start,28);why='Mesociclo 3+1 della dispensa Hyrox: 3 settimane di carico, la 4ª di scarico, poi nuova scheda.'}
+    if(TDIST[s]&&n<4){cam=addDays(start,28);why='Dispensa triathlon: 3 settimane di carico e la 4ª di scarico, poi nuova scheda; prima della gara '+(TLONG[s]?'2 settimane':'1 settimana')+' di scarico.'}
     if(CDIST[s]&&n<4){cam=addDays(start,28);why='Dispensa corsa: una settimana di scarico ogni 3–4 settimane di carico (qui 3 + 1, la 4ª è di scarico), poi nuova scheda.'}
-    if(n===4){del='';why='Tapering: nessuna settimana di scarico, la scheda porta alla gara.'}
+    if(n===4){del='';why=TDIST[s]?'Scarico pre-gara: la scheda porta alla gara.':'Tapering: nessuna settimana di scarico, la scheda porta alla gara.'}
     if(end&&end>start&&(end<cam||n===4)){cam=end;if(del&&del>=addDays(cam,-6))del='';why=(why?why+' ':'')+(n===4?'Cambio scheda alla data della gara.':'Cambio scheda il '+fdate(cam)+', inizio della '+FASI[s][n+1].t+(c.garad?' (calcolato dalla data della gara).':' (durata della fase nella dispensa).'))}}
   if(c&&c.master&&!sf&&!why)why='Over 55 (dispensa): scarico nella 4ª settimana con volume −30/40% e rivalutazione funzionale dopo 6 settimane (massimo 8).';
   if(c&&c.mac&&c.mac.mf&&!sf){var pk=prgKey(start,c.mac);cam=pk.cam;del=pk.del;why=pk.why}
@@ -6178,6 +6489,39 @@ GLOSS.push(['Sarcopenia','Perdita di massa e forza muscolare legata all’età (
 var dispSel='hyrox';
 SPNAME.cucina='Cucina fit';
 var DLAB={hyrox:'Hyrox',judo:'Judo',judo12:'Judo 12 settimane',corsa:'Corsa',master:'Over 55',fem:'Femminile'};SPNAME.fem='Allenamento al femminile';
+// ---- Dispensa «Triathlon» (fase 63), dal libro «Triathlon. Regole, materiale, tecniche e allenamento» (M. Dogana, Hoepli 2014) ----
+DISP.splice(DISP.map(function(d){return d.id}).indexOf('corsa')+1,0,{id:'tri',t:'Triathlon: distanze, allenamento di nuoto, bici e corsa, combinati e programmazione',f:'Triathlon_Regole_materiale (epub) · «Triathlon. Regole, materiale, tecniche e allenamento spiegati da una campionessa», Martina Dogana, Hoepli 2014 (tabelle di allenamento di Sergio Contin)',
+ i:'Il triathlon unisce nuoto, ciclismo e corsa senza fermare il cronometro, con le transizioni tra una frazione e l’altra. La difficoltà è trovare l’equilibrio tra le tre discipline (all’inizio si lavora di più su quella più debole) e incastrare gli allenamenti tra lavoro e famiglia: serve un metodo, non solo tante ore.',
+ g:'Nel <b>generatore</b>, se il campo «Gare, competizioni o sport» dell’anamnesi parla di triathlon (triathlon, Ironman, 70.3), ci sono 4 split: <b>«'+SPS.ts+'»</b>, <b>«'+SPS.to+'»</b>, <b>«'+SPS.tm+'»</b> e <b>«'+SPS.ti+'»</b>. È proposto per primo quello della distanza scritta (olimpico se non è indicata). La fase si calcola dalla <b>data della gara</b> e si può cambiare a mano; le dosi seguono il <b>livello</b> dell’anamnesi (i 3 livelli delle tabelle del libro). Sedute: 4 in partenza (nuoto, bici, corsa + forza, combinato), fino a 6 con il secondo nuoto e la seconda corsa. Nell’<b>editor</b>, «+ Aggiungi blocco» ha i blocchi Triathlon.',
+ s:[
+ ['Distanze e regole essenziali','<table class="stab"><thead><tr><th>Distanza</th><th>Nuoto</th><th>Bici</th><th>Corsa</th><th>Scia in bici</th></tr></thead><tbody><tr><td><b>Super sprint</b></td><td>400 m</td><td>10 km</td><td>2,5 km</td><td>ammessa</td></tr><tr><td><b>Sprint</b></td><td>750 m</td><td>20 km</td><td>5 km</td><td>ammessa</td></tr><tr><td><b>Olimpico</b></td><td>1,5 km</td><td>40 km</td><td>10 km</td><td>ammessa</td></tr><tr><td><b>Medio · 70.3</b></td><td>1,9 km</td><td>90 km</td><td>21,1 km</td><td>vietata (no-draft)</td></tr><tr><td><b>Lungo</b></td><td>4 km</td><td>120 km</td><td>30 km</td><td>vietata</td></tr><tr><td><b>Ironman</b></td><td>3,8 km</td><td>180 km</td><td>42,195 km</td><td>vietata</td></tr></tbody></table>'+
+  '<ul><li>Uomini e donne gareggiano sulle stesse distanze; le categorie giovanili hanno distanze ridotte (fino ai 13 anni con la mountain bike).</li><li><b>Scia</b>: ammessa fino all’olimpico salvo diverso regolamento; dal medio in su si pedala da soli, di solito a 7–12 m da chi precede e 2–3 m di lato.</li><li><b>Muta</b> in neoprene (massimo 5 mm) quando l’acqua è fredda; con l’acqua oltre i 24° nelle gare lunghe si usano i body lunghi in tessuto.</li><li><b>Casco</b> allacciato prima di prendere la bici e slacciato solo dopo averla riposta; il pettorale si porta con l’elastico.</li><li>Varianti: <b>duathlon</b> (corsa, bici, corsa), <b>aquathlon</b> (corsa, nuoto, corsa), winter triathlon, cronosquadre e staffette (nell’app il programma automatico è solo per il triathlon).</li><li>Il consiglio per chi inizia: gare promozionali o sprint, poi distanze più lunghe per gradi; all’Ironman si arriva con esperienza.</li></ul>'],
+ ['La settimana del triathleta','<p>I professionisti si allenano fino a 2–3 volte al giorno; l’amatore di solito al mattino presto, in pausa pranzo o la sera, quasi ogni giorno, a volte con due sedute. Servono i giusti carichi di lavoro e di riposo: allenarsi tanto non basta, serve allenarsi con metodo.</p><ul><li><b>Due sedute per disciplina</b> più un <b>combinato</b> (le tabelle del libro: allenamento 1 e 2 di nuoto, bici e corsa, più bici + corsa nella fase specifica).</li><li>Nella corsa non mancano mai un <b>fondo medio</b> e una seduta di <b>ripetute</b>; la tecnica di corsa almeno una volta a settimana.</li><li>All’inizio si dedica più tempo alla disciplina più debole.</li><li>Forza e mobilità in palestra durante tutta la stagione (mantenimento nel periodo di gara).</li></ul>'],
+ ['Nuoto','<p>Si allena quasi sempre in piscina e si gareggia spesso in acque libere. La tecnica viene prima: buon galleggiamento e scivolamento, bracciata fluida senza sprechi. A stile libero (crawl) quasi tutti; gli altri stili servono per coordinazione e sensibilità.</p><p><b>Esercizi di tecnica</b>: scivolamento dal bordo (anche con battuta di gambe), nuotata con un braccio solo (l’altro avanti o lungo il fianco), alternato in alto, asimmetrico 3/6 (pausa con le braccia opposte, respiro dopo 6 gambate), gomiti alti, braccia a stile e gambe a delfino, remate per presa, trazione e spinta, nuotata con i pugni.</p><table class="stab"><thead><tr><th>Codice</th><th>Intensità</th><th>Tipo di lavoro</th></tr></thead><tbody><tr><td><b>A1 · A2</b></td><td>molto blanda · sotto la soglia</td><td>Capacità aerobica</td></tr><tr><td><b>B1 · B2</b></td><td>intorno alla soglia · intorno al VO₂max</td><td>Potenza aerobica</td></tr><tr><td><b>C1 · C2 · C3</b></td><td>tolleranza al lattato · picco di lattato · velocità</td><td>Lavori lattacidi</td></tr><tr><td><b>D</b></td><td>ritmi gara, massimali</td><td>Ritmo gara</td></tr></tbody></table>'+
+  '<ul><li><b>Struttura della seduta</b>: riscaldamento (con o senza tecnica), attivazione, lavoro centrale, qualche vasca sciolta.</li><li><b>Inizio preparazione</b>: tecnica e ritmi aerobici, poco cronometro. <b>Verso la stagione</b>: serie strutturate a tempo; ripetute da 50 m (veloci) a 800 m (ritmo gara lunghisti). Sedute in soglia fino a 3000–4000 m nella fase centrale; velocità come rifinitura, al massimo 2000 m.</li><li><b>Test</b>: frequenza e ampiezza di bracciata (bracciate per vasca); ripetute a recupero fisso rifatte dopo qualche settimana (principiante 10 × 25 m con 10", medio 10 × 50 m partenza ogni minuto, esperto 10–20 × 100 m ogni 1\'30"–1\'45"); <b>test di 2000 o 3000 m</b> per il passo di soglia (vedi sotto).</li><li><b>Acque libere</b>: nuotata a testa alta (bracciate più corte e frequenti, gambe più forti), traiettorie verso un riferimento, niente spinte dal muro, uscite dall’acqua e corsa sul bordo, nuoto in gruppo e partenze affiancate per abituarsi al contatto.</li></ul>'+
+  '<p><b>Passo dal test</b>. 3000 m (Olbrecht): tempo in secondi ÷ 30 = passo al 100 m per le ripetute da 400 m; da 200 m: ×2 − 2"; da 100 m: − 1,5". 2000 m: tempo ÷ 20; da 400 m: + 3–4"; da 200 m: + 1"; da 100 m: − 1". Il test vale solo se il ritmo resta costante (1–2" tra il primo e l’ultimo 100 m), meglio con l’allenatore a bordo vasca.</p>'],
+ ['Ciclismo','<ul><li><b>Sprint e olimpico</b> (scia ammessa): uscite di gruppo, stare a ruota, cambi di ritmo, partenze veloci e rilanci. <b>Medio e Ironman</b> (no-draft): cadenza costante vicino alla soglia e posizione comoda per pedalare a lungo.</li><li><b>Guida del mezzo</b>: in un parcheggio libero agganciare e sganciare i pedali, curve strette, slalom; poi correre spingendo la bici dritta, salire e scendere al volo, scarpe fissate ai pedali con gli elastici.</li><li><b>Cadenza</b>: più redditizia tra 90 e 110 RPM (agilità); mai sotto 60–70 RPM. Il triathleta deve conservare energie per la corsa.</li><li><b>Prima fase</b>: uscite tranquille e agili per la base aerobica e la posizione (qualche settimana). Poi la <b>forza</b>: variazioni di ritmo in pianura (rapporto via via più duro, poi recupero agile), salite con modalità diverse (seduti, in piedi, agili o duri, con scatti), <b>SFR</b>.</li><li><b>SFR</b>: salita lunga al 3–4%, seduti, rapporto duro ma almeno 50 RPM, pedalata rotonda; ripetute da 1 a 10 minuti con recupero uguale pedalando agili (100–120 RPM). I lavori di forza vanno fatti per almeno 30 minuti in tutto e non su ogni salita.</li><li><b>Soglia e test</b>: FC max teorica 220 − età; il <b>test di Conconi</b> (velocità o watt crescenti a step, con il cardiofrequenzimetro) trova il punto di flessione della soglia. Da ripetere ogni mese circa.</li><li>Mediofondo e granfondo sono un buon allenamento di gruppo e di ritmo.</li></ul>'],
+ ['Corsa','<p>È la disciplina con più rischio di infortuni: carichi graduali, scarpe adatte, superfici variate (poca pista).</p><table class="stab"><thead><tr><th>Ritmo</th><th>Come si riconosce</th><th>A cosa serve</th></tr></thead><tbody><tr><td><b>Fondo lento</b></td><td>Si chiacchiera, 60–75% FC max</td><td>Base aerobica a inizio preparazione, recupero</td></tr><tr><td><b>Fondo medio</b></td><td>Circa 8–10% più veloce del lento, 80–85% FC max</td><td>Capacità aerobica (30–90 minuti)</td></tr><tr><td><b>Soglia</b></td><td>Vicino al massimale</td><td>Velocità di base, test e gare di preparazione</td></tr><tr><td><b>Ritmo gara</b></td><td>Dipende dalla distanza</td><td>Specificità</td></tr></tbody></table>'+
+  '<ul><li><b>Tecnica</b> almeno una volta a settimana: spinte, rullata tacco-punta, skip, doppio skip, calciata; corsa più economica, utile soprattutto dopo la bici.</li><li><b>Ripetute al medio</b> (75–85% FC max) da 4 a 15 minuti, 20–60 minuti in tutto (es. 4 × 8\' con 5\' di recupero); per i lunghisti 3 × 20\' all’80% alternati a 10\' al 60%.</li><li><b>Vicino alle gare</b>: ripetute di 2–3 minuti al 90–95%, in progressione, con recupero completo (es. 5 × 3\' con 5\' di corsa lenta).</li><li><b>In salita</b>: brevi, nella fase centrale, non a ridosso delle gare. <b>Fartlek</b> e <b>progressivo</b> (es. 30\' lento + 20\' medio + 10\' veloce) rendono le sedute meno monotone.</li><li>Seduta tipo: riscaldamento di 10\' sotto il fondo lento, allunghi se il lavoro è veloce, lavoro centrale, defaticamento più lungo quanto più è stata intensa la seduta.</li><li><b>Test</b>: Cooper (12 minuti), Léger (navetta a velocità crescente), Conconi.</li></ul>'],
+ ['Combinati e transizioni','<p>Abituano muscoli e metabolismo al cambio di disciplina, automatizzano le transizioni e servono a provare materiali, idratazione e integrazione.</p><ul><li><b>Mini-triathlon</b>: distanze brevi ripetute 3–4 volte a ritmo gara con recupero completo (es. 3 × 200–300 m + 6–8 km + 1 km, recupero 5–10\'); fondamentali per sprint e olimpico, vicino alle gare.</li><li><b>Enduro</b>: mini-triathlon senza mai fermarsi, anche invertendo le frazioni; intensità più bassa (es. olimpico 2–3 × 500 m + 15 km + 3 km), una frazione di qualità e le altre di recupero.</li><li><b>Bici-corsa estensivi</b> da fine inverno: bici costante e moderata (90\' per l’olimpico, 3 ore o più per le distanze lunghe), cambio in meno di 5\', corsa lenta 30–60\'. Per le lunghe anche vicino alla gara.</li><li><b>Bici prima delle ripetute di corsa</b>: 30\' come riscaldamento (es. poi 6–8 × 1000 m veloci con 500 m di recupero) oppure 30\' + 30\' con variazioni per correre già affaticati.</li><li>Lunghe distanze: es. 2 km di nuoto aerobico + 90\' di bici al ritmo gara lunga + 30\' di corsa in progressione + altri 90\' di bici + 30\' di corsa fino al sub-massimale.</li><li>Nei primi metri di corsa dopo la bici: passi corti, braccia e spalle rilassate, poi si allunga la falcata.</li></ul>'],
+ ['Periodizzazione nell’app','<table class="stab"><thead><tr><th>Fase</th><th>Sprint e olimpico</th><th>Medio e Ironman</th><th>Contenuti</th></tr></thead><tbody><tr><td><b>1 · Base</b></td><td>oltre 12 sett.</td><td>oltre 13 sett.</td><td>Tecnica a nuoto, bici agile, fondo lento e andature, forza 3 × 15–20</td></tr><tr><td><b>2 · Preparazione fondamentale</b></td><td>12–4 sett.</td><td>13–6 sett.</td><td>Soglia a nuoto, SFR in bici, fondo medio e salite, primi bici-corsa</td></tr><tr><td><b>3 · Preparazione specifica</b></td><td>3–2 sett.</td><td>5–3 sett.</td><td>Ritmo gara, acque libere, mini-triathlon o combinati lunghi, transizioni</td></tr><tr><td><b>4 · Scarico pre-gara</b></td><td>ultima settimana</td><td>ultime 2</td><td>Volume ridotto, richiami al ritmo gara, materiali pronti</td></tr></tbody></table><p>Il libro dà le tabelle per la preparazione fondamentale (circa 2–3 mesi dall’obiettivo) e per la specifica (2–3 settimane prima dello scarico; 2 settimane di scarico per il triathlon lungo), su 3 livelli di partenza. La fase di base e le durate in settimane le ho scelte io e sono indicative. Nell’app: mesociclo 3 + 1 (scarico nella 4ª settimana) fino allo scarico pre-gara.</p>'],
+ ['Forza, mobilità e stretching','<ul><li>Sessioni di potenziamento per tutta la stagione, anche come mantenimento in gara: una muscolatura forte ed elastica regge meglio gli allenamenti e previene le infiammazioni dei tendini.</li><li>Prima i <b>muscoli posturali</b> (addominali, lombari, dorsali, glutei), poi gambe e braccia, anche con le macchine (pressa, leg extension, leg curl, calf, adduttori e abduttori, lat machine, pettorali).</li><li><b>3–4 serie da 15–20 ripetizioni al 60–70%</b> del massimale, recupero di circa 1 minuto; esecuzione controllata a velocità media, senza aumentare troppo la massa. Forza specifica anche in acqua (palette, pinne) e in salita (bici e corsa).</li><li><b>Mobilità</b> di spalle, ginocchia e anche.</li><li><b>Stretching statico</b> 20–30 secondi a fine seduta o come seduta a sé, mai a freddo, espirando mentre si allunga; <b>PNF</b>: 10" di contrazione isometrica, 20–30" di allungamento, 5" di rilassamento e nuovo allungamento di almeno 30". Yoga e Pilates lo integrano.</li></ul>'],
+ ['Alimentazione e idratazione','<ul><li>Bere spesso a piccoli sorsi (circa ogni 20 minuti), con sali minerali quando fa caldo; acqua sempre a portata di mano anche durante la giornata.</li><li>Oltre le 2 ore: mangiare poco e spesso, ogni 30–40 minuti (barrette a pezzetti, gel con acqua), soprattutto in bici; nelle gare lunghe mangiare fino a mezz’ora prima del via.</li><li>Il «piano alimentare» di gara si collauda in allenamento; caffeina e bevande zuccherate con moderazione.</li><li>Un piano personalizzato spetta a medico, dietista o biologo nutrizionista (art. 348 c.p.).</li></ul>']]});
+DLAB.tri='Triathlon';
+GLOSS.push(['Triathlon','Sport multidisciplinare: nuoto, ciclismo e corsa in sequenza senza fermare il cronometro, con due transizioni (T1 nuoto-bici, T2 bici-corsa).'],
+ ['Drafting / no-draft','Drafting: pedalare in scia, ammesso nelle gare fino all’olimpico. No-draft: scia vietata (medio, Ironman), di solito 7–12 m da chi precede.'],
+ ['70.3','Mezzo Ironman: 1,9 km di nuoto, 90 km di bici, 21,1 km di corsa (70,3 miglia in tutto).'],
+ ['Zona cambio','Area in cui ogni atleta lascia bici e materiale e passa da una frazione all’altra; nelle gare lunghe ci sono tende e sacche per il cambio.'],
+ ['Combinato (brick)','Allenamento con due o tre discipline in sequenza, di solito bici + corsa, per abituare il corpo al cambio.'],
+ ['Mini-triathlon ed enduro','Mini-triathlon: nuoto, bici e corsa brevi ripetuti a ritmo gara con recupero. Enduro: gli stessi giri senza fermarsi.'],
+ ['SFR (salite forza-resistenza)','Ripetute in salita al 3–4% seduti con rapporto duro, almeno 50 RPM, recupero uguale in agilità: forza specifica in bici.'],
+ ['RPM (cadenza)','Pedalate al minuto: la cadenza più redditizia è tra 90 e 110; mai sotto 60–70.'],
+ ['Codici di nuoto A–D','A1–A2 capacità aerobica, B1–B2 potenza aerobica (soglia e VO₂max), C1–C3 lavori lattacidi e velocità, D ritmo gara.'],
+ ['Test di Olbrecht','Test di nuoto di 3000 m (o 2000 m) a ritmo costante quasi massimale: dal tempo si ricava il passo di soglia per le ripetute.'],
+ ['Test di Conconi','Test a velocità (o watt) crescenti con il cardiofrequenzimetro: il punto di flessione della curva della FC indica la soglia anaerobica.'],
+ ['Test di Léger','Navetta a velocità crescente scandita da segnali sonori: stima il VO₂max.'],
+ ['Pull-buoy','Galleggiante tra le cosce per nuotare con le sole braccia.'],
+ ['Andature','Esercizi di tecnica di corsa (skip, calciata, doppio skip, rullata, spinte) per un appoggio più efficace.']);
 function dispEx(id){return EXDB.filter(function(e){return (DZX[e.n]||[]).some(function(z){return z[0]===DLAB[id]})})}
 DISP.push({id:'cucina',noex:1,t:'Cucina fit e varietà alimentare: gusto, cucine dal mondo, composizione dei pasti e meal prep',f:'dispensa-cucina-fit-ricette.pdf («Dispensa pratica di cucina fit & varietà alimentare»)',
  i:'Guida pratica per un’alimentazione varia ed equilibrata, basata sui 5 gruppi alimentari dell’ISS e sulle posizioni ufficiali dell’ISSN: porzioni di riferimento, composizione del piatto unico, ricette fit per tutta la giornata, cucine dal mondo e strategie di meal prep.',
@@ -6522,7 +6866,7 @@ function glossHtml(){return '<dl class="gls">'+GLOSS.map(function(g){return '<di
 // ---- Libreria esercizi (ricerca e filtri rapidi per pattern, tipo e attrezzatura) ----
 // libT: {day,row} nel generatore · {ed:1,i} nell’editor (i = riga da sostituire, null = aggiungi)
 var libT=null,libP='',libQ='',libK='',libE='',libS='';
-function sportsOf(e){var o=[];if(e.spo)o.push(e.spo==='hyrox'?'Hyrox':e.spo==='corsa'?'Corsa':e.spo==='master'?'Over 55':e.spo==='comb'?'Combattimento':'Judo');(DZX[e.n]||[]).forEach(function(z){var l=/^Judo/.test(z[0])?'Judo':z[0];if(o.indexOf(l)<0)o.push(l)});return o}
+function sportsOf(e){var o=[];if(e.spo)o.push(e.spo==='hyrox'?'Hyrox':e.spo==='corsa'?'Corsa':e.spo==='tri'?'Triathlon':e.spo==='master'?'Over 55':e.spo==='comb'?'Combattimento':'Judo');(DZX[e.n]||[]).forEach(function(z){var l=/^Judo/.test(z[0])?'Judo':z[0];if(o.indexOf(l)<0)o.push(l)});return o}
 function openLib(t){
   libT=t;libQ='';libK='';libE='';libS='';
   var curN='',label;
@@ -6565,7 +6909,7 @@ function listLib(){
   libChips('libf','data-lp',PATS,libP,null,'p',function(e,v){return e.p===v});
   libChips('libk','data-lk',LIBK,libK,null,'k',function(e,v){return exType(e)===v});
   libChips('libe','data-le',Object.keys(EQN),libE,EQN,'e',function(e,v){return hasEq(e,v)});
-  libChips('libs','data-ls',['Hyrox','Judo','Combattimento','Corsa','Over 55','Femminile'],libS,null,'s',function(e,v){return sportsOf(e).indexOf(v)>-1});
+  libChips('libs','data-ls',['Hyrox','Judo','Combattimento','Corsa','Triathlon','Over 55','Femminile'],libS,null,'s',function(e,v){return sportsOf(e).indexOf(v)>-1});
   gid('libl').innerHTML=L.length?L.map(function(e){
     return '<div class="lit"><div class="lin"><b>'+esc(e.n)+' '+sportsOf(e).map(function(z){return '<i class="dc">'+z+'</i> '}).join('')+libWarn(e)+'</b><span class="lbd"><i class="pt">'+e.p+'</i>'+esc(cap1(SUBL[e.sub]))+' · '+esc(exType(e))+' · '+esc(eqText(e))+' · '+esc(e.mp)+' · livello '+['','base','intermedio','avanzato'][e.lv]+'</span></div>'+
      (gctx&&injHit(e,gctx).lvl==='avoid'?'<button type="button" class="btn sm" disabled title="Zona ferma per infortunio">Escluso</button>':'<button type="button" class="btn pri sm" data-act="libpick" data-n="'+esc(e.n)+'">'+(swap?'Sostituisci':'Aggiungi')+'</button>')+
@@ -7466,6 +7810,11 @@ BLK.splice(BLK.length-1,0,
  {id:'rnrip',t:'Allunghi + ripetute (Corsa)',d:'Allunghi di tecnica e ripetute medie a ritmo gara 10 km (dispensa corsa).',rows:[['Allunghi (strides)',{s:4,r:'100 m',tg:'Prima delle ripetute',rpe:'6',rec:60}],['Ripetute medie (1000 m)',{s:6,r:'1000 m',tg:'RG 10 km · recupero 2\' di corsa lenta',rpe:'8',rec:120}]]},
  {id:'rnfor',t:'Forza e prevenzione podisti (Corsa)',d:'Squat monopodalico, stacco rumeno monopodalico, calf raise eccentrico, Pallof press: 30 minuti (dispensa corsa).',rows:[['Squat monopodalico al box',{s:3,r:'8 per lato',tg:'RIR 2 · dosaggio indicativo',rpe:'8',rec:75}],['Stacco rumeno monopodalico',{s:3,r:'8 per lato',tg:'RIR 2 · dosaggio indicativo',rpe:'8',rec:75}],['Calf raise eccentrico monopodalico',{s:3,r:'12 per lato',tg:'Discesa in 3–4 s · dosaggio indicativo',rpe:'7',rec:60}],['Pallof press',{s:3,r:'10 per lato',tg:'dosaggio indicativo',rpe:'7',rec:45}]]},
  {id:'rnply',t:'Pliometria bassa e soleo (Corsa)',d:'Saltelli con la corda, ankle hops e isometria del soleo (dispensa corsa).',rows:[['Saltelli con la corda',{s:3,r:'45-60 s',tg:'dosaggio indicativo',rpe:'6',rec:45}],['Ankle hops (saltelli di caviglia)',{s:3,r:'20',tg:'Contatti brevissimi · dosaggio indicativo',rpe:'6',rec:60}],['Calf raise isometrico a ginocchia piegate (soleo)',{s:3,r:'30-45 s',tg:'dosaggio indicativo',rpe:'7',rec:60}]]});
+BLK.splice(BLK.length-1,0,
+ {id:'trmini',t:'Mini-triathlon (Triathlon)',d:'Nuoto, bici e corsa brevi a ritmo gara, ripetuti con recupero, più le transizioni (dispensa triathlon).',rows:[['Prove di transizione (zona cambio)',{s:1,r:'10 min',tg:'Salita e discesa al volo, casco allacciato prima della bici',rpe:'5',rec:''}],['Mini-triathlon ripetuto',{s:3,r:'300 m + 8 km + 1 km',tg:'Ritmo gara · recupero 5–10\' tra i giri',rpe:'8',rec:420}]]},
+ {id:'trbrick',t:'Combinato bici + corsa (Triathlon)',d:'Bici e corsa in sequenza con cambio in meno di 5 minuti (dispensa triathlon).',rows:[['Combinato bici + corsa (brick)',{s:1,r:'1h30 + 20 min',tg:'Bici estensiva, corsa lenta: primi 300–400 m a passi corti',rpe:'6',rec:''}],['Allunghi (strides)',{s:4,r:'80 m',tg:'A fine corsa, recupero camminando',rpe:'6',rec:60}]]},
+ {id:'trswim',t:'Tecnica di nuoto (Triathlon)',d:'Esercizi di tecnica a stile libero e nuotata a testa alta per le acque libere (dispensa triathlon).',rows:[['Nuoto: tecnica a stile libero',{s:1,r:'400-600 m',tg:'Scivolamento, braccio solo, alternato in alto, 3/6, remate',rpe:'3–4',rec:''}],['Nuoto: simulazione acque libere',{s:1,r:'400 m',tg:'Testa alta ogni 6–10 bracciate, senza spinte dal bordo',rpe:'6',rec:''}]]},
+ {id:'trfor',t:'Forza del triathleta (Triathlon)',d:'Posturali, gambe e dorsali: 3 × 15–20 al 60–70% del massimale, recupero 1\' (dispensa triathlon).',rows:[['Plank',{s:3,r:'30-45 s',tg:'Muscoli posturali',rpe:'6',rec:60}],['Leg press',{s:3,r:'15-20',tg:'60–70% 1RM',rpe:'6',rec:60}],['Leg curl',{s:3,r:'15-20',tg:'60–70% 1RM',rpe:'6',rec:60}],['Lat machine',{s:3,r:'15-20',tg:'60–70% 1RM',rpe:'6',rec:60}],['Calf raise',{s:3,r:'15-20',tg:'Discesa lenta',rpe:'6',rec:60}]]});
 BLK.splice(BLK.map(function(b){return b.id}).indexOf('jdtat')+1,0,{id:'c2010',t:'Circuito 20/10 (judo)',d:'Uno dei 40 circuiti della dispensa «Il metodo di allenamento 20/10»: 20" di lavoro, 10" di recupero, giri come serie.'});
 function openBlock(){var D=ED.sc.days[ED.day];
   modal('<div class="lhd"><h3>Aggiungi blocco</h3><button type="button" class="xr" data-act="mclose" aria-label="Chiudi">×</button></div><p class="status">Alla seduta '+(ED.day+1)+(D.t?' — '+esc(D.t):'')+'. Gli esercizi sono scelti dal profilo dell’atleta (obiettivi, livello, test, PAR-Q) e restano modificabili.</p>'+
@@ -10866,7 +11215,7 @@ function macNext(u){var p=macFor(u);if(p)return p.nxo;if(!macOn(u))return null;v
 function macPick(u,k){if(!macOn(u))return null;var td=todayIso();for(var y=0;y<6;y++){var Q=macCycle(u,y),i=Q.findIndex(function(q){return q.k===k});if(i<0)return null;
   if(Q[i].a>=td){var p=Q[i],nx=Q[i+1]||macCycle(u,y+1)[0];p.nx=MACS[nx.k].t;p.nxo=nx;return p}}return null}
 function macLbl(p){return p?MACS[p.k].t+' · '+MACS[p.k].s:''}
-function hasSpk(u){var g=String((u&&u.gara)||'').toLowerCase();return /hyrox|judo/.test(g)||(typeof corsaIn==='function'&&corsaIn(g))}
+function hasSpk(u){var g=String((u&&u.gara)||'').toLowerCase();return /hyrox|judo/.test(g)||(typeof corsaIn==='function'&&corsaIn(g))||(typeof triIn==='function'&&triIn(g))}
 // applicazione al generatore: obiettivi, attrezzi e note della fase (le dispense Hyrox, judo e corsa hanno la precedenza)
 function macApply(u,c){var G=GMAC&&String(GMAC.uid)===String(u.id)?GMAC:null;
   if(G&&G.k==='off')return null;
