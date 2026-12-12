@@ -3,6 +3,23 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense, Cestino) (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
+## Fase 69: corsa, Hyrox e triathlon, progressione settimana per settimana fino al cambio scheda (nuovo)
+Con gli split delle dispense **Hyrox**, **Corsa 5 km / 10 km / mezza maratona / maratona** e **Triathlon sprint / olimpico / medio / Ironman** la scheda diventa un programma settimana per settimana dalla data di inizio al **cambio scheda** (di solito 3 settimane di carico + 1 di scarico; alla fine della fase o alla gara se arriva prima).
+- **Generatore**: riquadro **«📅 Programma settimana per settimana · con gli incrementi, fino al cambio scheda»** sotto le sedute. La settimana 1 è quella delle sedute qui sopra: modificandola (esercizi, serie, distanze, tempi) le altre settimane si ricalcolano da sole. Cambiando inizio, scarico o cambio scheda il programma si rifà.
+- **Incrementi** rispetto alla settimana 1:
+  - uscite continue di corsa, bici, nuoto ed ergometri: **+10% di distanza o tempo a settimana** (regola del 10%; km arrotondati a 0,5, minuti a 5, metri a 50);
+  - ripetute e stazioni (più serie): **una serie in più a settimana**, al massimo +2;
+  - forza: **+2,5% dei carichi a settimana** (kg dal 1RM arrotondati a 2,5 kg, oppure la percentuale di 1RM); isolamenti, core, mobilità ed esercizi a corpo libero invariati;
+  - **scarico**: volume −40% (meno serie e distanze), intensità mantenuta;
+  - **tapering** (ultima fase verso la gara): volume all’80%, 65% e 50% nelle ultime 3 settimane;
+  - PAR-Q con un «Sì» o Over 55: +5% e +1 serie al massimo, carichi fermi.
+- Ogni settimana ha l’etichetta («settimana base», «+10% volume · +2,5% carichi», «+20% volume · +5% carichi», «scarico», «tapering») e l’elenco degli incrementi («SkiErg 5 → 6 × 500 m», «Lungo lento 16-18 km → 17,5-20 km», «Squat ≈ 92,5 → 95 kg»); nell’ultima settimana il promemoria del cambio scheda.
+- **Scheda salvata, stampa, PDF, Excel e CSV**: tutte le settimane con le sedute; tempistiche con inizio, settimana di scarico, cambio scheda e gara.
+- **Link dell’atleta**: menu delle settimane con l’incremento («Settimana 2 · Build · +10% volume», «Settimana 4 · Build · scarico») e, per ogni settimana, sedute, kg e distanze già aggiornati e il riquadro con fase, incrementi e note. I carichi segnati restano per settimana.
+- **Editor**: menu «Settimana» per modificare ogni settimana e **«↻ Ricalcola le settimane dalla settimana 1»** dopo aver modificato la settimana 1.
+- La logica di lavoro descrive la progressione. Con lo split «🎯 Più obiettivi» (fase 68) le sedute restano quelle della settimana 1.
+- Dati: nella scheda `pw` con `ty: 'prog'` (settimane, `cam`, `del`, `gara`, `soft`); `deload` vuoto perché lo scarico è già nella settimana (sul telefono le serie non si riducono due volte). Regole di Firestore invariate. Incrementi indicativi, da validare dal Personal Trainer.
+
 ## Fase 68: più obiettivi con la loro scadenza, priorità al primo in ordine cronologico (nuovo)
 Per l’atleta con un doppio (o triplo) obiettivo, es. Hyrox a marzo e dimagrimento entro giugno.
 - **Anamnesi → Obiettivi principali**: sotto i pulsanti degli obiettivi il riquadro **«🎯 Obiettivi con la loro scadenza»**: per ogni obiettivo il tipo (Ipertrofia, Forza, Dimagrimento, Ricondizionamento, Preparazione atletica, Mobilità), la gara, competizione o sport e la **data della gara o scadenza**; «+ Aggiungi un altro obiettivo con la sua scadenza». Ogni riga mostra la sua posizione (**«1° · priorità»**, «2°», «Data passata») e sotto c’è l’ordine di priorità con le settimane che mancano. Avviso se due scadenze sono a meno di 4 settimane (picco sul primo, il secondo si mantiene). Gli obiettivi senza data vanno dopo quelli con la data. Sostituisce i vecchi campi «Gare, competizioni o sport» e «Data della gara obiettivo» (gli atleti già salvati li ritrovano come prima riga).
