@@ -773,7 +773,7 @@ main input,main select,main textarea{background-color:#fff;color:#000}
 .trtoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1000;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:min(560px,94vw);background:#1d1d1d;color:#fff;border:1px solid #4B0082;border-left:5px solid #4B0082;border-radius:12px;padding:10px 12px;box-shadow:0 8px 26px rgba(0,0,0,.6);font-size:14px}
 .trtoast button{background:#4B0082;color:#fff;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}.trtoast .trx{background:none;padding:4px 8px;font-size:18px}
 .sttr{margin-top:14px;opacity:.9}
-.avnx{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-left:4px solid #4B0082;background:var(--t-pur-bg,#241040);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}.avnx.up{border-left-color:#2e9b55}.avnx.dn{border-left-color:#c2410c}.avnx span{font-size:13px;opacity:.9}.avnx .btn{align-self:flex-start;margin-top:4px}
+.avnx{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-left:4px solid #4B0082;background:var(--t-pur-bg,#241040);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}.avnx.up{border-left-color:#2e9b55}.avcyn[hidden]{display:none}.cypt{margin:8px 0}.cypt summary{font-weight:700;cursor:pointer}.avnx.dn{border-left-color:#c2410c}.avnx span{font-size:13px;opacity:.9}.avnx .btn{align-self:flex-start;margin-top:4px}
 .avbw summary small{font-weight:400;opacity:.8}.avbwb{padding:8px 14px 12px}.avbwf{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.avbwf label{display:flex;flex-direction:column;gap:3px;font-size:13px}.avbwf input{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%}
 .avbwl{list-style:none;margin:8px 0 0;padding:0}.avbwl li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.avbwl li span:nth-child(3){flex:1;opacity:.8;font-size:13px}
 .bwch{width:100%;height:auto;max-height:200px;margin:8px 0;color:var(--text)}.bwch .g{stroke:var(--line);stroke-width:1}.bwch .ln{fill:none;stroke:#B794F6;stroke-width:2.5}.bwch circle{fill:#B794F6}.bwch .tg{stroke:#2e9b55;stroke-width:1.5;stroke-dasharray:6 4}.bwch text{fill:currentColor;font-size:11px}.bwch .tgt{fill:#2e9b55}
@@ -7337,6 +7337,7 @@ function logHtml(sc){var L=ALOG[sc.id],days=schedaDays(sc),W=Object.keys(L&&L.l|
   if(sc.aoff)h+='<p class="status" style="margin:0 0 6px">Il link dell’atleta è disattivato.</p>';
   if(!W.length)return h+'<p class="status" style="margin:0">L’atleta non ha ancora segnato carichi. Compaiono qui appena li segna dal telefono (con internet).</p>';
   try{h+=rirPt(sc,L.l,W,dw)}catch(er){}
+  try{h+=cyPt(sc,L.l)}catch(er){}
   W.forEach(function(w,i){var o=L.l[w],ws=sc.data?addDays(sc.data,(w-1)*7):'',rows='';if(sc.pw)days=pwDays(sc,w);
     var keys=Object.keys(o).filter(function(k){return logSets(o[k])}).sort(function(a,b){var x=+a.split('|')[0],y=+b.split('|')[0];if(x!==y)return x-y;var d=days[x],n=function(k){var nm=k.slice(k.indexOf('|')+1);return d?d.es.findIndex(function(e){return e.n===nm}):0};return n(a)-n(b)});
     keys.forEach(function(k){var di=+k.split('|')[0],nm=k.slice(k.indexOf('|')+1),d=days[di];rows+='<tr><td>'+esc(d?(d.t||'Seduta '+(di+1)):'Seduta '+(di+1))+'</td><td><b>'+esc(nm)+'</b></td><td>'+esc(logSets(o[k]))+'</td></tr>'});
@@ -8424,8 +8425,9 @@ function avRender(){
   var cx=avCtx();
   h+=d[1].map(function(e,j){
     var k=di+'|'+e[0],sets=lg[k]||[],n=avRtN(avNum(e[1]),EXI[ekey(e[0])],wk),g=e[8],ex=EXI[ekey(e[0])],done=0,rows='',pv=avPrev(k,wk),tr=String(e[2]||'rip').slice(0,8);
+    var cyx=null;if(AV.CY&&pv&&!avSafeCard(ex,d,cx)){try{cyx=cyAvCalc(e,k,di)}catch(er){cyx=null}}
     for(var s=0;s<n;s++){var x=sets[s]||{},px=pv?(pv.S[s]&&(pv.S[s].kg||pv.S[s].rp)?pv.S[s]:null):null;if(x.ok)done++;
-      var pk=px&&px.kg?String(px.kg).slice(0,6):'',pr=px&&px.rp?String(px.rp).slice(0,6):'';
+      var pk=px&&px.kg?String(px.kg).slice(0,6):'',pr=px&&px.rp?String(px.rp).slice(0,6):'';if(cyx){if(cyx.kg)pk=fnum(cyx.kg);if(cyx.rp)pr=String(cyx.rp)}
       rows+='<div class="avs'+(x.ok?' ok':'')+'" data-k="'+esc(k)+'" data-s="'+s+'" data-rec="'+esc(e[5])+'" data-pkg="'+esc(pk)+'" data-pkg0="'+esc(pk)+'" data-ri="'+(x.ok&&x.ri!=null?x.ri:'')+'" data-trp="'+esc(tr)+'"><span class="avsn">'+(s+1)+'</span>'+
        '<input class="avkg'+(pk?' pv':'')+'" inputmode="decimal" placeholder="'+esc(pk||'kg')+'" aria-label="Kg serie '+(s+1)+(pk?', la volta scorsa '+esc(pk)+' kg':'')+'" value="'+esc(x.kg||'')+'">'+
        '<input class="avrp'+(pr?' pv':'')+'" inputmode="numeric" placeholder="'+esc(pr||tr)+'" aria-label="Ripetizioni serie '+(s+1)+(pr?', la volta scorsa '+esc(pr):'')+'" value="'+esc(x.rp||'')+'">'+
@@ -8434,8 +8436,8 @@ function avRender(){
      '<div class="avp">'+(e[1]!==''?'<span><b>'+esc(e[1])+'</b> serie'+(n<avNum(e[1])?' <i class="avrc">'+(dw.indexOf(wk)>-1?'scarico '+n:'questa settimana '+n)+'</i>':'')+'</span>':'')+(e[2]!==''?'<span><b>'+esc(e[2])+'</b> rip.</span>':'')+(e[5]!==''?'<span>Rec. <b>'+esc(e[5])+' s</b></span>':'')+'</div>'+avTmBox(e,k)+
      avSafeCard(ex,d,cx)+(e[4]?'<div class="avtg">Carico: '+esc(e[4])+'</div>':'')+(e[6]?'<p class="avnt">'+esc(e[6])+'</p>':'')+
      (g&&d[1][j+1]&&d[1][j+1][8]===g?'<p class="avss">Superserie: passa subito all’esercizio successivo, recupera dopo.</p>':'')+
-     nxBox(e,k,wk,dw,ex,avSafeCard(ex,d,cx))+(pv?'<p class="avpvn">In trasparenza i kg e le ripetizioni '+avPvTxt(pv,dw)+'. Scrivi sopra quelli di oggi; con ✓ su una serie vuota restano gli stessi kg.</p>':'')+
-     '<div class="avsh"><span>Serie</span><span>Kg</span><span>'+(avTmSec(e)!=null||avTmName(e[0])?'Rip. o secondi':'Ripetizioni')+'</span><span>Fatta</span></div>'+rows+
+     nxBox(e,k,wk,dw,ex,avSafeCard(ex,d,cx))+(cyx&&(cyx.kg||cyx.rp)?'<p class="avpvn">In trasparenza i kg e le ripetizioni consigliati '+(AV.CY[di]&&AV.CY[di]>todayIso()?'per il '+fdate(AV.CY[di]).slice(0,5):'per oggi')+', calcolati da quello che hai fatto '+cyAvLbl(pv.j).replace(/^N/,'n')+'. Scrivi sopra quelli che fai; con ✓ su una serie vuota restano quelli consigliati.</p>':pv?'<p class="avpvn">In trasparenza i kg e le ripetizioni '+avPvTxt(pv,dw)+'. Scrivi sopra quelli di oggi; con ✓ su una serie vuota restano gli stessi kg.</p>':'')+
+     '<div class="avsh"><span>Serie</span><span>Kg</span><span>'+(avTmSec(e)!=null||avTmName(e[0])?'Rip. o secondi':'Ripetizioni')+'</span><span>Fatta</span></div>'+rows+(AV.CY?'<div class="avcyn avnx" role="status" hidden></div>':'')+
      (ex?'<details class="avg"><summary>Come si esegue</summary><div class="avgd">'+legendBody(ex)+'</div></details>':'')+'<button type="button" class="avfbx" data-avfbx="'+esc(e[0])+'">🩹 Fastidio o dolore in questo esercizio?</button></div>'}).join('')||'<p class="status">Nessun esercizio in questa seduta.</p>';
   h+=avWuList(AV.C,AV.ct,AV.cm?'🏃 Cardio di fine seduta':'🧘 Defaticamento')+wcrBox('av')+
    bwaBox()+avAxBox()+avGxBox()+(AV.live?pwaBox():'')+'<div class="avact"><button class="btn pri" data-act="avsend">Invia i risultati al PT</button><button class="btn" data-act="avcopy">Copia i risultati</button></div><p class="status" id="avst" role="status"></p>'+
@@ -8445,7 +8447,7 @@ function avRender(){
     '<label><input type="radio" name="avltm" value="mix"'+(ltOn()?'':' checked')+'><span><b>🎵 Con la musica</b> (Spotify o altre app): la musica non si ferma. Durante il timer lo schermo resta acceso con il conto alla rovescia e negli ultimi 3 secondi senti 3 bip sopra la musica'+(/iphone|ipad|ipod/i.test(navigator.userAgent)?' (su iPhone non con il tasto silenzioso attivo)':' e il telefono vibra')+'. Se blocchi il telefono il timer non si vede.</span></label>'+
     '<label><input type="radio" name="avltm" value="lock"'+(ltOn()?' checked':'')+'><span><b>🔒 Sulla schermata di blocco</b>: il timer resta visibile anche a telefono bloccato, con i bip. Però <b>mette in pausa la musica</b>: iPhone e Android mostrano sulla schermata di blocco una sola app audio alla volta.</span></label></div>'+
    '<div class="avt" id="avt" hidden><span>Recupero</span><b>0:00</b><button data-act="avt15">+15 s</button><button data-act="avtx">Stop</button></div>';
-  gid('main').innerHTML=h;[].forEach.call(document.querySelectorAll('.avc[data-j]'),rirCard);
+  gid('main').innerHTML=h;[].forEach.call(document.querySelectorAll('.avc[data-j]'),function(c){rirCard(c);cyNxCard(c)});
 }
 function avBeep(){try{if(!AVAC)return;var o=AVAC.createOscillator(),g=AVAC.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(AVAC.destination);o.start();o.stop(AVAC.currentTime+.35)}catch(e){}}
 // ---- Fase 61: timer sulla schermata di blocco (Media Session + audio generato) ----
@@ -8544,7 +8546,7 @@ function avResults(){
 function avUpd(r){var k=r.getAttribute('data-k'),s=+r.getAttribute('data-s'),lg=(AVL[AVS.wk]=AVL[AVS.wk]||{}),a=(lg[k]=lg[k]||[]);
   a[s]={kg:r.querySelector('.avkg').value.trim(),rp:r.querySelector('.avrp').value.trim(),ok:r.classList.contains('ok')};
   if(!a[s].ok)r.setAttribute('data-ri','');var ri=r.getAttribute('data-ri');if(ri!==''&&ri!=null)a[s].ri=+ri;avSave();
-  var c=r.closest('.avc'),L=c.querySelectorAll('.avs'),n=c.querySelectorAll('.avs.ok').length;c.querySelector('.avcnt').textContent=n+'/'+L.length;c.classList.toggle('fin',n>=L.length);rirCard(c)}
+  var c=r.closest('.avc'),L=c.querySelectorAll('.avs'),n=c.querySelectorAll('.avs.ok').length;c.querySelector('.avcnt').textContent=n+'/'+L.length;c.classList.toggle('fin',n>=L.length);rirCard(c);cyNxCard(c)}
 document.addEventListener('input',function(e){if(!AV)return;var r=e.target.closest&&e.target.closest('.avs');if(r)avUpd(r)});
 document.addEventListener('change',function(e){if(!AV)return;if(e.target.name==='avltm'){var lk=e.target.value==='lock';try{localStorage.setItem('sp_ltm',lk?'lock':'mix')}catch(x){}if(!lk){ltStop();if(AVT)ltWake(true)}else ltWake(false);ltSess();return}if(e.target.id==='avwk'){AVS.wk=+e.target.value;avSave();avRender()}});
 document.addEventListener('click',function(e){
@@ -12792,6 +12794,7 @@ function nxStep(ex,kg){var o55=AV&&+AV.ae>=55,q=ex&&ex.eq&&ex.eq[0]||'',st=2.5;
 function nxRound(v,st){var q=st>=2.5?2.5:st>=2?1:0.5;return Math.round(v/q)*q}
 function nxPrevN(k,wk,dw){var best=null;for(var w=wk-1;w>=1;w--){var S=(AVL[w]||{})[k];if(!(S&&S.some(function(x){return x&&(x.kg||x.rp)})))continue;if(dw.indexOf(w)<0)return {w:w,S:S};if(!best)best={w:w,S:S,dl:1}}return best}
 function nxCalc(e,k,wk,dw,ex){
+  if(AV&&AV.CY)return cyAvCalc(e,k,+String(k).split('|')[0]);
   if(ex&&(['cond','mob','wu','plyo','core','carry'].indexOf(ex.role)>-1||ex.sub==='t'))return null;
   var R=nxRange(e[2]);if(!R)return null;var pv=nxPrevN(k,wk,dw);if(!pv)return null;
   var n0=Math.max(1,avNum(e[1])),S=pv.S.filter(function(x){return x&&(x.kg||x.rp)}).map(function(x){return {kg:pnum(x.kg),rp:parseInt(x.rp,10),ri:x.ri}});
@@ -12819,6 +12822,77 @@ function nxBox(e,k,wk,dw,ex,safe){if(safe)return '';var x=null;try{x=nxCalc(e,k,
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-avnx]');if(!b||!AV)return;e.preventDefault();var kg=fnum(b.getAttribute('data-avnx')),c=b.closest('.avc'),n=0;if(!c)return;
   [].forEach.call(c.querySelectorAll('.avs'),function(r){var i=r.querySelector('.avkg');if(i&&!i.value&&!r.classList.contains('ok')){i.value=kg;n++;avUpd(r)}});
   b.textContent=n?'✓ Scritto nelle serie da fare':'Le serie hanno già i kg';b.disabled=true});
+
+// ---- Fase 66: progressione da una seduta all’altra nel ciclo di sedute (link dell’atleta e scheda salvata) ----
+// Nel ciclo tutte le sedute stanno nella «settimana 1» del log: il confronto è con l’ultima seduta precedente (per data) che ha lo stesso esercizio.
+// Stessa fase (stesso range di ripetizioni): doppio progressivo (range chiuso → +2,5% o il passo dell’attrezzo; nel range → +1 ripetizione; sotto il minimo → stessi kg, −5% se succede due volte), con il RIR della fase 59.
+// Fase nuova (range diverso): kg ricalcolati dal 1RM stimato (Epley con ripetizioni + RIR), al massimo +10% (Over 55 +5%); con PAR-Q «Sì» in attesa del medico niente aumenti.
+function cyQ(st){return st>=2.5?2.5:st>=2?1:0.5}
+function cyFl(v,st){var q=cyQ(st);return Math.round(Math.floor(v/q+1e-6)*q*100)/100}
+function cyProg(eT,eP,S,o){o=o||{};var ex=EXI[ekey(eT[0])];
+  if(ex&&(['cond','mob','wu','plyo','core','carry'].indexOf(ex.role)>-1||ex.sub==='t'))return null;
+  var R=nxRange(eT[2]);if(!R)return null;
+  var RP=nxRange(eP&&eP[2])||R,ch=RP.lo!==R.lo||RP.hi!==R.hi,T=rirT(eT),TP=(eP&&rirT(eP))||T,n0=Math.max(1,avNum(eT[1])),rg=R.lo===R.hi?String(R.lo):R.lo+'–'+R.hi,W0=o.when!=null?o.when:'Oggi',F=o.from||'Nella seduta precedente',f=F.charAt(0).toLowerCase()+F.slice(1),noUp=!!o.noUp;
+  S=(S||[]).filter(function(x){return x&&(x.kg||x.rp)}).map(function(x){return {kg:pnum(x.kg),rp:parseInt(x.rp,10),ri:x.ok&&x.ri!=null&&x.ri!==''?+x.ri:null}});
+  var W=S.filter(function(x){return x.kg>0&&x.rp>=1});
+  if(!W.length){var B=S.filter(function(x){return x.rp>=1});if(!B.length)return null;
+    var mn=Math.min.apply(null,B.map(function(x){return x.rp})),mx=Math.max.apply(null,B.map(function(x){return x.rp})),rr=mn===mx?String(mn):mn+'–'+mx;
+    if(ch)return {bw:1,rp:Math.min(R.hi,Math.max(R.lo,mn)),txt:'Fase nuova del ciclo: '+rg+' ripetizioni ('+f+' ne hai fatte '+rr+').'+(mn>R.hi?' Rendi l’esercizio più difficile (variante più impegnativa, piccolo sovraccarico o discesa lenta) per restare nel range.':'')};
+    if(B.length>=n0&&B.every(function(x){return x.rp>=R.hi}))return {bw:1,rp:R.hi,txt:F+' hai chiuso il range ('+B.length+'×'+R.hi+' o più): '+(noUp?'resta così finché il medico non dà il via libera.':'rendilo più difficile, con un piccolo sovraccarico, la variante più impegnativa o la discesa più lenta.')};
+    var tb=Math.min(R.hi,mn+1);return {bw:1,rp:tb,txt:'Prova a fare '+tb+' ripetizioni in ogni serie ('+f+' la più bassa era '+mn+').'}}
+  var top=Math.max.apply(null,W.map(function(x){return x.kg})),P=W.filter(function(x){return x.kg>=top-.01}),st=nxStep(ex,top);if(o.o55)st=Math.min(st,2.5);
+  var reps=P.map(function(x){return x.rp}),rmin=Math.min.apply(null,reps),rmax=Math.max.apply(null,reps),done=P.length+'×'+(rmin===rmax?rmin:rmin+'–'+rmax)+' a '+fnum(top)+' kg',K=P.filter(function(x){return x.ri!=null});
+  var res=function(kg,rp,head,txt,d){var r={kg:kg,rp:rp,head:head,txt:txt};if(d==='up')r.up=1;else if(d==='dn')r.down=1;return r};
+  if(ch){var ra=TP?TP.lo:2,e1=Math.max.apply(null,W.map(function(x){return x.kg*(1+(x.rp+(x.ri!=null?Math.min(x.ri,5):ra))/30)})),ri=T?T.hi:2,k=e1/(1+(R.hi+ri)/30);
+    var cap=top*(o.o55?1.05:1.10);if(k>cap)k=cap;if(noUp&&k>top)k=top;k=cyFl(k,st);if(!(k>0))k=top;if(Math.abs(k-top)<cyQ(st)/2)k=top;
+    var heavier=R.lo+R.hi<RP.lo+RP.hi;
+    if(Math.abs(k-top)<.01)return res(top,R.hi,W0+' resta a '+fnum(top)+' kg × '+rg,'Fase nuova del ciclo: '+rg+' ripetizioni'+(T?' con RIR '+T.t:'')+'. '+F+' '+done+': stessi kg, '+(heavier?'con meno ripetizioni hai più margine':'punta alle ripetizioni nuove')+'. Se arrivi a '+R.hi+' ripetizioni con margine, la volta dopo sali.','');
+    return res(k,R.hi,W0+' prova '+fnum(k)+' kg × '+rg,'Fase nuova del ciclo: '+rg+' ripetizioni'+(T?' con RIR '+T.t:'')+'. '+F+' '+done+': con '+(heavier?'meno':'più')+' ripetizioni il carico giusto è circa '+fnum(k)+' kg. Se arrivi a '+R.hi+' ripetizioni con margine, la volta dopo sali.',k>top+.01?'up':k<top-.01&&heavier?'dn':'')}
+  var allHi=W.length>=n0&&P.length>=Math.min(n0,W.length)&&P.every(function(x){return x.rp>=R.hi});
+  var rP=T?rirPlan(R,T,W,ex,allHi,!!o.o55,noUp):null;
+  if(rP){var hd=String(rP.head||'').replace(/^Oggi/,W0),tx=String(rP.txt||'').replace(/^La volta scorsa/,F);return res(rP.kg,rP.up||rP.down?R.lo:Math.min(R.hi,rmin),hd,tx,rP.up?'up':rP.down?'dn':'')}
+  if(T&&K.length&&!allHi){var mr=Math.min.apply(null,K.map(function(x){return x.ri}));if(mr>0&&mr<=T.lo-2)return res(top,Math.min(R.hi,rmin),W0+' resta a '+fnum(top)+' kg × '+rg,F+' '+done+', più vicino al limite del previsto (RIR '+T.t+'): stessi kg, fermati qualche ripetizione prima del cedimento.','')}
+  if(allHi){if(noUp)return res(top,R.hi,W0+' resta a '+fnum(top)+' kg × '+rg,F+' '+done+': hai chiuso il range, ma prima di aumentare serve il parere del medico. Cura la tecnica e la respirazione.','');
+    var inc=Math.max(st,Math.round(top*.025/st)*st),nk=Math.round((top+inc)*100)/100;
+    return res(nk,R.lo,W0+' prova '+fnum(nk)+' kg × '+rg,F+' '+done+': hai chiuso il range, sali di '+fnum(inc)+' kg. Se con il carico nuovo scendi sotto '+R.lo+' ripetizioni, torna a '+fnum(top)+' kg.','up')}
+  var low=W.filter(function(x){return x.rp<R.lo}).length;
+  if(low&&low>=Math.ceil(W.length/2)){var again=false;if(o.S2){var W2=o.S2.filter(function(x){return x&&pnum(x.kg)>=top-.01&&parseInt(x.rp,10)>=1});again=W2.length&&W2.filter(function(x){return parseInt(x.rp,10)<R.lo}).length>=Math.ceil(W2.length/2)}
+    if(again){var dn=nxRound(top*.95,st);if(dn<top)return res(dn,R.lo,W0+' prova '+fnum(dn)+' kg × '+rg,'Due volte di fila sotto '+R.lo+' ripetizioni a '+fnum(top)+' kg: scendi del 5% e risali con il doppio progressivo.','dn')}
+    return res(top,R.lo,W0+' resta a '+fnum(top)+' kg × '+rg,F+' '+done+', sotto il minimo di '+R.lo+': resta con questo carico finché arrivi ad almeno '+R.lo+' ripetizioni in tutte le serie. Se succede ancora, scendi del 5%.','')}
+  var tgt=Math.min(R.hi,rmin+1);
+  return res(top,tgt,W0+' resta a '+fnum(top)+' kg, prova '+tgt+' ripetizioni',F+' '+done+'. Quando fai '+R.hi+' ripetizioni in tutte le serie, la seduta dopo sali di '+fnum(Math.max(st,Math.round(top*.025/st)*st))+' kg.','')}
+// link dell’atleta: proposta per la seduta di indice di, dalla seduta precedente del ciclo con lo stesso esercizio
+function cyAvLbl(j){return 'Nella seduta '+(j+1)+(AV.CY[j]?' del '+fdate(AV.CY[j]).slice(0,5):'')}
+function cyAvE(j,nm){var d=AV.D[j];return d?(d[1]||[]).filter(function(x){return x[0]===nm})[0]||null:null}
+function cyAvCalc(e,k,di){var pv=avPrev(k,AVS.wk);if(!pv||pv.j==null)return null;var eP=cyAvE(pv.j,e[0]),pv2=avPrev(pv.j+'|'+e[0],AVS.wk),dt=AV.CY[di];
+  var x=cyProg(e,eP,pv.S,{when:dt&&dt>todayIso()?'Il '+fdate(dt).slice(0,5):'Oggi',from:cyAvLbl(pv.j),o55:+AV.ae>=55,noUp:/parere del medico/i.test(e[4]||''),S2:pv2&&pv2.j!=null?pv2.S:null});
+  if(x)x.w=pv.w,x.j=pv.j;return x}
+// riquadro a fine esercizio: proposta per la prossima seduta del ciclo con lo stesso esercizio
+function cyAvNext(di,nm){var C=AV.CY,d0=C[di]||'';return C.map(function(d,j){return {d:d||'',j:j}}).filter(function(x){return x.j!==di&&cyAvE(x.j,nm)&&(x.d>d0||(x.d===d0&&x.j>di))}).sort(function(a,b){return a.d.localeCompare(b.d)||a.j-b.j})[0]||null}
+function cyNxCard(c){if(!AV||!AV.CY||!c)return;var bx=c.querySelector('.avcyn');if(!bx)return;var d=avD()[AVS.day],e=d&&d[1][+c.getAttribute('data-j')];
+  var L=c.querySelectorAll('.avs'),n=c.querySelectorAll('.avs.ok').length;if(!e||!L.length||n<L.length||c.getAttribute('data-safe')){bx.hidden=true;bx.innerHTML='';return}
+  var di=AVS.day,nx=cyAvNext(di,e[0]),S=(AVL[AVS.wk]||{})[di+'|'+e[0]]||[];
+  if(!nx){bx.hidden=false;bx.className='avcyn avnx';bx.innerHTML='<b>🏁 Ultima volta di questo esercizio nel ciclo</b><span>I carichi di oggi servono al tuo PT per preparare la scheda completa.</span>';return}
+  var x=null;try{x=cyProg(cyAvE(nx.j,e[0]),e,S,{when:'',from:'In questa seduta',o55:+AV.ae>=55,noUp:/parere del medico/i.test(cyAvE(nx.j,e[0])[4]||'')})}catch(er){x=null}
+  if(!x){bx.hidden=true;bx.innerHTML='';return}
+  var lbl='Seduta '+(nx.j+1)+(nx.d?' · '+cyDayLbl(nx.d):''),hd=x.bw?'':String(x.head||'').replace(/^\s*prova/,'prova').replace(/^\s*resta/,'resta');
+  bx.hidden=false;bx.className='avcyn avnx'+(x.up?' up':x.down?' dn':'');
+  bx.innerHTML='<b>➡ Prossima volta · '+esc(lbl)+(hd?': '+esc(hd):'')+'</b><span>'+esc(x.txt)+'</span>'}
+// lato PT: tabella della progressione del ciclo dai carichi segnati
+function cyPt(sc,l){if(!(sc&&sc.ss&&sc.ss.cy&&sc.days))return '';var L=(l&&l[1])||{},days=sc.days,u=find(sc.uid),o55=!!(u&&+ageOf(u)>=55),t=todayIso();
+  var ord=days.map(function(d,j){return {d:d.dt||'',j:j}}).sort(function(a,b){return a.d.localeCompare(b.d)||a.j-b.j});
+  var E=function(j,nm){var x=days[j]&&days[j].es.filter(function(y){return y&&y.n===nm})[0];return x?[x.n,x.s,x.r,x.rpe,tgK(x)]:null};
+  var has=function(j,nm){var S=L[j+'|'+nm];return S&&S.some(function(x){return x&&(x.kg||x.rp)})?S:null};
+  var names=[],rows='';ord.forEach(function(o){(days[o.j].es||[]).forEach(function(x){if(x&&x.n&&names.indexOf(x.n)<0)names.push(x.n)})});
+  names.forEach(function(nm){var last=null,prev=null;ord.forEach(function(o){if(has(o.j,nm)){prev=last;last=o}});if(!last)return;
+    var nx=null;ord.forEach(function(o){if(!nx&&E(o.j,nm)&&(o.d>last.d||(o.d===last.d&&o.j>last.j)))nx=o});
+    var lab=function(o){return 'Seduta '+(o.j+1)+(o.d?' · '+cyDayLbl(o.d):'')};
+    var pr='<span class="status">ultima del ciclo</span>';
+    if(nx){var eN=E(nx.j,nm),x=null;try{x=cyProg(eN,E(last.j,nm),has(last.j,nm),{when:'',from:'Nella seduta '+(last.j+1),o55:o55,noUp:/parere del medico/i.test(eN[4]||''),S2:prev?has(prev.j,nm):null})}catch(er){x=null}
+      pr=x?'<b>'+esc(lab(nx))+'</b>'+(nx.d&&nx.d<t?' <span class="status">(data passata)</span>':'')+'<br>'+(x.bw?'':'<b>'+(x.up?'⬆ ':x.down?'⬇ ':'= ')+esc(String(x.head).trim())+'</b><br>')+'<span style="font-size:13px">'+esc(x.txt)+'</span>':'<b>'+esc(lab(nx))+'</b><br><span class="status">nessuna proposta automatica per questo esercizio</span>'}
+    rows+='<tr><td><b>'+esc(nm)+'</b></td><td>'+esc(lab(last))+'<br>'+esc(logSets(has(last.j,nm)))+'</td><td>'+pr+'</td></tr>'});
+  if(!rows)return '';
+  return '<details open class="cypt"><summary>🎯 Progressione del ciclo · proposta per la prossima seduta di ogni esercizio</summary><div class="xwrap"><table><thead><tr><th>Esercizio</th><th>Ultima volta segnata</th><th>Prossima seduta</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="status" style="margin:6px 0 0">Calcolata dai carichi dell’atleta: doppio progressivo nella stessa fase, kg ricalcolati dal 1RM stimato quando la fase cambia, RIR se segnato. Indicativa, da validare dal Personal Trainer. L’atleta vede la stessa proposta sul telefono.</p></details>'}
 
 // ---- FASE 59: carico auto-adattivo dal RIR segnato serie per serie ----
 // RIR previsto dalla scheda («RIR 1–2» nel carico target, altrimenti 10 − RPE). In ogni serie fatta l'atleta segna il RIR reale (campo ri del log).
