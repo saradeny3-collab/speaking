@@ -1,7 +1,33 @@
 # S.peaking
 
 Anamnesi · Valutazione funzionale · Preparazione atletica.
-Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense; in fondo, discreti, «Dati e backup» e «Cestino») (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
+Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense; in fondo, discreti, «Dati e backup» e «Cestino») (su smartphone in basso, 5 voci: Inizio, Atleti, Schede, Dispense, Altro), app installabile su Android (anche Samsung) e iPhone, area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
+
+## Fase 73: app da installare sul Samsung (e su ogni Android), barra in basso a 5 voci, Pagina iniziale rivista (nuovo)
+**Installazione**
+- `manifest.webmanifest` completo: `id`, descrizione, categorie, **2 schermate di anteprima** (`screenshot-narrow.png`, `screenshot-wide.png`: Chrome su Android mostra la finestra di installazione completa, come per un’app del Play Store) e **scorciatoie** dell’icona (tieni premuta l’icona: «Nuovo cliente», «Atleti»; indirizzi `?go=add` e `?go=home`).
+- Pulsante **«Installa S.peaking»** nelle Azioni rapide e in «Altro» sul telefono: compare solo se l’app non è già aperta come app installata. Con Chrome apre la finestra di installazione del browser; con **Samsung Internet** o su iPhone, dove il browser non la offre, mostra i passi da fare (Samsung Internet: icona ⤓ nella barra dell’indirizzo, oppure ☰ → «Aggiungi pagina a» → «Schermata Home»; Chrome: ⋮ → «Installa app»). «L’ho già installata» lo nasconde su quel dispositivo. Dopo l’installazione compare «✓ S.peaking è installata».
+- **Service worker** (`sw.js`, versione `speaking-v73`): se la rete è lenta all’avvio l’app apre l’ultima copia e, appena arriva la versione nuova, mostra «È disponibile una versione nuova · Aggiorna» (prima il telefono poteva restare su una versione vecchia senza dirlo). Mai un ricaricamento automatico; con modifiche non salvate chiede conferma. Pagina «Senza connessione» chiara alla prima apertura senza rete. Dati degli atleti, Firestore e login non passano mai dalla cache.
+- **Senza connessione**: avviso fisso «Le modifiche restano su questo dispositivo e partono verso il cloud quando torna internet» (si riduce con ×), poi «✓ Connessione tornata».
+
+**Telefono**
+- Barra in basso con **5 voci**: Inizio, Atleti, Schede, Dispense, **Altro**. «Altro» apre un pannello dal basso con Cruscotto atleti, Sezione nutrizionale, Editor schede, Yanagi Academy, Dati e backup, Cestino e Installa S.peaking. Nessuno scorrimento orizzontale; voci alte almeno 56 px.
+
+**Pagina iniziale** (dalle note di revisione)
+- Tolta «Cerca atleta» dalle Azioni rapide (la ricerca in alto dà già i risultati mentre scrivi).
+- Nuovo riquadro **«Atleti da seguire oggi»**: gli atleti con il semaforo rosso o giallo del Cruscotto (scheda scaduta, nessun feedback, rivalutazione, certificato, abbonamento, infortunio…), con il motivo e «Apri il Cruscotto atleti».
+- Due colonne indipendenti (niente spazi vuoti): a sinistra Azioni rapide, Scadenze, Sport da combattimento; a destra Riprendi da dove eri, Atleti da seguire oggi, Avvisi. Sul telefono una colonna in quest’ordine: azioni, da seguire oggi, avvisi, riprendi, scadenze, combattimento.
+- Card riassuntive con etichette e descrizioni più grandi e più chiare.
+
+**Come installarla sul Samsung**
+1. Carica su GitHub `index.html`, `sw.js`, `manifest.webmanifest`, `screenshot-narrow.png`, `screenshot-wide.png` e `README.md`.
+2. Sul Samsung apri il sito in **Chrome**, chiudi e riapri una volta (così prende la versione nuova).
+3. ⋮ → **«Installa app»** (oppure il pulsante «Installa S.peaking» nella Pagina iniziale) → Installa. Se c’era già un vecchio collegamento nella schermata Home che si apre con la barra del browser, eliminalo prima.
+4. L’icona va nella schermata Home e tra le app; si apre a schermo intero. Accedi con la tua email: atleti e schede sono quelli del cloud.
+
+**File .apk o Play Store (facoltativo)**: dal sito pubblicato si può creare un pacchetto Android con PWABuilder (pwabuilder.com → indirizzo del sito → Android). Per il Play Store serve un account sviluppatore Google. L’app dentro il pacchetto resta questa: gli aggiornamenti arrivano sempre da GitHub.
+
+Dati, accesso, link dell’atleta e regole di Firestore invariati. Nuove chiavi solo sul dispositivo: `spk_inst` (installazione fatta).
 
 ## Fase 72: navigazione chiara, Pagina iniziale come cruscotto, schermata Atleti, editor guidato, dispense per disciplina, sistema grafico (nuovo)
 **Navigazione senza doppioni**

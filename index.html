@@ -955,6 +955,24 @@ main .fl,.modal .fl,.xf>span,.xlab,.guide summary,.dtabs button span,.etab th,.s
 .b[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #B794F6}
 .stage.mobile .kpi{min-height:0;padding:14px}.stage.mobile .kpi .kl{font-size:13px}.stage.mobile .kpi b{font-size:30px}
 .kpis{align-items:stretch}
+
+/* Fase 73: Pagina iniziale a due colonne, card più leggibili, barra in basso a 5 voci, «Altro», installazione, senza connessione */
+.dgrid{align-items:start}.dcol{display:flex;flex-direction:column;gap:var(--sp4);min-width:0}
+.stage:not(.tablet) .dcol{display:contents}.stage:not(.tablet) .dgrid>.dcol>.dcard{order:var(--o,9)}
+.kpi .kl{font-size:15px;color:#ececf1}.kpi small{font-size:14px;color:#cfcfd8;line-height:1.35}
+.tabbar{justify-content:space-around}.tab{min-height:56px;font-size:12.5px;justify-content:center;max-width:110px}
+.tbm{margin:0}.tbm .dr{min-height:56px;gap:12px}.tbq{border-top:1px solid var(--hair,#36363f);padding-top:6px}
+.tbm .dr>.tbi{flex:0 0 38px!important;max-width:38px}.tbm .dr>span:nth-child(2){flex:1 1 auto;min-width:0}
+.tbm .tbi{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);flex:none}
+.tbm .tbi svg{width:22px;height:22px;stroke:var(--brand-hi);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tbm .tbi img{width:24px;height:24px;border-radius:50%;filter:grayscale(1)}
+.modal.sheet{align-items:flex-end;padding:0}.modal.sheet .mbox{max-width:560px;border-radius:20px 20px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+.pwst{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;line-height:1.45}.pwh{margin:6px 0 0;font-size:15px;color:var(--brand-hi)}
+#netbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;background:#3a2a05;color:#ffe3a3;border:1px solid #d9a21b;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4;max-width:640px;margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#netbar b{color:#fff}#netbar .trx{background:none;border:0;color:#ffe3a3;font-size:22px;min-width:44px;min-height:44px;cursor:pointer}#netbar.min{left:auto;right:12px;padding:4px 6px 4px 12px}#netbar.min span{font-size:0}#netbar.min span b{font-size:13px}
+.stage.tablet ~ #netbar,body:has(.stage.tablet) #netbar{bottom:16px}
+html,body{overflow-x:hidden}
+@media print{#netbar,#pwamsg{display:none!important}}
 </style>
 </head>
 <body>
@@ -13533,6 +13551,62 @@ function pwaAthleteManifest(){try{var base=location.href.split('#')[0].split('?'
    icons:[{src:dir+'icon-192.png',sizes:'192x192',type:'image/png'},{src:dir+'icon-512.png',sizes:'512x512',type:'image/png'},{src:dir+'icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]};
   l.setAttribute('href',URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})))}catch(e){}}
 
+
+// ---- Fase 73: app installabile anche sul Samsung, barra in basso a 5 voci, avviso senza connessione, «Da seguire oggi» ----
+// installazione: Chrome (anche su Samsung) dà l’evento beforeinstallprompt; Samsung Internet e iPhone no → istruzioni passo passo.
+function pwaUA(){var u=navigator.userAgent||'';return {sam:/SamsungBrowser/i.test(u),and:/Android/i.test(u),ios:/iphone|ipad|ipod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mob:/Android|iphone|ipad|ipod|Mobile/i.test(u)}}
+function pwaDone(){try{return localStorage.getItem('spk_inst')==='1'}catch(e){return false}}
+function pwaCanShow(){if(typeof AV!=='undefined'&&AV)return false;if(pwaStandalone())return false;if(PWAP)return true;var a=pwaUA();return a.mob&&!pwaDone()}
+function pwaSync(){var v=pwaCanShow();[].forEach.call(document.querySelectorAll('.pwai'),function(b){b.hidden=!v})}
+window.addEventListener('beforeinstallprompt',function(){setTimeout(pwaSync,0)});
+window.addEventListener('appinstalled',function(){PWAP=null;try{localStorage.setItem('spk_inst','1')}catch(e){}pwaSync();pwaToast('✓ S.peaking è installata: la trovi nella schermata Home e tra le app.')});
+function pwaToast(t){var n=document.getElementById('pwamsg');if(n)n.remove();n=document.createElement('div');n.id='pwamsg';n.className='trtoast';n.setAttribute('role','status');
+  n.innerHTML='<span>'+t+'</span><button type="button" class="trx" aria-label="Chiudi" onclick="this.parentNode.remove()">×</button>';document.body.appendChild(n);setTimeout(function(){if(n.parentNode)n.remove()},7000)}
+function pwaInstall(){if(PWAP){var p=PWAP;p.prompt();p.userChoice.then(function(c){if(c&&c.outcome==='accepted'){PWAP=null;try{localStorage.setItem('spk_inst','1')}catch(e){}}pwaSync()}).catch(function(){});return}
+  var a=pwaUA(),st=function(L){return '<ol class="pwst">'+L.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'};
+  var chrome=st(['Apri <b>'+esc(location.href.split('#')[0])+'</b> in <b>Chrome</b>.','Tocca <b>⋮</b> in alto a destra.','Tocca <b>«Installa app»</b>; se vedi <b>«Aggiungi a schermata Home»</b>, toccalo e poi scegli <b>«Installa»</b>.','Conferma: l’icona S.peaking compare nella schermata Home e nel cassetto delle app.']);
+  var sam=st(['In <b>Samsung Internet</b> tocca l’icona <b>⤓</b> nella barra dell’indirizzo, se c’è, e poi <b>«Installa»</b>.','Se non c’è: tocca <b>☰</b> in basso a destra → <b>«Aggiungi pagina a»</b> → <b>«Schermata Home»</b>.','Se l’icona apre ancora la barra del browser, usa Chrome come qui sotto: con Chrome l’installazione è più affidabile.']);
+  var ios=st(['Apri il sito in <b>Safari</b>.','Tocca <b>Condividi</b> (il quadrato con la freccia).','Tocca <b>«Aggiungi alla schermata Home»</b> e poi <b>«Aggiungi»</b>.']);
+  modal('<h3>Installa S.peaking</h3><p class="status" style="margin:0">'+(a.sam?'Stai usando <b>Samsung Internet</b>.':a.ios?'Su iPhone e iPad si installa da Safari.':'Il browser non ha ancora proposto l’installazione: puoi farla dal suo menu.')+'</p>'+
+   (a.ios?ios:a.sam?sam+'<h4 class="pwh">Con Chrome</h4>'+chrome:chrome+'<h4 class="pwh">Con Samsung Internet</h4>'+sam)+
+   '<p class="status" style="margin:0">L’app installata si apre a schermo intero, senza la barra del browser. Accesso, atleti e schede restano quelli di sempre: sono nel cloud.</p>'+
+   '<div class="mrow"><button type="button" data-act="pwanomore">L’ho già installata</button><button data-act="mclose">Chiudi</button></div>')}
+// «Altro» nella barra in basso del telefono
+function tbMore(){var pt=isPT(),L=[['crm',IC.gauge,'Cruscotto atleti','Semafori, scadenzario, template'],['nut',IC.flag.replace('M5 21V4M5 4h11l-2 4 2 4H5','M12 3c-3 4-6 6-6 10a6 6 0 0012 0c0-4-3-6-6-10z'),'Sezione nutrizionale','Piani alimentari degli atleti'],['ed',IC.doc,'Editor schede','Modifica le schede salvate'],['yan',I.yan,'Yanagi Academy','Gruppi, squadre e sedute']];
+  modal('<h3>Altro</h3><ul class="dl tbm">'+L.map(function(x){return '<li><button type="button" class="dr" data-go="'+x[0]+'"'+(cur===x[0]?' aria-current="true"':'')+'><span class="tbi">'+x[1]+'</span><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span>'+CHV+'</button></li>'}).join('')+'</ul>'+
+   (pt?'<ul class="dl tbm tbq"><li><button type="button" class="dr" data-act="datam"><span class="tbi">'+IC.db+'</span><span><b>Dati e backup</b><small>Esporta, importa, cloud, esci</small></span>'+CHV+'</button></li>'+
+   '<li><button type="button" class="dr" data-tr="open"><span class="tbi">'+I.trash+'</span><span><b>Cestino</b><small>Elementi ripristinabili per 30 giorni</small></span>'+CHV+'</button></li>'+
+   (pwaCanShow()?'<li><button type="button" class="dr" data-act="pwainstall"><span class="tbi">'+IC.dl+'</span><span><b>Installa S.peaking</b><small>Icona nella schermata Home</small></span>'+CHV+'</button></li>':'')+'</ul>':'')+
+   '<div class="mrow"><button data-act="mclose">Chiudi</button></div>');var m=document.getElementById('modal');if(m)m.classList.add('sheet')}
+document.addEventListener('click',function(e){
+  var g=e.target.closest&&e.target.closest('#modal [data-go]');if(g)closeModal();
+  var a=e.target.closest&&e.target.closest('[data-act]');if(!a)return;var c=a.getAttribute('data-act');
+  if(c==='tbmore'){e.stopPropagation();tbMore()}
+  else if(c==='pwainstall'){e.stopPropagation();closeModal();pwaInstall()}
+  else if(c==='pwanomore'){e.stopPropagation();try{localStorage.setItem('spk_inst','1')}catch(x){}closeModal();pwaSync()}},true);
+// la versione nuova arriva mentre l’app è aperta (rete lenta all’avvio): stesso avviso «Aggiorna», mai un ricaricamento automatico
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.t==='spk-new')pwaNew()});
+// senza connessione: avviso fisso, le modifiche restano sul dispositivo e partono al ritorno della rete
+function netBar(){var off=navigator.onLine===false,b=document.getElementById('netbar');
+  if(!off){if(b){b.remove();if(netBar.was)pwaToast('✓ Connessione tornata: le modifiche fatte offline partono verso il cloud.')}netBar.was=false;return}
+  netBar.was=true;if(b)return;b=document.createElement('div');b.id='netbar';b.setAttribute('role','status');
+  b.innerHTML='<span><b>Senza connessione.</b> Le modifiche restano su questo dispositivo e partono verso il cloud quando torna internet.</span><button type="button" class="trx" aria-label="Riduci l’avviso" onclick="this.parentNode.classList.toggle(\'min\')">×</button>';
+  document.body.appendChild(b)}
+window.addEventListener('online',netBar);window.addEventListener('offline',netBar);window.addEventListener('load',function(){setTimeout(netBar,500)});
+// scorciatoie dell’icona (tieni premuta l’icona sul Samsung): ?go=add apre «Nuovo cliente», ?go=home la pagina Atleti
+(function(){var m=/[?&]go=(add|home)\b/.exec(location.search);if(!m||/^#[as]=/.test(location.hash))return;var n=0;
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  var t=setInterval(function(){n++;if(n>120){clearInterval(t);return}var mn=document.getElementById('main');
+    if(typeof AV!=='undefined'&&AV){clearInterval(t);return}if(!mn||!mn.innerHTML||!document.getElementById('side')||!document.getElementById('side').innerHTML)return;
+    clearInterval(t);try{if(m[1]==='add')openAnam(null);else{cur='home';uf='all';render()}}catch(e){}},500)})();
+// Pagina iniziale: atleti da seguire oggi (semafori rossi e gialli del Cruscotto)
+function dToday(){if(typeof semOf!=='function')return '';var L=[];U.forEach(function(u){try{var s=semOf(u);if(s.c==='r'||s.c==='y')L.push({u:u,s:s})}catch(e){}});
+  L.sort(function(a,b){return SORD[a.s.c]-SORD[b.s.c]||(a.u.c+a.u.n).localeCompare(b.u.c+b.u.n)});var n=L.length;
+  var h='<section class="dcard"><h3>'+IC.flag+'Atleti da seguire oggi</h3>';
+  if(!n)return h+'<p class="dempty">Nessun atleta da sollecitare: schede, feedback e scadenze sono in ordine.</p></section>';
+  h+='<ul class="dl">'+L.slice(0,5).map(function(r){var x=(r.s.c==='r'?r.s.R:r.s.Y)[0]||{t:''},more=r.s.R.length+r.s.Y.length-1;
+    return '<li><button type="button" class="dr" data-row="'+esc(r.u.id)+'"><span><b>'+esc(r.u.n+' '+r.u.c)+'</b><small>'+esc(x.t)+(more>0?' · altri '+more:'')+'</small></span><i class="pill '+(r.s.c==='r'?'rd':'am')+'">'+(r.s.c==='r'?'da fare':'a breve')+'</i>'+CHV+'</button></li>'}).join('')+'</ul>';
+  return h+'<div class="dfoot"><button type="button" class="b sm ghost" data-go="crm">'+(n>5?'Tutti i '+n+' nel Cruscotto':'Apri il Cruscotto atleti')+CHV+'</button></div></section>'}
 // ---- Fase 68: più obiettivi, ognuno con la sua scadenza; la split li contempla tutti con la priorità al primo in ordine cronologico ----
 // Dati: nel cliente obl = [{o: obiettivo, g: gara o sport, d: data}], obch = obiettivi scelti con i pulsanti.
 // gara, garad e ob restano quelli del primo obiettivo ancora da raggiungere, così dispense, fasi e semafori funzionano come prima.
@@ -14294,7 +14368,10 @@ var IC={
   db:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>',
   down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
   sel:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
-  fist:'<svg viewBox="0 0 24 24"><path d="M7 4h7a3 3 0 013 3v3a3 3 0 01-3 3H8a2 2 0 01-2-2V5a1 1 0 011-1zM8 13v4a3 3 0 003 3h3a3 3 0 003-3v-4M10 4v4M13 4v4"/></svg>'
+  fist:'<svg viewBox="0 0 24 24"><path d="M7 4h7a3 3 0 013 3v3a3 3 0 01-3 3H8a2 2 0 01-2-2V5a1 1 0 011-1zM8 13v4a3 3 0 003 3h3a3 3 0 003-3v-4M10 4v4M13 4v4"/></svg>',
+  more:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+  dl:'<svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>',
+  flag:'<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>'
 };
 function ico(n){return IC[n]||''}
 var CHV='<span class="chev" aria-hidden="true">›</span>';
@@ -14321,7 +14398,10 @@ function updOf(u){var m=+u.upd||0;schedeOf(u.id,1).forEach(function(s){if(+s.ts>
 function renderNav(){
   var items=[{id:'start',t:'Inizio',f:'Pagina iniziale',i:I.home},{id:'home',t:'Atleti',f:'Atleti',i:I.users},{id:'crm',t:'Cruscotto',f:'Cruscotto atleti',i:I.crm},{id:'schede',t:'Schede',f:'Schede allenamento',i:I.plan},{id:'nut',t:'Nutrizione',f:'Sezione nutrizionale',i:I.nut},{id:'ed',t:'Editor',f:'Editor schede',i:I.edit},{id:'disp',t:'Dispense',f:'Dispense',i:I.book}];
   var on=function(id){return id===cur||((cur==='anam'||cur==='test'||cur==='tbat')&&id==='home')||(cur==='gen'&&id==='schede')};
-  document.getElementById('tabbar').innerHTML=items.map(function(x){return '<button class="tab" data-go="'+x.id+'"'+(on(x.id)?' aria-current="true"':'')+'>'+x.i+'<span>'+x.t+'</span></button>'}).join('');
+  // Fase 73: sul telefono al massimo 5 voci; le altre sono in «Altro»
+  var tb=items.filter(function(x){return x.id==='start'||x.id==='home'||x.id==='schede'||x.id==='disp'}),moreOn=['crm','nut','ed','yan'].indexOf(cur)>-1||(cur==='gen'&&false);
+  document.getElementById('tabbar').innerHTML=tb.map(function(x){return '<button class="tab" data-go="'+x.id+'"'+(on(x.id)?' aria-current="true"':'')+'>'+x.i+'<span>'+x.t+'</span></button>'}).join('')+
+   '<button class="tab" type="button" data-act="tbmore" aria-haspopup="dialog"'+(moreOn?' aria-current="true"':'')+'>'+IC.more+'<span>Altro</span></button>';
   var sItems=items.slice(0,2).concat([{id:'yan',f:'Yanagi Academy',i:typeof YLOGO==='string'&&YLOGO?'<img class="sylg" src="'+YLOGO+'" alt="">':I.yan}],items.slice(2));
   var pt=typeof isPT!=='function'||isPT();
   document.getElementById('side').innerHTML='<div class="sbrand">'+BRAND+'</div>'+sItems.map(function(x){return '<button data-go="'+x.id+'"'+(on(x.id)?' aria-current="true"':'')+'>'+x.i+'<span>'+x.f+'</span></button>'}).join('')+
@@ -14356,15 +14436,17 @@ function renderStart(){
    '<div id="cloudbar"></div><div class="status" id="bkstat" role="status"></div>'+
    '<section class="kpis" aria-label="Riepilogo">'+kpi('att','act','Atleti attivi',D.act,'con la scheda in corso')+kpi('sch','clip','Schede attive',D.sch,'in corso o in partenza')+
    kpi('val','gauge','Valutazioni da aggiornare',D.val,'scadute, entro '+AVV+' giorni o mai fatte',1)+kpi('nos','clockx','Senza scheda recente',D.nos,'nessuna scheda o scheda scaduta',1)+'</section>'+
-   '<div class="dgrid">'+dqActions()+dResume()+dDues()+dAlerts(D)+dComb()+'</div></div>';
+   '<div class="dgrid"><div class="dcol">'+dOrd(dqActions(),1)+dOrd(dDues(),5)+dOrd(dComb(),6)+'</div><div class="dcol">'+dOrd(dResume(),4)+dOrd(dToday(),2)+dOrd(dAlerts(D),3)+'</div></div></div>';
   var q=gid('gq');q.addEventListener('input',gsList);q.addEventListener('keydown',gsKey);q.addEventListener('focus',gsList);
   cloudBar();if(typeof ntfCheck==='function')setTimeout(ntfCheck,800);if(window.Cloud&&Cloud.user()&&typeof FBT!=='undefined'&&Date.now()-FBT>120000&&typeof fbScan==='function')setTimeout(fbScan,0);
 }
+// sul telefono una sola colonna: azioni, da seguire oggi, avvisi, riprendi, scadenze, combattimento
+function dOrd(h,n){return h?h.replace('<section class="dcard"','<section class="dcard" style="--o:'+n+'"'):''}
 function dqActions(){return '<section class="dcard"><h3>'+IC.act.replace('M3 12h4l3-8 4 16 3-8h4','M13 3L5 14h6l-1 7 8-11h-6z')+'Azioni rapide</h3><div class="qa">'+
   '<button type="button" class="qb pri" data-act="add"><span class="qi">'+IC.userp+'</span><span><b>Nuovo cliente</b><small>Apri l’anamnesi di un nuovo atleta</small></span>'+CHV.replace('chev','chev" style="color:#fff')+'</button>'+
   '<button type="button" class="qb" data-act="dnew"><span class="qi">'+IC.doc+'</span><span><b>Nuova scheda</b><small>Scegli l’atleta e apri il generatore</small></span>'+CHV+'</button>'+
-  '<button type="button" class="qb" data-act="dfind"><span class="qi">'+IC.search+'</span><span><b>Cerca atleta</b><small>Scrivi il nome nella ricerca in alto</small></span></button>'+
-  '<button type="button" class="qb" data-go="disp"><span class="qi">'+IC.book+'</span><span><b>Apri dispense</b><small>Judo, BJJ, corsa, HYROX, triathlon e le altre</small></span>'+CHV+'</button></div></section>'}
+  '<button type="button" class="qb" data-go="disp"><span class="qi">'+IC.book+'</span><span><b>Apri dispense</b><small>Judo, BJJ, corsa, HYROX, triathlon e le altre</small></span>'+CHV+'</button>'+
+  '<button type="button" class="qb pwai" data-act="pwainstall"'+(pwaCanShow()?'':' hidden')+'><span class="qi">'+IC.dl+'</span><span><b>Installa S.peaking</b><small>Icona nella schermata Home, si apre a schermo intero</small></span></button></div></section>'}
 function dResume(){
   var R=rcGet().map(find).filter(Boolean).slice(0,4);
   var ok=function(s){return s&&find(s.uid)&&!(s.uid==='__tpl'||s.uid==='__del')};
