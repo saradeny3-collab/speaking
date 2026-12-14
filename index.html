@@ -790,6 +790,171 @@ main input,main select,main textarea{background-color:#fff;color:#000}
 details.pww{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 8px}details.pww>summary{cursor:pointer;font-weight:600}details.pww[open]>summary{margin-bottom:6px}
 .edwk{margin:0 0 10px}.edwk .fl{max-width:640px}.avcb{line-height:1.45}
 @media print{details.pww{border:0;padding:0}}
+
+/* ==== Fase 72: sistema grafico (superfici, spaziature, raggi, ombre, pulsanti), dashboard, Atleti, editor guidato, dispense ==== */
+:root{--r1:8px;--r2:12px;--r3:16px;--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sh1:0 1px 2px rgba(0,0,0,.45);--sh2:0 10px 28px rgba(0,0,0,.38);--vi:#4B0082;--vi-h:#5d17a3;--vi-d:#1c1230;--vi-d2:#261843;--vi-b:#7c55c4;--vi-t:#e4d7ff;--ok:#4ade80;--ok-bg:#163a24;--am:#ffcd8f;--am-bg:#40300f;--rd:#ffaaaa;--rd-bg:#46191c}
+main,.modal{--bg:#17171b;--surface:#232329;--surface-2:#2c2c34;--sel:#2d1b4e;--hair:#36363f}
+main.mstart{--bg:#17171b;--surface:#232329;--muted:#e2e2e2;--line:#5e5e66}
+/* testo: niente maiuscole lunghe, sottotitolo bilanciato */
+.tag{font-family:inherit;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;line-height:1.35;color:#c7c7cf;text-wrap:balance}
+.tag span{display:block;white-space:nowrap}.side .tag{font-size:12px}
+.kick,.side .slab{font-family:inherit;text-transform:none;letter-spacing:.01em;font-size:13px;font-weight:600;color:var(--brand-hi)}
+.stage.tablet .uhead{text-transform:none;letter-spacing:0;font-size:13px}
+h2,h3{text-wrap:balance}.sub,.status{text-wrap:pretty}
+/* barra laterale: voci principali in alto, funzioni rare e delicate in fondo e discrete */
+.stage.tablet nav.side{border-right:1px solid #2a2a30}
+.stage.tablet .side button{min-height:44px;transition:background .15s,color .15s}
+.stage.tablet .side button:hover{background:#17171c;color:#fff}
+.stage.tablet .side button[aria-current="true"]{background:var(--vi-d2);color:#fff;box-shadow:inset 3px 0 0 var(--brand-hi)}
+.side .sfoot{margin-top:auto;padding-top:14px;border-top:1px solid #26262c;display:flex;flex-direction:column;gap:2px}
+.stage.tablet .side .sfoot button{min-height:38px;padding:8px 14px;font-size:13.5px;color:#9d9da8;gap:10px}
+.stage.tablet .side .sfoot button svg{width:18px;height:18px}
+.stage.tablet .side .sfoot button:hover{color:#fff;background:#141418}
+.side .sylogo{margin-top:0}
+.tab{min-height:52px}.tab:focus-visible{outline-offset:-3px}
+/* pulsanti: viola pieno solo per l’azione principale */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:var(--r2);font:inherit;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer;border:1px solid var(--vi-b);background:var(--vi-d);color:var(--vi-t);text-decoration:none;transition:background .15s,border-color .15s,color .15s,transform .05s}
+.b:hover{background:var(--vi-d2);border-color:var(--brand-hi);color:#fff}
+.b:active{transform:translateY(1px)}
+.b[aria-pressed="true"],.b.on{background:var(--sel);border-color:var(--brand-hi);color:#fff}
+.b.pri{background:var(--vi);border-color:var(--vi);color:#fff}.b.pri:hover{background:var(--vi-h);border-color:var(--brand-hi)}
+.b.ghost{background:transparent;border-color:transparent;color:var(--vi-t)}.b.ghost:hover{background:rgba(183,148,246,.12)}
+.b.quiet{background:transparent;border-color:var(--hair);color:#b9b9c4;font-weight:600;font-size:14px;min-height:40px}.b.quiet:hover{color:#fff;border-color:#55555f;background:#1d1d22}
+.b.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.b svg,.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.b:disabled{opacity:.5;cursor:default}
+.chev{margin-left:auto;font-size:22px;line-height:1;color:var(--brand-hi);font-weight:400;padding-left:6px}
+body:not(.athm) main .btn,body:not(.athm) .modal .btn{min-height:44px;border-radius:var(--r2);border:1px solid var(--vi-b);background:var(--vi-d);color:#fff;transition:background .15s,border-color .15s}
+body:not(.athm) main .btn:hover,body:not(.athm) .modal .btn:hover{background:var(--vi-d2);border-color:var(--brand-hi)}
+body:not(.athm) main .btn.pri,body:not(.athm) .modal .btn.pri{background:var(--vi);border-color:var(--vi)}
+body:not(.athm) main .btn.pri:hover,body:not(.athm) .modal .btn.pri:hover{background:var(--vi-h);border-color:var(--brand-hi)}
+body:not(.athm) main .btn.blk,body:not(.athm) .modal .btn.blk{background:#101014;border-color:var(--vi-b)}
+body:not(.athm) main .btn.sm,body:not(.athm) .modal .btn.sm{min-height:36px}
+body:not(.athm) main .btn:disabled{opacity:.5}
+.mrow button{min-height:44px;transition:background .15s,border-color .15s}.mrow button:hover{border-color:var(--brand-hi)}
+.ufil button{min-height:38px;transition:background .15s,border-color .15s}.ufil button:hover{border-color:var(--brand-hi)}
+:focus-visible{outline:3px solid #B794F6;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+/* dashboard */
+.dsh{max-width:1180px}
+.dhd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--sp4);margin-bottom:var(--sp5)}
+.dhd h2{font-size:28px;margin:0;letter-spacing:-.01em}.dhd .sub{margin:4px 0 0;text-transform:none}
+.gsr{position:relative;flex:1 1 320px;max-width:460px}
+.gsr input{width:100%;min-height:48px;padding:12px 14px 12px 44px;border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:16px}
+.gsr input:focus{border-color:var(--brand-hi)}
+.gsr .gsi{position:absolute;left:14px;top:14px;color:#a9a9b4;pointer-events:none}.gsr .gsi svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.gsl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:15;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--sh2);padding:6px;max-height:60vh;overflow:auto}
+.gsl button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;border-radius:10px;color:var(--text);font:inherit;text-align:left;padding:10px 12px;cursor:pointer;min-height:48px}
+.gsl button:hover,.gsl button.on,.gsl button:focus-visible{background:var(--sel)}
+.gsl small{display:block;color:var(--muted);font-size:13px}.gsl .gmore{color:var(--vi-t);font-weight:700}.gsl p{margin:8px 10px;color:var(--muted);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp3);margin-bottom:var(--sp5)}
+.stage.tablet .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r3);padding:16px 18px;color:var(--text);font:inherit;cursor:pointer;box-shadow:var(--sh1);min-height:118px;transition:border-color .15s,background .15s}
+.kpi:hover{border-color:var(--brand-hi);background:#27272e}
+.kpi{position:relative;align-self:stretch;margin:0}.kpi .kl{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;color:var(--muted);width:100%;min-height:2.7em;padding-right:18px;line-height:1.3}
+.kpi .kl svg{width:18px;height:18px;stroke:var(--brand-hi);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kpi .kl .chev{font-size:20px;position:absolute;right:14px;top:12px}.kpi .kl svg{margin-top:1px;flex:none}
+.kpi b{font-size:34px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi small{font-size:13px;color:var(--muted)}
+.kpi.warn b{color:var(--am)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp4);align-items:stretch}
+.stage.tablet .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage.tablet .dgrid>.dcard:last-child:nth-child(odd){grid-column:1/-1}
+.dcard{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r3);padding:18px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:var(--sp3);min-width:0}
+.dcard>h3{display:flex;align-items:center;gap:10px;margin:0;font-size:17px}
+.dcard>h3 svg{width:20px;height:20px;stroke:var(--brand-hi);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dcard>h3 .b{margin-left:auto}
+.dcard .dsub{margin:-6px 0 0;font-size:13.5px;color:var(--muted)}
+.qa{display:flex;flex-direction:column;gap:var(--sp2)}
+.qb{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:64px;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--vi-b);background:var(--vi-d);color:#fff;font:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+.qb:hover{background:var(--vi-d2);border-color:var(--brand-hi)}
+.qb.pri{background:var(--vi);border-color:var(--vi)}.qb.pri:hover{background:var(--vi-h);border-color:var(--brand-hi)}
+.qb .qi{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);flex:none}
+.qb .qi svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qb b{display:block;font-size:16px}.qb small{display:block;font-size:13px;color:#d9ccf5;font-weight:400;margin-top:2px}
+.qb.pri small{color:#efe6ff}
+.dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.dl li{border-top:1px solid var(--hair)}.dl li:first-child{border-top:0}
+.dl .dr{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 6px;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;border-radius:10px}
+.dl .dr:hover{background:#2a2a31}
+.dl .dr>span:first-child{flex:1;min-width:0}
+.dl .dr b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl .dr small{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl .drx{display:flex;align-items:center;gap:8px;padding:0 0 8px 6px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;background:#33333b;color:#e6e6ec;border:1px solid transparent}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.am{background:var(--am-bg);color:var(--am)}.pill.rd{background:var(--rd-bg);color:var(--rd)}.pill.vi{background:var(--sel);color:var(--vi-t)}
+.dempty{color:var(--muted);font-size:14px;margin:0;padding:6px 2px}
+.dfoot{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:8px}
+.avl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.avl li{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:var(--r2);background:var(--surface-2);border-left:4px solid var(--vi-b)}
+.avl li.am{border-left-color:#e0a040}.avl li.rd{border-left-color:#e05a5a}.avl li.ok{border-left-color:#2e9b55}
+.avl li>span{flex:1;min-width:0;font-size:14.5px}.avl li b{display:block;font-size:15px;margin-bottom:2px}
+.avl li .b{flex:none}
+/* schermata Atleti */
+.ahd{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--sp3);margin-bottom:var(--sp4)}
+.ahd h2{font-size:28px;margin:0}.ahd .sub{margin:4px 0 0}
+.ahd .acts{display:flex;flex-wrap:wrap;gap:var(--sp2);align-items:center}
+.ahd .dd{position:relative}
+.atool{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 12px;margin:0 0 6px;border-bottom:1px solid var(--hair)}
+.atool .search{margin:0 0 10px;min-height:48px;font-size:16px;background:var(--surface)}
+.afl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stage.tablet .afl{grid-template-columns:repeat(5,minmax(0,1fr))}
+.afl label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted);min-width:0}
+.afl select{min-height:42px;padding:8px 8px;font-size:14px!important;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14.5px;width:100%}
+.afl select.on{border-color:var(--brand-hi);background:var(--sel)}
+.ares{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}.ares:empty{display:none}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp3)}
+.stage.tablet .agrid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.acard{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r3);padding:14px 16px;cursor:pointer;box-shadow:var(--sh1);transition:border-color .15s,background .15s;min-width:0}
+.acard:hover{border-color:var(--brand-hi)}
+.acard.sel{border-color:#dc2626;background:#2a1a1c}
+.acard .ah{display:flex;align-items:center;gap:10px}
+.acard .ah b{font-size:17px;flex:1;min-width:0;overflow-wrap:anywhere}
+.acard .ah input{width:22px;height:22px;accent-color:#dc2626;flex:none}
+.acard .am2{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.acard .asch{font-size:14px;color:#ddd}.acard .asch span{color:var(--muted)}
+.acard .apl{display:flex;flex-wrap:wrap;gap:6px}
+.acard .aft{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+.acard .aft .b{margin-left:auto}
+.aempty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r3);padding:28px;text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:12px}
+.aempty b{color:var(--text);font-size:17px}
+/* editor: impostazione guidata, salvataggio automatico, progressione e regressione */
+.gdz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.stage.tablet .gdz{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gst{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:60px;padding:10px 12px;border-radius:var(--r2);border:1px solid var(--hair);background:var(--surface-2);color:var(--text);font:inherit;cursor:pointer}
+.gst:hover{border-color:var(--brand-hi)}
+.gst span{font-size:12.5px;color:var(--muted);font-weight:600}.gst b{font-size:14.5px;line-height:1.3}
+.gst.miss{border-color:#7a5a20;background:#2a2316}.gst.miss b{color:var(--am)}
+.asv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px;background:#2a2a31;color:#d6d6de;white-space:nowrap}
+.asv[data-s="saved"]{background:var(--ok-bg);color:var(--ok)}.asv[data-s="saving"]{background:var(--sel);color:var(--vi-t)}
+.asv[data-s="error"],.asv[data-s="blocked"]{background:var(--rd-bg);color:var(--rd)}.asv[data-s="dirty"],.asv[data-s="cloud"]{background:var(--am-bg);color:var(--am)}
+.asv button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.asv:empty{display:none}
+.xpr{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.xpr b{color:var(--vi-t);font-weight:700}
+.vrl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.vrl li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--hair)}
+.vrl li span{flex:1;min-width:0;font-size:14px}.vrl li b{display:block}
+/* dispense per disciplina, ricerca interna e indice */
+.dsb{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.dsb .b{min-height:44px}
+.dsb2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+.dtool{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin:0 0 8px;border-bottom:1px solid var(--hair)}
+.dtool .search{margin:0;min-height:46px}
+.dtool .dqn{font-size:13px;color:var(--muted);margin-top:6px}.dtool .dqn:empty{display:none}
+.dix{margin:0 0 14px}.dix summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.dix ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:24px;font-size:14px}.stage.mobile .dix ol{columns:1}
+.dix li{break-inside:avoid;margin:3px 0}.dix a{color:var(--vi-t);text-decoration:none}.dix a:hover{text-decoration:underline}
+.dqhide{display:none!important}
+mark.dqm{background:#6b4a00;color:#fff;border-radius:3px;padding:0 2px}
+@media print{.dtool,.dix,.dsb,.dsb2,.asv,.gdz,.xpr{display:none!important}}
+
+#cloudbar:empty,#bkstat:empty{display:none}
+/* etichette leggibili: niente maiuscolo e monospazio sulle etichette dei campi */
+main .fl,.modal .fl,.xf>span,.xlab,.guide summary,.dtabs button span,.etab th,.sgk,.sclog th,.avsh,.ycw,.dbox small{font-family:inherit;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.xf>span,.xlab{font-size:12.5px}
+.b[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #B794F6}
+.stage.mobile .kpi{min-height:0;padding:14px}.stage.mobile .kpi .kl{font-size:13px}.stage.mobile .kpi b{font-size:30px}
+.kpis{align-items:stretch}
 </style>
 </head>
 <body>
@@ -817,7 +982,7 @@ var I = {
   trash:'<svg viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6"/></svg>'
 };
 var cur = 'start', uf = 'all', STA = false, STQ = '', STG = false;
-var BRAND='<div class="brand"><div class="bl"><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="2,18 8,18 11.5,6 16.5,27 20,14 22.5,18 26,18"/></svg><span class="wm" aria-label="S.peaking"><b>S.</b>peaking</span></div><div class="tag">Anamnesi · Valutazione funzionale · Preparazione atletica</div></div>';
+var BRAND='<div class="brand"><div class="bl"><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="2,18 8,18 11.5,6 16.5,27 20,14 22.5,18 26,18"/></svg><span class="wm" aria-label="S.peaking"><b>S.</b>peaking</span></div><div class="tag"><span>Anamnesi · Valutazione funzionale</span><span>Preparazione atletica</span></div></div>';
 document.getElementById('hdr').innerHTML=BRAND;
 // Stato degli atleti, calcolato dalla scheda più recente:
 // Attivi = scheda iniziata da meno di 42 giorni (6 settimane);
@@ -850,17 +1015,9 @@ function ustat(u){
   o.att=left>0;o.ck=o.att&&ago(last)>=14;return o;
 }
 function counts(){var c={all:U.length,scad:0,ck:0,att:0};U.forEach(function(u){var s=ustat(u);if(s.scad)c.scad++;if(s.ck)c.ck++;if(s.att)c.att++});return c}
-function renderNav(){
-  var items = [{id:'start',t:'Inizio',i:I.home},{id:'home',t:'Atleti',i:I.users},{id:'crm',t:'Cruscotto',i:I.crm},{id:'schede',t:'Schede',i:I.plan},{id:'nut',t:'Nutrizione',i:I.nut},{id:'ed',t:'Editor',i:I.edit},{id:'disp',t:'Dispense',i:I.book}], c=counts();
-  document.getElementById('tabbar').innerHTML = items.map(function(x){return '<button class="tab" data-go="'+x.id+'"'+(x.id===cur||((cur==='anam'||cur==='test')&&x.id==='home')||(cur==='gen'&&x.id==='schede')?' aria-current="true"':'')+'>'+x.i+'<span>'+x.t+'</span></button>'}).join('');
-  var sItems=items.slice(0,2).concat([{id:'yan',i:typeof YLOGO==='string'&&YLOGO?'<img class="sylg" src="'+YLOGO+'" alt="">':I.yan}],items.slice(2));
-  document.getElementById('side').innerHTML = '<div class="sbrand">'+BRAND+'</div>'+sItems.map(function(x){var f=x.id==='start'?'Pagina iniziale':x.id==='crm'?'Cruscotto atleti':x.id==='schede'?'Schede allenamento':x.id==='nut'?'Sezione nutrizionale':x.id==='ed'?'Editor schede':x.id==='disp'?'Dispense':x.id==='yan'?'Yanagi Academy':'Atleti';return '<button data-go="'+x.id+'"'+((x.id===cur&&!(cur==='home'&&uf!=='all'))||((cur==='anam'||cur==='test')&&x.id==='home')||(cur==='gen'&&x.id==='schede')?' aria-current="true"':'')+'>'+x.i+'<span>'+f+'</span>'+'</button>'}).join('')+
-   ((typeof isPT!=='function'||isPT())&&typeof trCount==='function'?'<button type="button" data-tr="open" title="Elementi eliminati, ripristinabili per 30 giorni">'+I.trash+'<span>Cestino</span></button>':'')+
-   '<div class="slab">Stato atleti</div>'+FILT.slice(1).map(function(f){return '<button data-uf="'+f.id+'"'+(cur==='home'&&uf===f.id?' aria-current="true"':'')+'><i class="sd '+f.id+'"></i><span>'+f.t+'</span><b class="n">'+c[f.id]+'</b></button>'}).join('');
-}
 function render(){
   try{moRollAll()}catch(e){}
-  var mn=document.getElementById('main');if(mn)mn.classList.toggle('mstart',cur==='start');
+  var mn=document.getElementById('main');if(mn)mn.classList.remove('mstart');
   if (cur === 'start') renderStart();
   else if (cur === 'home') renderUtenti();
   else if (cur === 'anam') renderAnam();
@@ -1110,93 +1267,9 @@ function sampleMsg(){
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fdate(s){if(!s)return '—';var p=s.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s}
-function filtered(){
-  var q=uq.toLowerCase().trim();
-  return U.filter(function(u){return (!q||[u.n,u.c,u.cf,u.t,u.e,u.ci,(u.ob||[]).join(' '),u.gara,(u.sp||[]).join(' ')].join(' ').toLowerCase().indexOf(q)>-1)&&(uf==='all'||ustat(u)[uf])})
-   .sort(function(a,b){return (a.c+a.n).localeCompare(b.c+b.n)});
-}
-// ---- Pagina iniziale (nera, pulsanti viola): Atleti, Nuovo cliente, Elenco atleti, Backup, Sport da combattimento (tendina con gli atleti di sport da combattimento); Yanagi Academy nella barra a sinistra ----
-function renderStart(){
-  var y=typeof YLOGO==='string'&&YLOGO;
-  document.getElementById('main').innerHTML=
-   '<div class="sth"><div class="sthead"><h2>Pagina iniziale</h2></div>'+
-   '<div id="cloudbar"></div><div class="status" id="bkstat" role="status"></div><input type="file" id="impf" accept="application/json,.json" hidden>'+
-   '<div class="stgrid">'+
-   '<div class="stcell stwide"><button class="stb2" data-act="statl" aria-expanded="'+STA+'" aria-controls="stal">'+I.users+'<span>Atleti</span><i aria-hidden="true">'+(STA?'▴':'▾')+'</i></button>'+
-   '<div class="stal" id="stal"'+(STA?'':' hidden')+'>'+(U.length>6?'<input class="search" id="stq" type="search" placeholder="Cerca un atleta…" value="'+esc(STQ)+'">':'')+'<div id="stall"></div>'+
-   '<button class="stall" data-go="home">Apri la pagina Atleti completa (filtri, stato, scadenze) →</button></div></div>'+
-   '<div class="stcell"><button class="stb2" data-act="add"><span class="stplus" aria-hidden="true">+</span><span>Nuovo cliente</span></button></div>'+
-   '<div class="stcell dd"><button class="stb2" data-act="elmenu" aria-haspopup="true" aria-expanded="false" aria-controls="elm"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3"/></svg><span>Elenco atleti</span><i aria-hidden="true">▾</i></button>'+
-   '<div class="ddm" id="elm" role="menu" hidden><button role="menuitem" data-act="elpdf">Stampa / Esporta PDF</button><button role="menuitem" data-act="elxl">Esporta Excel (.xlsx)</button><button role="menuitem" data-act="elcsv">Esporta CSV</button>'+
-   '<p class="hint">Tutti gli atleti con i dati anagrafici. Contiene dati personali: conserva e invia il file con cura.</p></div></div>'+
-   (!isPT()?'':'<div class="stcell dd"><button class="stb2" data-act="bkmenu" aria-haspopup="true" aria-expanded="false" aria-controls="bkm"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg><span>Backup</span><i aria-hidden="true">▾</i></button>'+
-   '<div class="ddm" id="bkm" role="menu" hidden><button role="menuitem" data-act="exp">Esporta backup (JSON)</button><button role="menuitem" data-act="imp">Importa backup (JSON)</button><button role="menuitem" data-tr="open">🗑 Cestino</button>'+
-   (Cloud.user()?'<button role="menuitem" data-act="cloudup">Carica nel cloud i dati di questo dispositivo</button><button role="menuitem" data-act="logout">Esci ('+esc(Cloud.user().email||'')+')</button><p class="hint" id="cloudst">'+esc(Cloud.status())+'</p>':
-   '<p class="hint">Stai lavorando senza cloud: i dati sono salvati solo in questo browser. Per passarli a un altro dispositivo usa Esporta e poi Importa.</p>')+'</div></div>')+
-   (function(){var CL=U.filter(isComb);return '<div class="stcell stwide"><button class="stb2" data-act="stgrp" aria-expanded="'+STG+'" aria-controls="stgr"><svg viewBox="0 0 24 24"><path d="M7 4h7a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H8a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM8 13v4a3 3 0 0 0 3 3h3a3 3 0 0 0 3-3v-4M10 4v4M13 4v4"/></svg><span>Sport da combattimento</span><i aria-hidden="true">'+(STG?'▴':'▾')+'</i></button>'+
-   '<div class="stal" id="stgr"'+(STG?'':' hidden')+'>'+(CL.length?'<ul class="stul">'+CL.sort(function(a,b){return (a.c+a.n).localeCompare(b.c+b.n)}).map(function(u){var B=u.tbat||{},t=u.test||{},sc=schedeOf(u.id).filter(function(x){return !x.sing&&!x.term})[0],lb=!t.d&&!B.atok?'test da inviare':!t.d?'in attesa dei test':!sc?'test del '+fdate(t.d)+' · scheda da fare':'scheda in corso';
-     return '<li><button data-act="tbopen" data-id="'+esc(u.id)+'"><b>'+esc(u.c+' '+u.n)+'</b><span class="ubd"><i class="ubdg">'+esc(lb)+'</i>'+(u.gara?' <small>'+esc(u.gara)+(u.garad?' · '+fdate(u.garad):'')+'</small>':'')+'</span></button></li>'}).join('')+'</ul>':'<p class="stemp">Nessun atleta con obiettivo di sport da combattimento: crealo con «Nuovo atleta» e scrivi la disciplina nel campo gara dell’anamnesi.</p>')+
-   '<div class="stcb"><button class="stall" data-act="add">+ Nuovo atleta (anamnesi → scheda test → scheda)</button><button class="stall" data-act="stdisp">📖 Dispensa «Sport da combattimento»</button></div></div></div>'})()+
-   '</div>'+(isPT()&&trCount()?'<button class="stall sttr" data-tr="open">🗑 Cestino · elementi ripristinabili per 30 giorni →</button>':'')+'</div>';
-  var q=document.getElementById('stq');if(q)q.addEventListener('input',function(e){STQ=e.target.value;stList()});
-  stList();cloudBar();
-}
-function stList(){
-  var box=document.getElementById('stall');if(!box)return;var q=STQ.toLowerCase().trim();
-  var L=U.filter(function(u){return !q||(u.n+' '+u.c+' '+u.c+' '+u.n).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return (a.c+a.n).localeCompare(b.c+b.n)});
-  box.innerHTML=!U.length?'<p class="stemp">Nessun atleta ancora: usa «+ Nuovo cliente».</p>':!L.length?'<p class="stemp">Nessun atleta con questo nome.</p>':
-   '<ul class="stul">'+L.map(function(u){var b=badges(u);return '<li><button data-row="'+esc(u.id)+'"><b>'+esc(u.c+' '+u.n)+'</b>'+(b?'<span class="ubd">'+b+'</span>':'')+'</button></li>'}).join('')+'</ul>';
-}
 document.addEventListener('click',function(e){var d=e.target.closest('[data-act="stdisp"]');if(d){dispSel='comb';cur='disp';render();window.scrollTo(0,0);return}var a=e.target.closest('[data-act="stgrp"]');if(!a)return;STG=!STG;
   var p=document.getElementById('stgr');if(p){p.hidden=!STG;a.setAttribute('aria-expanded',String(STG));a.querySelector('i').textContent=STG?'▴':'▾'}});
-document.addEventListener('click',function(e){var a=e.target.closest('[data-act="statl"]');if(!a)return;STA=!STA;
-  var p=document.getElementById('stal');if(p){p.hidden=!STA;a.setAttribute('aria-expanded',String(STA));a.querySelector('i').textContent=STA?'▴':'▾';if(STA){var q=document.getElementById('stq');if(q)q.focus()}}});
-function renderUtenti(){
-  document.getElementById('main').innerHTML =
-   '<div class="top"><button class="newbtn" data-act="add">+ Nuovo Cliente</button>'+
-   '<div class="dd"><button class="ddb" data-act="elmenu" aria-haspopup="true" aria-expanded="false" aria-controls="elm">Elenco atleti <span aria-hidden="true">▾</span></button>'+
-   '<div class="ddm" id="elm" role="menu" hidden><button role="menuitem" data-act="elpdf">Stampa / Esporta PDF</button><button role="menuitem" data-act="elxl">Esporta Excel (.xlsx)</button><button role="menuitem" data-act="elcsv">Esporta CSV</button>'+
-   '<p class="hint">Tutti gli atleti con i dati anagrafici: nome, cognome, codice fiscale, data di nascita, telefono, email, città, certificato medico e stato. Contiene dati personali: conserva e invia il file con cura.</p></div></div>'+
-   (!isPT()?'':'<div class="dd"><button class="ddb" data-act="bkmenu" aria-haspopup="true" aria-expanded="false" aria-controls="bkm">Backup <span aria-hidden="true">▾</span></button>'+
-   '<div class="ddm" id="bkm" role="menu" hidden><button role="menuitem" data-act="exp">Esporta backup (JSON)</button><button role="menuitem" data-act="imp">Importa backup (JSON)</button><button role="menuitem" data-tr="open">🗑 Cestino</button>'+
-   (Cloud.user()?'<button role="menuitem" data-act="cloudup">Carica nel cloud i dati di questo dispositivo</button><button role="menuitem" data-act="logout">Esci ('+esc(Cloud.user().email||'')+')</button>'+
-   '<p class="hint" id="cloudst">'+esc(Cloud.status())+'</p><p class="hint">I dati sono salvati nel cloud (Firebase) e in una copia su questo dispositivo: li ritrovi entrando con la stessa email da PC e telefono. Il backup JSON resta una copia di sicurezza e contiene dati personali: conservalo con cura.</p>':
-   '<p class="hint">Stai lavorando senza cloud: i dati sono salvati solo in questo browser, su questo dispositivo. Per passarli a un altro usa Esporta e poi Importa. Il backup contiene dati personali: conservalo con cura.</p>')+'</div></div>')+'</div>'+
-   '<div id="cloudbar"></div>'+
-   '<div class="status" id="bkstat" role="status"></div><input type="file" id="impf" accept="application/json,.json" hidden>'+
-   '<div class="uh"><div><h2>Atleti</h2><p class="sub" id="ucount"></p></div><div class="uact">'+
-   '<button class="ab" id="bdel" data-act="del" aria-label="Elimina clienti"><span class="i">−</span><span class="t">Elimina</span></button></div></div>'+
-   '<div class="ufil" id="ufil" role="group" aria-label="Filtra per stato"></div>'+
-   '<input class="search" id="usearch" type="search" placeholder="Cerca per nome, obiettivo, sport, email…" value="'+esc(uq)+'">'+
-   '<div id="dbar"></div><div id="dues"></div><div id="ulist"></div>';
-  document.getElementById('usearch').addEventListener('input',function(e){uq=e.target.value;listUtenti()});
-  listUtenti();cloudBar();
-}
-var DLS={sch:'Scheda',inj:'Stop infortunio',cert:'Certificato',abb:'Abbonamento'};
-function badges(u){var s=ustat(u),h='';
-  dueSoon(u).forEach(function(x){h+='<i class="st scad" title="'+esc(x.t+' · '+fdate(x.d))+'">'+(x.left<0?(x.k==='inj'?'Verifica infortunio':x.k==='cert'?'Certificato scaduto':x.k==='abb'?'Abbonamento scaduto':'Scheda scaduta'):DLS[x.k]+' '+(x.left===0?'oggi':'tra '+x.left+' gg'))+'</i>'});
-  if(u.cert==='Scaduto'&&!u.certd)h+='<i class="st scad">Certificato scaduto</i>';if(s.ck)h+='<i class="st ck">Check-in</i>';if(s.att&&!s.scad&&!s.ck)h+='<i class="st att">Attivo</i>';return h}
 function hasDoc(u){return !!(u.frontId||u.backId||u.frontBlob||u.backBlob)}
-function listUtenti(){
-  var L = filtered(), n = Object.keys(sel).length;
-  if(!document.getElementById('ulist'))return;
-  var uc=document.getElementById('ucount');uc.textContent=uf!=='all'?FILT.filter(function(f){return f.id===uf})[0].t:'';uc.hidden=uf==='all';
-  document.getElementById('ufil').innerHTML = FILT.map(function(f){return '<button data-uf="'+f.id+'" aria-pressed="'+(uf===f.id)+'">'+f.t+'</button>'}).join('');
-  renderNav();
-  document.getElementById('dbar').innerHTML = dm ? '<div class="dbar"><span>Seleziona i clienti da eliminare ('+n+')</span><div><button data-act="cancel">Annulla</button><button class="danger" data-act="confirmdel"'+(n?'':' disabled')+'>Elimina</button></div></div>' : '';
-  document.getElementById('bdel').classList.toggle('danger', dm);
-  var h = L.length ? '<div class="uhead"><span>Nominativo</span><span>Età</span><span>Obiettivi</span><span>Livello</span><span>Telefono</span><span>Email</span></div>' : (U.length?'<div class="empty">Nessun atleta corrisponde a questo filtro.</div>':(Cloud.user()?'<div class="empty">Nessun cliente nel tuo archivio: usa «+ Nuovo Cliente» per iniziare.</div>'+
-     '<div class="info" style="margin-top:0">Se hai già inserito i clienti su un altro dispositivo, aprilo e accedi lì con la stessa email: l’app ti proporrà di caricarli nel cloud e poi compariranno anche qui. In alternativa importa un backup.'+(isPT()?'<div style="margin-top:10px"><button type="button" class="btn sm pri" data-act="imp">Importa backup</button></div>':'')+'</div>':
-     '<div class="empty">Nessun cliente su questo dispositivo: usa «+ Nuovo Cliente» per iniziare.</div>'+
-     '<div class="info" style="margin-top:0">I clienti restano nel browser in cui li hai inseriti e non passano da soli da un dispositivo all’altro (né tra due browser dello stesso telefono). Se li hai già inseriti sul PC: lì <b>Backup → Esporta backup (JSON)</b>, manda il file al telefono, poi qui <b>Backup → Importa backup</b>.'+(isPT()?'<div style="margin-top:10px"><button type="button" class="btn sm pri" data-act="imp">Importa backup</button></div>':'')+'</div>'));
-  h += L.map(function(u){
-    return '<div class="urow'+(sel[u.id]?' sel':'')+'" data-row="'+esc(u.id)+'">'+(dm?'<input type="checkbox"'+(sel[u.id]?' checked':'')+' aria-label="Seleziona">':'')+
-    '<div class="cells"><div class="unm"><b>'+esc(u.n+' '+u.c)+'</b>'+(hasDoc(u)?'<i class="dc">documento</i>':'')+'<div class="ubd">'+badges(u)+'</div></div>'+
-    '<span data-l="Età">'+(ageOf(u)!==''?ageOf(u)+' anni':'—')+'</span><span data-l="Obiettivi">'+esc(u.ob&&u.ob.length?u.ob.join(', '):'—')+'</span><span data-l="Livello">'+esc(u.liv?u.liv.split(' ')[0]:'—')+'</span><span data-l="Telefono">'+esc(u.t||'—')+'</span><span data-l="Email">'+esc(u.e||'—')+'</span></div></div>';
-  }).join('');
-  document.getElementById('ulist').innerHTML = h;
-  renderDues();
-}
 // Avviso in home: tutte le scadenze dei prossimi AVV giorni (e quelle già superate), dalla più vicina
 function renderDues(){
   var box=document.getElementById('dues');if(!box)return;if(typeof ntfCheck==='function')setTimeout(ntfCheck,800);
@@ -1973,7 +2046,7 @@ async function saveUser(){
 }
 function find(id){return U.filter(function(u){return String(u.id)===String(id)})[0]}
 function openUser(id){
-  var u=find(id); if(!u)return;
+  var u=find(id); if(!u)return;rcPush(id);
   var j=function(a){return a&&a.length?a.join(', '):''};
   var pm=[u.peso?fnum(u.peso)+' kg':'',u.alt?fnum(u.alt)+' cm':''].filter(Boolean).join(' · ');
   var rows=[['Età',ageOf(u)!==''?ageOf(u)+' anni':''],['Sesso',u.sx],['Livello',u.liv],['Peso e altezza',pm],['Ultimo peso segnato',(function(){var l=typeof bwLast==='function'?bwLast(u):null;return l?fnum(l.kg)+' kg il '+fdate(l.d)+(l.src==='at'?' (dall’atleta)':l.src==='gm'?' (Garmin)':''):''})()],['Obiettivi',j(u.ob)],['Gara / sport obiettivo',moAct(u).length>1?moAct(u).map(function(r,i){return (i+1)+'° '+moTxtRow(r)+(i?'':' (priorità)')}).join(' · '):u.gara],['Gruppi prioritari',j(u.mus)],['Infortuni',injText(u)],['Certificato medico',[u.cert,u.certd?'scade il '+fdate(u.certd):''].filter(Boolean).join(' · ')],['Split preferito',u.split],['Mesociclo',(function(){var b=prgNow(u);return b?PRGF[b.k].t+' (fino al '+fdate(b.a)+')':''})()],['Fase stagionale',(function(){var p=macFor(u);return p?macLbl(p)+' (fino al '+fdate(p.a)+')':macOn(u)?'macrociclo attivo, nessuna fase oggi':''})()],['Abbonamento',u.abb&&(u.abb.tipo||u.abb.scad)?[u.abb.tipo,u.abb.scad?'scade il '+fdate(u.abb.scad):''].filter(Boolean).join(' · '):''],['Prossimo check-in',u.ckp?fdate(u.ckp)+(u.ckpo?' alle '+u.ckpo:''):''],['Rivalutazione / test',u.rival?fdate(u.rival):''],['Garmin automatico',typeof gmPtTxt==='function'?gmPtTxt(u):''],['Prontezza',(function(){var r=typeof rtNow==='function'?rtNow(u):null;return r&&r.z?'indice '+r.s+' · '+RTZ[r.z].t+(r.e.d!==todayIso()?' (ieri)':''):''})()],['Telefono',u.t],['Email',u.e],['Ultimo check-in',u.ck?fdate(u.ck):'']];
@@ -7111,18 +7184,22 @@ function dispExHtml(ex,t){return '<section class="asec"><h3>'+esc(t)+' <small>'+
 function dispGen(D){return D.g||'Nel <b>generatore</b>, se nell’anamnesi il campo «Gare, competizioni o sport» contiene «'+(D.id==='hyrox'?'Hyrox':'judo')+'», c’è lo split <b>«'+esc(SPS[D.id])+'»</b>: sedute della dispensa, dosaggi e logica di lavoro della fase. La fase si calcola dalla <b>data della gara</b> (anamnesi) e si può cambiare a mano.'}
 function renderDisp(){
   if(DCB.indexOf(dispSel)>0){dispPart=dispSel;dispSel='comb'}
-  var TB=DISP.filter(function(d){return DCB.indexOf(d.id)<1}),D=DISP.filter(function(d){return d.id===dispSel})[0]||DISP[0],body;
-  if(D.id==='comb'){var PR=DCB.map(function(id){return DISP.filter(function(d){return d.id===id})[0]}).filter(Boolean),seen={},ex=[];
+  var D=DISP.filter(function(d){return d.id===dispSel})[0]||DISP[0],body;if(D.id!=='comb')DFOC='';
+  if(D.id==='comb'){var PR=DCB.filter(function(id){return !DFOC||DFP[DFOC].indexOf(id)>-1}).map(function(id){return DISP.filter(function(d){return d.id===id})[0]}).filter(Boolean),seen={},ex=[];
     PR.forEach(function(P){dispEx(P.id).forEach(function(e){if(!seen[e.n]){seen[e.n]=1;ex.push(e)}})});
-    body='<section class="asec"><h3>Sport da combattimento: dispensa unica</h3><p>Judo, Brazilian Jiu-Jitsu e grappling, lotta, sambo, MMA, pugilato, kickboxing, muay thai, karate e taekwondo in un’unica dispensa, divisa in '+PR.length+' parti. Quando il generatore prepara una scheda per un atleta di sport da combattimento usa tutte le parti insieme: le sedute vengono dalla parte dello split scelto, gli esercizi, i dosaggi e i circuiti 20/10 da tutta la dispensa (per gli sport di colpo restano fuori gli esercizi sul tatami e quelli con il judogi).</p>'+
+    body=DFOC?'<section class="asec"><h3>'+(DFOC==='judo'?'Judo':'Brazilian Jiu-Jitsu')+': le parti della dispensa «Sport da combattimento»</h3><p>'+(DFOC==='judo'?'Judo agonistico, stagione e programma di 12 settimane, metodo 20/10 e preparazione funzionale per livelli e bambini.':'Lavoro a terra per livelli e giovani, con leve e strangolamenti solo descritti e le regole di sicurezza.')+' Il repertorio comune a tutti gli sport da combattimento è in «Sport da combattimento · tutte le parti». Quando il generatore prepara una scheda usa comunque tutte le parti insieme.</p>'+
+     '<div class="ufil dpidx" role="group" aria-label="Parti">'+PR.map(function(P){return '<button type="button" data-dpart="'+P.id+'">'+esc(DCBT[P.id]||P.t)+'</button>'}).join('')+'<button type="button" data-dpart="dex">Esercizi ('+ex.length+')</button></div></section>'+
+     PR.map(function(P){return '<h2 class="dpart" id="dp_'+P.id+'">'+esc(DCBT[P.id]||P.t)+'</h2><section class="asec"><h3>'+esc(P.t)+'</h3><p class="status" style="margin-top:0">Fonte: '+esc(P.f)+'</p><p>'+esc(P.i)+'</p>'+(P.id==='comb'?'':'<div class="info" style="margin:12px 0 0">'+dispGen(P)+'</div>')+'</section>'+dispSecs(P)}).join('')+
+     '<div id="dp_dex">'+dispExHtml(ex,'Esercizi della dispensa in libreria')+'</div>':
+     '<section class="asec"><h3>Sport da combattimento: dispensa unica</h3><p>Judo, Brazilian Jiu-Jitsu e grappling, lotta, sambo, MMA, pugilato, kickboxing, muay thai, karate e taekwondo in un’unica dispensa, divisa in '+PR.length+' parti. Quando il generatore prepara una scheda per un atleta di sport da combattimento usa tutte le parti insieme: le sedute vengono dalla parte dello split scelto, gli esercizi, i dosaggi e i circuiti 20/10 da tutta la dispensa (per gli sport di colpo restano fuori gli esercizi sul tatami e quelli con il judogi).</p>'+
      '<div class="ufil dpidx" role="group" aria-label="Parti della dispensa">'+PR.map(function(P,i){return '<button type="button" data-dpart="'+P.id+'">'+(i+1)+' · '+esc(DCBT[P.id]||P.t)+'</button>'}).join('')+'<button type="button" data-dpart="dex">Esercizi ('+ex.length+')</button></div>'+
      '<div class="info" style="margin:12px 0 0">Nel <b>generatore</b> gli split «'+esc(SPS.comb)+'», «'+esc(SPS.judo)+'» e «'+esc(SPS.judo12)+'» fanno il programma settimana per settimana fino alla gara, con la fase calcolata dalla data della competizione; nell’<b>editor</b> ci sono i blocchi della dispensa (presa, tatami, HIIT judo, circuito 20/10); nella <b>Yanagi Academy</b> i blocchi della seduta per disciplina.</div></section>'+
      PR.map(function(P,i){return '<h2 class="dpart" id="dp_'+P.id+'">Parte '+(i+1)+' · '+esc(DCBT[P.id]||P.t)+'</h2><section class="asec"><h3>'+esc(P.t)+'</h3><p class="status" style="margin-top:0">Fonte: '+esc(P.f)+'</p><p>'+esc(P.i)+'</p>'+(P.id==='comb'?'':'<div class="info" style="margin:12px 0 0">'+dispGen(P)+'</div>')+'</section>'+dispSecs(P)}).join('')+
      '<div id="dp_dex">'+dispExHtml(ex,'Esercizi della dispensa in libreria (tutte le parti)')+'</div>'}
   else{var ex2=dispEx(D.id);body='<section class="asec"><h3>'+esc(D.t)+'</h3><p class="status" style="margin-top:0">Fonte: '+esc(D.f)+'</p><p>'+esc(D.i)+'</p><div class="info" style="margin:12px 0 0">'+dispGen(D)+'</div></section>'+dispSecs(D)+(D.noex?'':dispExHtml(ex2,'Esercizi della dispensa in libreria'))}
-  document.getElementById('main').innerHTML='<div class="kick">Preparazione specifica</div><h2 class="atitle">Dispense</h2>'+
-   '<div class="ufil" role="group" aria-label="Scegli la dispensa">'+TB.map(function(d){return '<button type="button" data-disp="'+d.id+'" aria-pressed="'+(d.id===D.id)+'">'+esc(SPNAME[d.id])+'</button>'}).join('')+'</div>'+body+
+  document.getElementById('main').innerHTML='<div class="kick">Preparazione specifica</div><h2 class="atitle">Dispense</h2>'+dispTabs()+'<div id="dtl"></div>'+body+
    '<p class="status">Sintesi delle dispense caricate dal Personal Trainer. Dosaggi e indicazioni vanno sempre adattati all’atleta.</p>';
+  dispTools();
   if(dispPart){var t=gid('dp_'+dispPart);dispPart='';if(t)setTimeout(function(){t.scrollIntoView({block:'start'})},0)}
 }
 document.addEventListener('click',function(e){if(cur!=='disp')return;var p=e.target.closest('[data-dpart]');if(p){var t=gid('dp_'+p.getAttribute('data-dpart'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -7133,7 +7210,7 @@ function glossHtml(){return '<dl class="gls">'+GLOSS.map(function(g){return '<di
 var libT=null,libP='',libQ='',libK='',libE='',libS='';
 function sportsOf(e){var o=[];if(e.spo)o.push(e.spo==='hyrox'?'Hyrox':e.spo==='corsa'?'Corsa':e.spo==='tri'?'Triathlon':e.spo==='master'?'Over 55':e.spo==='comb'?'Combattimento':'Judo');(DZX[e.n]||[]).forEach(function(z){var l=/^Judo/.test(z[0])?'Judo':z[0];if(o.indexOf(l)<0)o.push(l)});return o}
 function openLib(t){
-  libT=t;libQ='';libK='';libE='';libS='';
+  libT=t;libQ='';libK='';libE='';libS='';libM='';libV='';
   var curN='',label;
   if(t.wu){var WL=wuArr(t.wu);curN=t.i!=null&&WL[t.i]?(WL[t.i].n||''):'';
     label=(t.i!=null?'Sostituisci «'+esc(curN||'esercizio')+'» nel ':'Aggiungi al ')+(t.wu==='wu'?'riscaldamento':'defaticamento')+' (massimo 10 minuti in tutto)'}
@@ -7147,9 +7224,11 @@ function openLib(t){
    '<p class="status">'+label+'</p>'+
    '<input class="search" id="libq" type="search" placeholder="Cerca per nome, muscolo, pattern o attrezzo…" autocomplete="off">'+
    '<div class="lfr"><span class="kick">Pattern</span><div class="ufil" id="libf" role="group" aria-label="Filtra per pattern"></div></div>'+
-   '<div class="lfr"><span class="kick">Tipo</span><div class="ufil" id="libk" role="group" aria-label="Filtra per tipo"></div></div>'+
+   '<div class="lfr"><span class="kick">Qualità / tipo</span><div class="ufil" id="libk" role="group" aria-label="Filtra per qualità fisica o tipo"></div></div>'+
+   '<div class="lfr"><span class="kick">Muscolo</span><div class="ufil" id="libm" role="group" aria-label="Filtra per gruppo muscolare"></div></div>'+
    '<div class="lfr"><span class="kick">Attrezzo</span><div class="ufil" id="libe" role="group" aria-label="Filtra per attrezzatura"></div></div>'+
-   '<div class="lfr"><span class="kick">Sport</span><div class="ufil" id="libs" role="group" aria-label="Filtra per dispensa di sport"></div></div>'+
+   '<div class="lfr"><span class="kick">Disciplina</span><div class="ufil" id="libs" role="group" aria-label="Filtra per disciplina"></div></div>'+
+   '<div class="lfr"><span class="kick">Livello</span><div class="ufil" id="libv" role="group" aria-label="Filtra per livello"></div></div>'+
    '<div class="status" id="libst" role="status"></div><div id="libl"></div>'+
    '<div class="mrow"><button data-act="mclose">Chiudi</button></div>');
   document.querySelector('#modal .mbox').classList.add('xl');listLib();
@@ -7164,7 +7243,7 @@ function libWarn(e){var c=gctx;if(!c)return '';
   return ih.lvl?injTag(ih):c.bonus[e.n]>0?'<i class="dc">consigliato</i>':''}
 var LIBK=['Base','Complementare','Esplosivo','Core','Trasporto','Condizionamento','Speciale judo','Tatami (judo)','Speciale combattimento','Mobilità','Riscaldamento'];
 function libMatch(e,skip){var q=libQ.toLowerCase().trim();
-  return (skip==='p'||!libP||e.p===libP)&&(skip==='k'||!libK||exType(e)===libK)&&(skip==='e'||!libE||hasEq(e,libE))&&(skip==='s'||!libS||sportsOf(e).indexOf(libS)>-1)&&
+  return (skip==='p'||!libP||e.p===libP)&&(skip==='k'||!libK||exType(e)===libK)&&(skip==='e'||!libE||hasEq(e,libE))&&(skip==='s'||!libS||sportsOf(e).indexOf(libS)>-1)&&(skip==='m'||!libM||e.m===libM)&&(skip==='v'||!libV||String(e.lv)===libV)&&
    (!q||[e.n,e.p,SUBL[e.sub],e.m,e.mp,e.ms,exTypeL(e),eqText(e)].concat(sportsOf(e)).join(' ').toLowerCase().indexOf(q)>-1)}
 function libChips(id,attr,list,curV,names,skip,test){
   gid(id).innerHTML=[''].concat(list).map(function(v){var n=EXDB.filter(function(e){return libMatch(e,skip)&&(!v||test(e,v))}).length;
@@ -7175,6 +7254,8 @@ function listLib(){
   libChips('libk','data-lk',LIBK,libK,null,'k',function(e,v){return exType(e)===v});
   libChips('libe','data-le',Object.keys(EQN),libE,EQN,'e',function(e,v){return hasEq(e,v)});
   libChips('libs','data-ls',['Hyrox','Judo','Combattimento','Corsa','Triathlon','Over 55','Femminile'],libS,null,'s',function(e,v){return sportsOf(e).indexOf(v)>-1});
+  libChips('libm','data-lm',MUSCLES.concat(['Erettori spinali']),libM,null,'m',function(e,v){return e.m===v});
+  libChips('libv','data-lv',['1','2','3'],libV,{'1':'Principiante','2':'Intermedio','3':'Avanzato'},'v',function(e,v){return String(e.lv)===v});
   gid('libl').innerHTML=L.length?L.map(function(e){
     return '<div class="lit"><div class="lin"><b>'+esc(e.n)+' '+sportsOf(e).map(function(z){return '<i class="dc">'+z+'</i> '}).join('')+libWarn(e)+'</b><span class="lbd"><i class="pt">'+e.p+'</i>'+esc(cap1(SUBL[e.sub]))+' · '+esc(exType(e))+' · '+esc(eqText(e))+' · '+esc(e.mp)+' · livello '+['','base','intermedio','avanzato'][e.lv]+'</span></div>'+
      (gctx&&injHit(e,gctx).lvl==='avoid'?'<button type="button" class="btn sm" disabled title="Zona ferma per infortunio">Escluso</button>':'<button type="button" class="btn pri sm" data-act="libpick" data-n="'+esc(e.n)+'">'+(swap?'Sostituisci':'Aggiungi')+'</button>')+
@@ -7652,8 +7733,8 @@ function schedaHtml(u,sc){
 // ---- Eventi della libreria (generatore ed editor) e dell’uscita senza salvare ----
 document.addEventListener('input',function(e){if(e.target.id==='libq'){libQ=e.target.value;listLib()}});
 document.addEventListener('click',function(e){
-  var f=e.target.closest('[data-lp],[data-lk],[data-le],[data-ls]');
-  if(f&&gid('libl')){if(f.hasAttribute('data-lp'))libP=f.getAttribute('data-lp');else if(f.hasAttribute('data-lk'))libK=f.getAttribute('data-lk');else if(f.hasAttribute('data-ls'))libS=f.getAttribute('data-ls');else libE=f.getAttribute('data-le');listLib();return}
+  var f=e.target.closest('[data-lp],[data-lk],[data-le],[data-ls],[data-lm],[data-lv]');
+  if(f&&gid('libl')){if(f.hasAttribute('data-lp'))libP=f.getAttribute('data-lp');else if(f.hasAttribute('data-lk'))libK=f.getAttribute('data-lk');else if(f.hasAttribute('data-ls'))libS=f.getAttribute('data-ls');else if(f.hasAttribute('data-lm'))libM=f.getAttribute('data-lm');else if(f.hasAttribute('data-lv'))libV=f.getAttribute('data-lv');else libE=f.getAttribute('data-le');listLib();return}
   var a=e.target.closest('[data-act]');if(!a)return;var k=a.getAttribute('data-act');
   if(k==='libpick')libPick(a.getAttribute('data-n'));
   else if(k==='leaveok'){closeModal();var fn=leaveFn;leaveFn=null;gDirty=false;ED.dirty=false;YDIRTY=false;if(fn)fn()}
@@ -7917,7 +7998,7 @@ function edClone(sc){
   return days.length?days:[{t:'Seduta 1',es:[{}]}];
 }
 function edLoad(uid,sid){
-  var u=find(uid);ED.uid=u?u.id:null;ED.day=0;ED.wk=0;ED.dirty=false;ED.sg=null;gctx=u?profile(u):null;
+  var u=find(uid);if(u)rcPush(u.id);ED.uid=u?u.id:null;ED.day=0;ED.wk=0;ED.dirty=false;ED.sg=null;gctx=u?profile(u):null;
   var sc=u?((sid&&findS(sid))||schedeOf(u.id)[0]):null;if(sc&&String(sc.uid)!==String(ED.uid))sc=null;
   if(sc){ED.sid=sc.id;ED.sc={fem:sc.fem?Object.assign({},sc.fem):null,nome:sc.nome||'',data:sc.data||todayIso(),deload:sc.deload||'',dr:+sc.dr||0,cambio:sc.cambio||'',freq:+sc.freq||schedaDays(sc).length||1,split:sc.split||'',logica:sc.logica||sc.note||'',wu:sc.wu||'',cd:sc.cd||'',wuL:JSON.parse(JSON.stringify(sc.wuL||[])),cdL:JSON.parse(JSON.stringify(sc.cdL||[])),days:edClone(sc),luogo:sc.luogo||'',heq:(sc.heq||[]).slice(),car:JSON.parse(JSON.stringify(sc.car||[])),prev:sc.prev||'',rin:sc.rin||null,ss:sc.ss?JSON.parse(JSON.stringify(sc.ss)):null,dur:sc.dur||'',cdm:sc.cdm||'',cdc:sc.cdc?Object.assign({},sc.cdc):null,dim:sc.dim?Object.assign({},sc.dim):{on:!!(gctx&&gctx.ob.indexOf('Dimagrimento')>-1),pa:u.peso||'',po:(u.dimo||{}).po||'',rt:(u.dimo||{}).rt||'',dd:''}};if(gctx&&sc.luogo)gctx.home=homeOf(sc.luogo,sc.heq)}
   else{ED.sid=null;ED.sc=null}
@@ -7940,22 +8021,6 @@ function edBuild(){
   else if(PWE){o.pw=PWE;o.gara=s.gara||PWE.gara;o.cbw=s.cbw||{};o.cbs=s.cbs||[];if(s.cdi&&s.cdi.on)o.cdi=cdiNorm(s.cdi);else{delete PWE.cdi;PWE.wk.forEach(function(x){delete x.cd;delete x.cdn})}o.deload='';o.dr=0;o.cambio=o.gara;delete o.dim}
   if(s.prev){o.prev=s.prev;if(s.rin)o.rin=s.rin}return o;
 }
-async function edSave(asNew){
-  var o=edBuild();if(!o.days.length){st('edstat','Aggiungi almeno un esercizio (con il nome) prima di salvare.');return}
-  var bad=injBad(o.days,o.wuL.concat(o.cdL),gctx);if(bad.length){injBadModal(bad,asNew?'edinjfixc':'edinjfixs',asNew?'edinjsafec':'edinjsafes');return}
-  var old=ED.sid?findS(ED.sid):null;
-  if(asNew&&old&&o.nome===old.nome)o.nome+=' (copia)';
-  o.id=(!asNew&&old)?old.id:newId('s');
-  if(!asNew&&old&&old.atok){o.atok=old.atok;if(old.aoff)o.aoff=true}
-  if(old&&old.foc)o.foc=old.foc;
-  if(!asNew&&old&&old.term){o.term=true;o.fine=old.fine;if(old.fnt)o.fnt=old.fnt}
-  try{await Store.put('schede',o)}catch(e){st('edstat',saveErr());return}
-  var hu=find(ED.uid),hp=f38Patch(hu,o);if(hu&&o.pw&&ED.sc&&ED.sc.cdi&&JSON.stringify(cdiNorm(hu.cdi))!==JSON.stringify(cdiNorm(ED.sc.cdi)))hp.cdi=cdiNorm(ED.sc.cdi);if(hu&&Object.keys(hp).length){var nu=Object.assign({},hu,hp);Store.put('utenti',nu).then(function(){var j=U.indexOf(hu);if(j>-1)U[j]=nu}).catch(function(){})}
-  var k=SCH.findIndex(function(x){return String(x.id)===String(o.id)});if(k>-1)SCH[k]=o;else SCH.unshift(o);
-  var day=ED.day,wk0=ED.wk||0;edLoad(ED.uid,o.id);if(wk0&&ED.sc&&ED.sc.pw&&ED.sc.pw.wk[wk0]){ED.wk=wk0;ED.sc.days=edClone({days:ED.sc.pw.wk[wk0].days})}ED.day=Math.min(day,ED.sc.days.length-1);renderEd();renderNav();
-  st('edstat',(asNew?'Salvata come nuova scheda: «'+o.nome+'».':'Scheda salvata.')+(o.ss&&o.ss.cy?' Ora puoi preparare la scheda completa con «⚡ Prepara la scheda completa».':''));
-}
-function edMark(){ED.dirty=true;var e=gid('edstat');if(e){e.textContent='Modifiche non salvate.';e.classList.add('dirty')}}
 function edUsed(){var u={};ED.sc.days.forEach(function(d){d.es.forEach(function(x){if(x.n)u[x.n]=(u[x.n]||0)+1})});return u}
 function edRowFrom(e,c){var r=rowFrom(e,c);r.af={s:r.s,r:r.r,rpe:r.rpe,tg:r.tg,k:r.k,rec:r.rec};return r}
 // Esercizio scritto o scelto dall’elenco: completa pattern, muscolo, note e i parametri vuoti (o ancora quelli proposti in automatico)
@@ -7981,13 +8046,13 @@ function edRows(){
     '<input data-f="n" list="exlist" aria-label="Esercizio" placeholder="Scrivi o scegli un esercizio" value="'+v('n')+'"></div>'+
     '<select class="alt" data-alt aria-label="Varia esercizio con un’alternativa dalla libreria">'+altOpts(x.n,names,x.p,x.m)+'</select><span class="inw">'+(x.n?injTagN(x.n,gctx):'')+'</span></div>'+
     xf('a-s','Serie','<input data-f="s" class="num" type="number" min="0" inputmode="numeric" value="'+v('s')+'">')+
-    xf('a-r','Reps','<input data-f="r" placeholder="8-10" value="'+v('r')+'">')+
+    xf('a-r','Reps o tempo','<input data-f="r" placeholder="8-10 o 30 s" value="'+v('r')+'">')+
     xf('a-rpe','RPE','<input data-f="rpe" class="num" placeholder="8" value="'+v('rpe')+'">')+
     xf('a-rec','Rec. (s)','<input data-f="rec" class="num" type="number" min="0" step="15" inputmode="numeric" value="'+v('rec')+'">')+
     xf('a-tg','Carico target (%1RM / RIR)','<input data-f="tg" placeholder="75% 1RM · RIR 2" value="'+v('tg')+'">')+
     xf('a-p','Pattern','<select data-f="p">'+o(PATS,x.p)+'</select>')+
     xf('a-m','Muscolo','<select data-f="m">'+o(MUSCLES,x.m)+'</select>')+
-    xf('a-nt','Note esecutive (postura e respirazione)','<textarea data-f="nt" rows="2" placeholder="Postura, respirazione, tempo…">'+v('nt')+'</textarea>')+
+    xf('a-nt','Note esecutive (postura e respirazione)','<textarea data-f="nt" rows="2" placeholder="Postura, respirazione, tempo…">'+v('nt')+'</textarea>')+flHint(x.n)+
     '<div class="a-act"><button type="button" class="xr" data-act="edup"'+(i?'':' disabled')+' aria-label="Sposta su" title="Sposta su">↑</button><button type="button" class="xr" data-act="eddown"'+(i<es.length-1?'':' disabled')+' aria-label="Sposta giù" title="Sposta giù">↓</button>'+
     '<button type="button" class="xr'+(ED.sg===i?' sgon':'')+'" data-act="edsg" aria-pressed="'+(ED.sg===i)+'" aria-label="Proponi il prossimo esercizio" title="Proponi il prossimo esercizio">✦</button><button type="button" class="xr" data-act="edswap" aria-label="Sostituisci dalla libreria" title="Sostituisci dalla libreria">⇄</button><button type="button" class="xr" data-act="edrm" aria-label="Rimuovi esercizio" title="Rimuovi esercizio">×</button></div></div>'+
     (ED.sg===i&&x.n?'<div class="sgr">'+sugHtml('ed',x.n,names)+'</div>':'')}).join('');
@@ -8007,8 +8072,9 @@ function edBody(){
   var u=find(ED.uid),L=schedeOf(ED.uid,1),s=ED.sc,ps=pqState(u.pq);
   var h='<section class="asec"><div class="edtop"><div><div class="kick">Atleta</div><h3 style="margin:0">'+esc(u.n+' '+u.c)+'</h3><span class="status">'+esc([u.liv,(u.ob||[]).join(', ')].filter(Boolean).join(' · ')||'Anamnesi da completare')+'</span>'+(injText(u)?'<span class="status" style="display:block"><b>Infortuni:</b> '+esc(injText(u))+'</span>':'')+'</div><span class="pqb '+ps+'">'+PQT[ps]+'</span><span class="sp"></span>'+
    (L.length?'<label class="fl">Scheda<select id="edsel">'+(ED.sid?'':'<option value="" selected>'+(s?'Nuova scheda (non salvata)':'—')+'</option>')+L.map(function(x,i){return '<option value="'+esc(x.id)+'"'+(String(x.id)===String(ED.sid)?' selected':'')+'>'+(x.sing?'📅 ':'')+esc(x.nome)+' · '+fdate(x.data)+(x===schedeOf(ED.uid)[0]?' (attuale)':'')+'</option>'}).join('')+'</select></label>':'')+
-   (s?'<button type="button" class="btn sm" data-act="edren">✏ Rinomina</button>':'')+'<button type="button" class="btn sm" data-act="ednew">+ Scheda vuota</button><button type="button" class="btn sm" data-act="ssnew" data-uid="'+esc(u.id)+'">📅 Seduta singola</button><button type="button" class="btn sm" data-act="cynew" data-uid="'+esc(u.id)+'">🗓 Ciclo di sedute</button><button type="button" class="btn sm blk" data-act="edgen">⚡ Generatore</button></div></section>';
+   (s?'<span class="asv" id="edasv" role="status" aria-live="polite"></span>':'')+(s?'<button type="button" class="btn sm" data-act="edren">Rinomina</button>':'')+(ED.sid?'<button type="button" class="btn sm" data-act="edver">Storico modifiche</button>':'')+'<button type="button" class="btn sm" data-act="ednew">+ Scheda vuota</button><button type="button" class="btn sm" data-act="ssnew" data-uid="'+esc(u.id)+'">Seduta singola</button><button type="button" class="btn sm" data-act="cynew" data-uid="'+esc(u.id)+'">Ciclo di sedute</button><button type="button" class="btn sm blk" data-act="edgen">Generatore</button></div></section>';
   if(!s)return h+'<div class="panel">'+esc(u.n)+' non ha ancora schede: creane una vuota qui oppure usa il generatore automatico.</div>';
+  h+=edGuide(u,s);
   var D=s.days[ED.day]||s.days[0];
   if(s.ss)h+=ssBanner({id:ED.sid,uid:ED.uid,ss:s.ss,data:s.data,days:s.days});
   h+='<details class="asec edset" data-ko="set"'+(ED.open.set?' open':'')+'><summary><b>Impostazioni della scheda</b><span class="status">'+esc(s.nome||'Senza nome')+' · inizio '+fdate(s.data)+' · '+s.freq+(s.freq==1?' seduta':' sedute')+' a settimana</span></summary><div class="fg" style="margin-top:14px">'+
@@ -8038,12 +8104,12 @@ function renderEd(){
   if(!ED.uid&&U.length===1)edLoad(U[0].id,null);
   if(ED.sc)ED.day=Math.max(0,Math.min(ED.day,ED.sc.days.length-1));
   var h='<div class="kick">Modulo 04 — Editor modulare interattivo</div><h2 class="atitle">Editor schede</h2>'+
-   '<p class="sub">Scegli l’atleta, passa da una seduta all’altra, modifica direttamente le celle (serie, reps, RPE, recupero…), aggiungi esercizi o interi blocchi e salva.</p>';
-  if(!U.length)h+='<div class="empty">Nessun atleta ancora: aggiungilo dalla Home con «+ Nuovo Cliente».</div>';
+   '<p class="sub">Scegli l’atleta, controlla l’impostazione guidata, poi modifica sedute ed esercizi. Le schede già salvate si salvano da sole a ogni modifica.</p>';
+  if(!U.length)h+='<div class="empty">Nessun atleta ancora: aggiungilo con «Nuovo cliente» dalla pagina Atleti.</div>';
   else h+=(U.length>6?'<input class="search" id="edq" type="search" placeholder="Cerca atleta…" value="'+esc(ED.q)+'">':'')+'<div class="achips" id="edchips" role="group" aria-label="Atleti"></div>'+
    (ED.uid?edBody():'<div class="panel">Seleziona un atleta qui sopra per aprire la sua scheda più recente.</div>');
   gid('main').innerHTML=h+'<datalist id="exlist">'+EXDB.map(function(e){return '<option value="'+esc(e.n)+'">'}).join('')+'</datalist>';
-  edChips();sgFit();if(ED.uid&&ED.sc){wuRender('wu');wuRender('cd');edInjUpd();durUpd();dimUpd()}
+  edChips();sgFit();if(ED.uid&&ED.sc){wuRender('wu');wuRender('cd');edInjUpd();durUpd();dimUpd();asInd(!ED.sid?(ED.dirty?'new':''):ED.dirty?'dirty':EAS.s==='error'?'error':'saved')}
 }
 // Blocchi pronti: gli esercizi sono scelti dal profilo dell’atleta con le stesse regole del generatore
 var BLK=[
@@ -14209,6 +14275,323 @@ FLD('tri',{t:'Triathlon',ic:'🏊',
    ['Libreria funzionale triathlon',function(){return flDispHtml('tri')}],
    ['Fonti consultate (triathlon classico)',function(){return flSrc([['Friel J. (2022), La bibbia dell’allenamento per il triathlon, Calzetti Mariucci','Libro','Struttura annuale, zone, settimane','https://www.libreriauniversitaria.it/bibbia-allenamento-triathlon-friel-joe/libro/9788860285713','Pratica consolidata'],['Etxebarria N., Mujika I., Pyne D. (2019), Training and Competition Readiness in Triathlon','Revisione open access','Periodizzazione, carico, recupero','https://pmc.ncbi.nlm.nih.gov/articles/PMC6571715/','Evidenza scientifica'],['Fitzgerald M., Warden D. (2018), 80/20 Triathlon','Libro','Distribuzione dell’intensità','https://www.hachettebookgroup.com/titles/matt-fitzgerald/8020-triathlon/9780738234687/','Pratica consolidata'],['Contin S., Tamburri R. (2021), La preparazione del Triathlon 70.3','Libro','Medio, brick e simulazioni','','Pratica consolidata'],['Wang Z. et al. (2023); Bosquet L. et al. (2007), tapering','Meta-analisi','Scarico pre-gara','https://pmc.ncbi.nlm.nih.gov/articles/PMC10171681/','Evidenza scientifica'],['Guevara S.A. et al. (2023/2024); Rhind J.-H. et al. (2022), infortuni nel triathlon','Revisioni sistematiche','Prevenzione','https://pmc.ncbi.nlm.nih.gov/articles/PMC10980869/','Evidenza scientifica'],['World Triathlon, Athlete Development Model; FITRI, linee guida e regolamento tecnico','Documenti federali','Sviluppo dell’atleta, regole, idoneità','https://triathlon.org/development','Regola ufficiale']])}])}
 })();
+
+// ==== Fase 72: navigazione senza doppioni, Pagina iniziale come cruscotto di lavoro, schermata Atleti con filtri,
+// editor guidato con salvataggio automatico e storico delle versioni, libreria con più filtri, dispense per disciplina ====
+var IC={
+  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  userp:'<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/></svg>',
+  doc:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M4 4.5h6a2 2 0 012 2V20a1.5 1.5 0 00-1.5-1.5H4zM20 4.5h-6a2 2 0 00-2 2V20a1.5 1.5 0 011.5-1.5H20z"/></svg>',
+  act:'<svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+  clip:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>',
+  gauge:'<svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0M12 18l4-6"/></svg>',
+  clockx:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>',
+  cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  bell:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20.5a2 2 0 004 0"/></svg>',
+  hist:'<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 103-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>',
+  db:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>',
+  down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+  sel:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  fist:'<svg viewBox="0 0 24 24"><path d="M7 4h7a3 3 0 013 3v3a3 3 0 01-3 3H8a2 2 0 01-2-2V5a1 1 0 011-1zM8 13v4a3 3 0 003 3h3a3 3 0 003-3v-4M10 4v4M13 4v4"/></svg>'
+};
+function ico(n){return IC[n]||''}
+var CHV='<span class="chev" aria-hidden="true">›</span>';
+// ---- atleti aperti di recente (su questo dispositivo) ----
+function rcGet(){try{var a=JSON.parse(localStorage.getItem('spk_recent')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function rcPush(id){if(id==null||id==='')return;var a=rcGet().filter(function(x){return String(x)!==String(id)});a.unshift(String(id));try{localStorage.setItem('spk_recent',JSON.stringify(a.slice(0,10)))}catch(e){}}
+// ---- disciplina, anamnesi, valutazione, ultima scheda, ultimo aggiornamento ----
+var DSC=[['judo','Judo'],['bjj','BJJ'],['comb','Altri sport da combattimento'],['corsa','Corsa'],['hyrox','HYROX'],['tri','Triathlon'],['m55','Over 55'],['none','Nessuna disciplina']];
+var DSCN={};DSC.forEach(function(x){DSCN[x[0]]=x[1]});
+function discOf(u){var k='';try{k=typeof flDisc==='function'?flDisc(u):''}catch(e){}
+  if(k==='judo'){var g=String(u.gara||'')+' '+(u.sp||[]).join(' ')+' '+(typeof moAct==='function'?moAct(u).map(function(r){return r.g||''}).join(' '):'');if(!/judo/i.test(g))k='comb'}
+  if(!k&&typeof isMaster==='function'&&isMaster(u))k='m55';return k||'none'}
+function anamMiss(u){var m=[];if(!u.d&&(u.eta===''||u.eta==null))m.push('età');if(!u.sx)m.push('sesso');if(!u.peso)m.push('peso');if(!u.alt)m.push('altezza');if(!u.liv)m.push('livello');
+  if(!(u.ob&&u.ob.length)&&!(typeof moAct==='function'&&moAct(u).length))m.push('obiettivi');if(pqState(u.pq)==='na')m.push('PAR-Q');return m}
+function valOf(u){var t=u.test&&u.test.d,r=typeof rivDate==='function'?rivDate(u):null;
+  if(!t)return {k:'todo',left:-1e4,t:'Test iniziali da fare'};
+  if(!r)return {k:'ok',left:1e4,t:'Test del '+fdate(t)};
+  var l=-ago(r.d);return {k:l<0?'late':l<=AVV?'soon':'ok',left:l,d:r.d,t:l<0?'Valutazione scaduta da '+(-l)+(l===-1?' giorno':' giorni'):l===0?'Valutazione oggi':l<=AVV?'Valutazione tra '+l+(l===1?' giorno':' giorni'):'Valutazione il '+fdate(r.d)}}
+function lastSch(u){return schedeOf(u.id)[0]||null}
+function schActive(s){if(!s||s.term||s.sing||!s.data||isNaN(Date.parse(s.data)))return false;var end=s.cambio||addDays(s.data,42);return s.data<=todayIso()&&end>=todayIso()||s.data>todayIso()}
+function noRecent(u){var s=lastSch(u);return !s||!schActive(s)}
+function updOf(u){var m=+u.upd||0;schedeOf(u.id,1).forEach(function(s){if(+s.ts>m)m=+s.ts});[u.test&&u.test.d,u.ck].forEach(function(d){var t=d?Date.parse(d):0;if(t>m)m=t});return m}
+// ---- barra laterale e barra in basso: una sola voce «Atleti», funzioni rare (dati e backup, cestino) discrete in fondo ----
+function renderNav(){
+  var items=[{id:'start',t:'Inizio',f:'Pagina iniziale',i:I.home},{id:'home',t:'Atleti',f:'Atleti',i:I.users},{id:'crm',t:'Cruscotto',f:'Cruscotto atleti',i:I.crm},{id:'schede',t:'Schede',f:'Schede allenamento',i:I.plan},{id:'nut',t:'Nutrizione',f:'Sezione nutrizionale',i:I.nut},{id:'ed',t:'Editor',f:'Editor schede',i:I.edit},{id:'disp',t:'Dispense',f:'Dispense',i:I.book}];
+  var on=function(id){return id===cur||((cur==='anam'||cur==='test'||cur==='tbat')&&id==='home')||(cur==='gen'&&id==='schede')};
+  document.getElementById('tabbar').innerHTML=items.map(function(x){return '<button class="tab" data-go="'+x.id+'"'+(on(x.id)?' aria-current="true"':'')+'>'+x.i+'<span>'+x.t+'</span></button>'}).join('');
+  var sItems=items.slice(0,2).concat([{id:'yan',f:'Yanagi Academy',i:typeof YLOGO==='string'&&YLOGO?'<img class="sylg" src="'+YLOGO+'" alt="">':I.yan}],items.slice(2));
+  var pt=typeof isPT!=='function'||isPT();
+  document.getElementById('side').innerHTML='<div class="sbrand">'+BRAND+'</div>'+sItems.map(function(x){return '<button data-go="'+x.id+'"'+(on(x.id)?' aria-current="true"':'')+'>'+x.i+'<span>'+x.f+'</span></button>'}).join('')+
+   (pt?'<div class="sfoot"><button type="button" data-act="datam" title="Esporta o importa il backup, stato del cloud, esci">'+IC.db+'<span>Dati e backup</span></button>'+
+   (typeof trCount==='function'?'<button type="button" data-tr="open" title="Elementi eliminati, ripristinabili per 30 giorni">'+I.trash+'<span>Cestino</span></button>':'')+'</div>':'');
+}
+// finestra «Dati e backup» (prima nei menu a tendina della Pagina iniziale e della pagina Atleti)
+function bkAge(){var t=0;try{t=+localStorage.getItem('spk_bkts')||0}catch(e){}return t}
+function dataModal(){if(!isPT())return;var t=bkAge(),cu=window.Cloud&&Cloud.user();
+  modal('<h3>Dati e backup</h3><p class="status" style="margin:0">'+(cu?esc(Cloud.status()):'Stai lavorando senza cloud: i dati sono salvati solo in questo browser. Per passarli a un altro dispositivo usa Esporta e poi Importa.')+'</p>'+
+   '<p class="status" style="margin:0">Ultimo backup scaricato da questo dispositivo: <b>'+(t?new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):'mai')+'</b>.</p>'+
+   '<div class="qa"><button type="button" class="b" data-act="exp">Esporta backup (JSON)</button><button type="button" class="b" data-act="imp">Importa backup (JSON)</button>'+
+   (cu?'<button type="button" class="b" data-act="cloudup">Carica nel cloud i dati di questo dispositivo</button>':'')+
+   '<button type="button" class="b quiet" data-tr="open">'+I.trash.replace('<svg','<svg class="ico"')+' Cestino · elementi ripristinabili per 30 giorni</button>'+
+   (cu?'<button type="button" class="b quiet" data-act="logout">Esci ('+esc(cu.email||'')+')</button>':'')+'</div>'+
+   '<p class="status" style="margin:0">Il backup contiene dati personali e sanitari: conservalo con cura.</p><div class="mrow"><button data-act="mclose">Chiudi</button></div>')}
+function impInput(){if(!document.getElementById('impf')){var f=document.createElement('input');f.type='file';f.id='impf';f.accept='application/json,.json';f.hidden=true;document.body.appendChild(f)}}
+// ---- Pagina iniziale: cruscotto di lavoro ----
+function greet(){var h=new Date().getHours();return h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera'}
+function longDate(){var s=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1)}
+function dashData(){
+  var act=0,val=0,nos=0,anam=0,sch=0,ids={};
+  U.forEach(function(u){ids[String(u.id)]=1;if(ustat(u).att)act++;var v=valOf(u);if(v.k!=='ok')val++;if(noRecent(u))nos++;if(anamMiss(u).length)anam++});
+  SCH.forEach(function(s){if(ids[String(s.uid)]&&schActive(s))sch++});
+  return {act:act,sch:sch,val:val,nos:nos,anam:anam}}
+function renderStart(){
+  impInput();var D=dashData();
+  var kpi=function(f,ic,l,n,sub,w){return '<button type="button" class="kpi'+(w&&n?' warn':'')+'" data-kf="'+f+'"><span class="kl">'+ico(ic)+l+CHV+'</span><b>'+n+'</b><small>'+sub+'</small></button>'};
+  document.getElementById('main').innerHTML='<div class="dsh">'+
+   '<div class="dhd"><div><h2>'+greet()+'</h2><p class="sub">'+esc(longDate())+'</p></div>'+
+   '<div class="gsr" role="search"><label class="sr-only" for="gq">Cerca un atleta</label><span class="gsi" aria-hidden="true">'+IC.search+'</span><input id="gq" type="search" placeholder="Cerca un atleta per nome, obiettivo o sport…" autocomplete="off" aria-controls="gsl" aria-expanded="false"><div class="gsl" id="gsl" hidden></div></div></div>'+
+   '<div id="cloudbar"></div><div class="status" id="bkstat" role="status"></div>'+
+   '<section class="kpis" aria-label="Riepilogo">'+kpi('att','act','Atleti attivi',D.act,'con la scheda in corso')+kpi('sch','clip','Schede attive',D.sch,'in corso o in partenza')+
+   kpi('val','gauge','Valutazioni da aggiornare',D.val,'scadute, entro '+AVV+' giorni o mai fatte',1)+kpi('nos','clockx','Senza scheda recente',D.nos,'nessuna scheda o scheda scaduta',1)+'</section>'+
+   '<div class="dgrid">'+dqActions()+dResume()+dDues()+dAlerts(D)+dComb()+'</div></div>';
+  var q=gid('gq');q.addEventListener('input',gsList);q.addEventListener('keydown',gsKey);q.addEventListener('focus',gsList);
+  cloudBar();if(typeof ntfCheck==='function')setTimeout(ntfCheck,800);if(window.Cloud&&Cloud.user()&&typeof FBT!=='undefined'&&Date.now()-FBT>120000&&typeof fbScan==='function')setTimeout(fbScan,0);
+}
+function dqActions(){return '<section class="dcard"><h3>'+IC.act.replace('M3 12h4l3-8 4 16 3-8h4','M13 3L5 14h6l-1 7 8-11h-6z')+'Azioni rapide</h3><div class="qa">'+
+  '<button type="button" class="qb pri" data-act="add"><span class="qi">'+IC.userp+'</span><span><b>Nuovo cliente</b><small>Apri l’anamnesi di un nuovo atleta</small></span>'+CHV.replace('chev','chev" style="color:#fff')+'</button>'+
+  '<button type="button" class="qb" data-act="dnew"><span class="qi">'+IC.doc+'</span><span><b>Nuova scheda</b><small>Scegli l’atleta e apri il generatore</small></span>'+CHV+'</button>'+
+  '<button type="button" class="qb" data-act="dfind"><span class="qi">'+IC.search+'</span><span><b>Cerca atleta</b><small>Scrivi il nome nella ricerca in alto</small></span></button>'+
+  '<button type="button" class="qb" data-go="disp"><span class="qi">'+IC.book+'</span><span><b>Apri dispense</b><small>Judo, BJJ, corsa, HYROX, triathlon e le altre</small></span>'+CHV+'</button></div></section>'}
+function dResume(){
+  var R=rcGet().map(find).filter(Boolean).slice(0,4);
+  var ok=function(s){return s&&find(s.uid)&&!(s.uid==='__tpl'||s.uid==='__del')};
+  var last=SCH.filter(ok).sort(function(a,b){return (+b.ts||0)-(+a.ts||0)})[0];
+  var h='<section class="dcard"><h3>'+IC.hist+'Riprendi da dove eri</h3>';
+  if(!R.length&&!last)return h+'<p class="dempty">Qui compariranno gli ultimi atleti aperti e l’ultima scheda modificata.</p></section>';
+  if(last){var lu=find(last.uid);h+='<ul class="dl"><li><button type="button" class="dr" data-act="edopen" data-id="'+esc(last.id)+'"><span><small>Ultima scheda modificata'+(last.ts?' · '+esc(tsTxt(last.ts)):'')+'</small><b>'+esc(last.nome||'Scheda')+'</b><small>'+esc(lu.n+' '+lu.c)+'</small></span><span class="pill vi">Apri nell’editor</span>'+CHV+'</button></li></ul>'}
+  if(R.length)h+='<ul class="dl" aria-label="Atleti aperti di recente">'+R.map(function(u){var s=lastSch(u);return '<li><button type="button" class="dr" data-row="'+esc(u.id)+'"><span><b>'+esc(u.n+' '+u.c)+'</b><small>'+esc([DSCN[discOf(u)]!=='Nessuna disciplina'?DSCN[discOf(u)]:'',(u.ob||[]).join(', ')].filter(Boolean).join(' · ')||'Obiettivi da indicare')+(s?' · '+esc(s.nome||'scheda'):'')+'</small></span>'+CHV+'</button></li>'}).join('')+'</ul>';
+  return h+'</section>'}
+function tsTxt(t){var d=new Date(+t),td=new Date();var hm=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});if(d.toDateString()===td.toDateString())return 'oggi alle '+hm;var y=new Date(td);y.setDate(td.getDate()-1);if(d.toDateString()===y.toDateString())return 'ieri alle '+hm;return d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})+' alle '+hm}
+function dDues(){
+  var L=[];U.forEach(function(u){deadlines(u).forEach(function(x){if(x.left<=30)L.push({u:u,x:x})})});
+  L.sort(function(a,b){return a.x.left-b.x.left});var n=L.length;L=L.slice(0,6);
+  var h='<section class="dcard"><h3>'+IC.cal+'Prossime scadenze e valutazioni</h3>';
+  if(!L.length)return h+'<p class="dempty">Nessuna scadenza nei prossimi 30 giorni.</p><div class="dfoot"><button type="button" class="b sm ghost" data-go="crm">Scadenzario completo'+CHV+'</button></div></section>';
+  h+='<ul class="dl">'+L.map(function(r){var x=r.x,c=x.left<0?'rd':x.left<=3?'am':'';
+    return '<li><button type="button" class="dr" data-row="'+esc(r.u.id)+'"><span><b>'+esc(r.u.n+' '+r.u.c)+'</b><small>'+esc(x.t)+'</small></span><i class="pill '+c+'">'+(x.left<0?'scaduta':x.left===0?'oggi':x.left===1?'domani':'tra '+x.left+' gg')+'</i>'+CHV+'</button>'+
+     (x.k==='sch'&&x.sid?'<div class="drx"><button type="button" class="b sm" data-act="scrin" data-id="'+esc(x.sid)+'">Rinnova la scheda</button></div>':'')+'</li>'}).join('')+'</ul>';
+  return h+'<div class="dfoot"><button type="button" class="b sm ghost" data-go="crm">'+(n>6?'Altre '+(n-6)+' nello scadenzario':'Scadenzario completo')+CHV+'</button></div></section>'}
+function dAlerts(D){
+  var A=[],pt=isPT(),t=bkAge(),cu=window.Cloud&&Cloud.user(),days=t?Math.floor((Date.now()-t)/864e5):null;
+  var F=typeof fbDue==='function'?fbDue():[];
+  if(F.length)A.push({c:'rd',t:'Fastidi segnalati dagli atleti',d:F.slice(0,3).map(function(r){return r.u.n+' '+r.u.c+' · '+(typeof fbLbl==='function'?fbLbl(r.x):'')+' '+r.x.i+'/10'}).join(' · ')+(F.length>3?' e altri '+(F.length-3):''),b:'<button type="button" class="b sm" data-act="fbopen" data-id="'+esc(F[0].s.id)+'">Apri'+CHV+'</button>'});
+  var due=0;U.forEach(function(u){dueSoon(u).forEach(function(x){if(x.k==='sch')due++})});
+  if(due)A.push({c:'am',t:due===1?'1 scheda in scadenza':due+' schede in scadenza',d:'Cambio scheda entro '+AVV+' giorni o già superato.',b:'<button type="button" class="b sm" data-kf="scad">Vedi'+CHV+'</button>'});
+  if(D.anam)A.push({c:'am',t:D.anam===1?'1 anamnesi incompleta':D.anam+' anamnesi incomplete',d:'Mancano dati come età, peso, livello, obiettivi o PAR-Q: servono al generatore.',b:'<button type="button" class="b sm" data-kf="anam">Vedi'+CHV+'</button>'});
+  if(pt&&U.length&&(!cu&&(days==null||days>=14)||cu&&(days==null||days>=60)))A.push({c:cu?'':'rd',t:days==null?'Nessun backup scaricato da questo dispositivo':'Backup di '+days+' giorni fa',d:cu?'I dati sono nel cloud; una copia ogni tanto resta utile.':'Senza cloud i dati sono solo in questo browser: scarica una copia.',b:'<button type="button" class="b sm" data-act="exp">Scarica backup</button>'});
+  return '<section class="dcard"><h3>'+IC.bell+'Avvisi</h3>'+(A.length?'<ul class="avl">'+A.map(function(a){return '<li class="'+a.c+'"><span><b>'+esc(a.t)+'</b>'+esc(a.d)+'</span>'+a.b+'</li>'}).join('')+'</ul>':'<p class="dempty">Tutto in ordine: nessun avviso.</p>')+'</section>'}
+function dComb(){if(typeof isComb!=='function')return '';var CL=U.filter(isComb);if(!CL.length)return '';
+  CL.sort(function(a,b){return (a.c+a.n).localeCompare(b.c+b.n)});
+  return '<section class="dcard"><h3>'+IC.fist+'Sport da combattimento</h3><p class="dsub">Anamnesi → scheda test → scheda di preparazione atletica</p><ul class="dl">'+CL.slice(0,5).map(function(u){var B=u.tbat||{},t=u.test||{},sc=schedeOf(u.id).filter(function(x){return !x.sing&&!x.term})[0],lb=!t.d&&!B.atok?'test da inviare':!t.d?'in attesa dei test':!sc?'scheda da fare':'scheda in corso',c=!t.d&&!B.atok?'am':!sc?'am':'ok';
+    return '<li><button type="button" class="dr" data-act="tbopen" data-id="'+esc(u.id)+'"><span><b>'+esc(u.n+' '+u.c)+'</b><small>'+esc((u.gara||'')+(u.garad?' · '+fdate(u.garad):''))+'</small></span><i class="pill '+c+'">'+lb+'</i>'+CHV+'</button></li>'}).join('')+'</ul>'+
+   '<div class="dfoot">'+(CL.length>5?'<button type="button" class="b sm ghost" data-kf="dcomb">Tutti ('+CL.length+')'+CHV+'</button>':'')+'<button type="button" class="b sm ghost" data-act="stdisp">Dispensa'+CHV+'</button></div></section>'}
+// ricerca globale atleta
+var GSI=-1;
+function gsMatch(q){q=q.toLowerCase().trim();if(!q)return [];return U.filter(function(u){return [u.n,u.c,u.c+' '+u.n,u.n+' '+u.c,(u.ob||[]).join(' '),u.gara,(u.sp||[]).join(' '),DSCN[discOf(u)]].join(' ').toLowerCase().indexOf(q)>-1}).sort(function(a,b){return (a.c+a.n).localeCompare(b.c+b.n)})}
+function gsList(){var q=gid('gq'),b=gid('gsl');if(!q||!b)return;var v=q.value.trim(),L=gsMatch(v);GSI=-1;
+  if(!v){b.hidden=true;q.setAttribute('aria-expanded','false');return}
+  b.innerHTML=(L.length?L.slice(0,8).map(function(u,i){return '<button type="button" data-row="'+esc(u.id)+'" data-gi="'+i+'"><span><b>'+esc(u.n+' '+u.c)+'</b><small>'+esc([DSCN[discOf(u)]!=='Nessuna disciplina'?DSCN[discOf(u)]:'',(u.ob||[]).join(', ')].filter(Boolean).join(' · ')||'—')+'</small></span>'+CHV+'</button>'}).join(''):'<p>Nessun atleta trovato.</p>')+
+   '<button type="button" class="gmore" data-act="gsall">'+(L.length>8?'Tutti i '+L.length+' risultati':'Apri la pagina Atleti')+CHV+'</button>';
+  b.hidden=false;q.setAttribute('aria-expanded','true')}
+function gsKey(e){var b=gid('gsl');if(!b||b.hidden)return;var L=b.querySelectorAll('[data-gi]');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!L.length)return;GSI=(GSI+(e.key==='ArrowDown'?1:-1)+L.length)%L.length;[].forEach.call(L,function(x,i){x.classList.toggle('on',i===GSI)})}
+  else if(e.key==='Enter'){e.preventDefault();var t=L[GSI>-1?GSI:0];if(t)t.click();else gsAll()}
+  else if(e.key==='Escape'){b.hidden=true;e.target.setAttribute('aria-expanded','false')}}
+function gsAll(){var q=gid('gq');uq=q?q.value:'';uf='all';AF.dis='';AF.ob='';AF.ls='';cur='home';render();window.scrollTo(0,0)}
+document.addEventListener('click',function(e){var b=gid('gsl');if(b&&!b.hidden&&!e.target.closest('.gsr')){b.hidden=true}});
+// scelta dell’atleta per una nuova scheda
+function newSchPick(){if(!U.length){openAnam(null);return}
+  modal('<h3>Nuova scheda</h3><p class="status" style="margin:0">Scegli l’atleta: si apre il generatore con la sua anamnesi e i suoi test.</p>'+(U.length>6?'<input class="search" id="nsq" type="search" placeholder="Cerca atleta…" style="margin:0">':'')+'<ul class="dl" id="nsl"></ul><div class="mrow"><button data-act="mclose">Annulla</button></div>');
+  var f=function(){var q=(gid('nsq')||{value:''}).value.toLowerCase().trim();gid('nsl').innerHTML=U.filter(function(u){return !q||(u.n+' '+u.c).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return (a.c+a.n).localeCompare(b.c+b.n)}).map(function(u){var s=lastSch(u);return '<li><button type="button" class="dr" data-act="nsgo" data-id="'+esc(u.id)+'"><span><b>'+esc(u.n+' '+u.c)+'</b><small>'+(s?'Ultima scheda: '+esc(s.nome||'scheda')+' · '+fdate(s.data):'Nessuna scheda')+'</small></span>'+CHV+'</button></li>'}).join('')||'<li class="dempty">Nessun atleta trovato.</li>'};
+  f();var q=gid('nsq');if(q){q.addEventListener('input',f);q.focus()}}
+// ---- schermata Atleti: ricerca sempre visibile, filtri, ordinamento, card compatte ----
+var AF={dis:'',ob:'',ls:'',so:'nome'};
+var AST=[['all','Tutti'],['att','Attivi'],['scad','In scadenza'],['ck','Check-in da fare'],['val','Valutazione da fare'],['nos','Senza scheda recente'],['anam','Anamnesi incompleta'],['dcomb','Sport da combattimento']];
+var ALS=[['','Qualsiasi data'],['4','Ultime 4 settimane'],['12','Da 4 a 12 settimane'],['old','Oltre 12 settimane'],['none','Nessuna scheda']];
+var ASO=[['nome','Cognome A–Z'],['upd','Ultima modifica'],['val','Prossima valutazione']];
+function stOk(u,s){if(s==='all')return true;if(s==='val')return valOf(u).k!=='ok';if(s==='nos')return noRecent(u);if(s==='anam')return anamMiss(u).length>0;if(s==='dcomb')return isComb(u);var x=ustat(u);return !!x[s]}
+function lsOk(u,v){if(!v)return true;var s=lastSch(u);if(v==='none')return !s;if(!s||!s.data)return false;var w=ago(s.data)/7;return v==='4'?w<=4:v==='12'?w>4&&w<=12:w>12}
+function filtered(){
+  var q=uq.toLowerCase().trim(),L=U.filter(function(u){return (!q||[u.n,u.c,u.cf,u.t,u.e,u.ci,(u.ob||[]).join(' '),u.gara,(u.sp||[]).join(' '),DSCN[discOf(u)]].join(' ').toLowerCase().indexOf(q)>-1)&&stOk(u,uf||'all')&&(!AF.dis||discOf(u)===AF.dis)&&(!AF.ob||(u.ob||[]).indexOf(AF.ob)>-1)&&lsOk(u,AF.ls)});
+  var nm=function(a,b){return (a.c+a.n).localeCompare(b.c+b.n)};
+  if(AF.so==='upd')return L.sort(function(a,b){return updOf(b)-updOf(a)||nm(a,b)});
+  if(AF.so==='val')return L.sort(function(a,b){return valOf(a).left-valOf(b).left||nm(a,b)});
+  return L.sort(nm)}
+function afActive(){return !!(uq.trim()||(uf&&uf!=='all')||AF.dis||AF.ob||AF.ls)}
+function aSel(id,l,opts,v){return '<label>'+l+'<select id="'+id+'"'+(v&&v!=='all'&&id!=='af_so'?' class="on"':'')+'>'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label>'}
+function renderUtenti(){
+  impInput();if(AST.every(function(x){return x[0]!==uf}))uf='all';
+  document.getElementById('main').innerHTML=
+   '<div class="ahd"><div><h2>Atleti</h2><p class="sub">Cerca, filtra e apri la scheda di ogni atleta.</p></div><div class="acts">'+
+   '<button type="button" class="b pri" data-act="add">'+IC.plus+'Nuovo cliente</button>'+
+   '<div class="dd"><button type="button" class="b" data-act="elmenu" aria-haspopup="true" aria-expanded="false" aria-controls="elm">Esporta elenco '+IC.down+'</button>'+
+   '<div class="ddm" id="elm" role="menu" hidden><button role="menuitem" data-act="elpdf">Stampa / Esporta PDF</button><button role="menuitem" data-act="elxl">Esporta Excel (.xlsx)</button><button role="menuitem" data-act="elcsv">Esporta CSV</button>'+
+   '<p class="hint">Tutti gli atleti con i dati anagrafici. Contiene dati personali: conserva e invia il file con cura.</p></div></div>'+
+   '<button type="button" class="b quiet" id="bdel" data-act="del" aria-pressed="'+dm+'">'+IC.sel+(dm?'Fine selezione':'Seleziona')+'</button></div></div>'+
+   '<div id="cloudbar"></div><div class="status" id="bkstat" role="status"></div>'+
+   '<div class="atool"><label class="sr-only" for="usearch">Cerca atleta</label><input class="search" id="usearch" type="search" placeholder="Cerca per nome, obiettivo, sport, email…" value="'+esc(uq)+'" autocomplete="off">'+
+   '<div class="afl">'+aSel('af_st','Stato',AST,uf||'all')+aSel('af_dis','Disciplina',[['','Tutte']].concat(DSC),AF.dis)+aSel('af_ob','Obiettivo',[['','Tutti']].concat(OBJ.map(function(o){return [o,o]})),AF.ob)+aSel('af_ls','Ultima scheda',ALS,AF.ls)+aSel('af_so','Ordina per',ASO,AF.so)+'</div>'+
+   '<div class="ares" id="ares"></div></div>'+
+   '<div id="dbar"></div><div id="ulist"></div>';
+  document.getElementById('usearch').addEventListener('input',function(e){uq=e.target.value;listUtenti()});
+  ['af_st','af_dis','af_ob','af_ls','af_so'].forEach(function(id){gid(id).addEventListener('change',function(e){var v=e.target.value;if(id==='af_st')uf=v;else AF[id.slice(3)]=v;e.target.classList.toggle('on',!!v&&v!=='all'&&id!=='af_so');listUtenti()})});
+  listUtenti();cloudBar();
+}
+var DLS={sch:'Scheda',inj:'Stop infortunio',cert:'Certificato',abb:'Abbonamento',riv:'Rivalutazione'};
+function badges(u){var s=ustat(u),h='';
+  dueSoon(u).forEach(function(x){h+='<i class="st scad" title="'+esc(x.t+' · '+fdate(x.d))+'">'+(x.left<0?(x.k==='inj'?'Verifica infortunio':x.k==='cert'?'Certificato scaduto':x.k==='abb'?'Abbonamento scaduto':x.k==='riv'?'Rivalutazione scaduta':'Scheda scaduta'):DLS[x.k]+' '+(x.left===0?'oggi':'tra '+x.left+' gg'))+'</i>'});
+  if(u.cert==='Scaduto'&&!u.certd)h+='<i class="st scad">Certificato scaduto</i>';if(s.ck)h+='<i class="st ck">Check-in</i>';if(s.att&&!s.scad&&!s.ck)h+='<i class="st att">Attivo</i>';return h}
+function aCard(u){
+  var d=discOf(u),s=lastSch(u),m=anamMiss(u),v=valOf(u),dl=dueSoon(u).filter(function(x){return x.k!=='riv'}),st=ustat(u);
+  var pl=[];
+  pl.push(m.length?'<i class="pill am" title="Mancano: '+esc(m.join(', '))+'">Anamnesi incompleta</i>':'<i class="pill ok">Anamnesi completa</i>');
+  pl.push('<i class="pill '+(v.k==='late'||v.k==='todo'?'rd':v.k==='soon'?'am':'')+'">'+esc(v.t)+'</i>');
+  dl.forEach(function(x){pl.push('<i class="pill '+(x.left<0?'rd':'am')+'" title="'+esc(x.t+' · '+fdate(x.d))+'">'+(x.left<0?(x.k==='inj'?'Verifica infortunio':x.k==='cert'?'Certificato scaduto':x.k==='abb'?'Abbonamento scaduto':'Scheda scaduta'):DLS[x.k]+' '+(x.left===0?'oggi':'tra '+x.left+' gg'))+'</i>')});
+  if(u.cert==='Scaduto'&&!u.certd)pl.push('<i class="pill rd">Certificato scaduto</i>');if(st.ck)pl.push('<i class="pill am">Check-in da fare</i>');
+  return '<article class="acard'+(sel[u.id]?' sel':'')+'" data-row="'+esc(u.id)+'"><div class="ah">'+(dm?'<input type="checkbox"'+(sel[u.id]?' checked':'')+' aria-label="Seleziona '+esc(u.n+' '+u.c)+'">':'')+'<b>'+esc(u.n+' '+u.c)+'</b>'+(st.att?'<i class="pill vi">Attivo</i>':'')+'</div>'+
+   '<div class="am2">'+(d!=='none'?'<i class="pill">'+esc(DSCN[d])+'</i>':'')+'<span>'+esc(u.ob&&u.ob.length?u.ob.join(', '):'Obiettivi da indicare')+(ageOf(u)!==''?' · '+ageOf(u)+' anni':'')+'</span></div>'+
+   '<div class="asch">'+(s?'<span>Ultima scheda:</span> '+esc(s.nome||'Scheda')+' <span>· dal '+fdate(s.data)+(s.term?' · terminata':'')+'</span>':'<span>Nessuna scheda</span>')+'</div>'+
+   '<div class="apl">'+pl.join('')+'</div>'+
+   (dm?'':'<div class="aft"><button type="button" class="b sm" data-row="'+esc(u.id)+'">Apri'+CHV+'</button></div>')+'</article>'}
+function listUtenti(){
+  if(!document.getElementById('ulist'))return;
+  var L=filtered(),n=Object.keys(sel).length;renderNav();
+  var bd=gid('bdel');if(bd){bd.setAttribute('aria-pressed',String(dm));bd.innerHTML=IC.sel+(dm?'Fine selezione':'Seleziona')}
+  document.getElementById('dbar').innerHTML=dm?'<div class="dbar"><span>Seleziona gli atleti da spostare nel Cestino ('+n+')</span><div><button data-act="cancel">Annulla</button><button class="danger" data-act="confirmdel"'+(n?'':' disabled')+'>Sposta nel Cestino</button></div></div>':'';
+  var ar=gid('ares');if(ar)ar.innerHTML=afActive()&&U.length&&L.length?'<span>'+(L.length===1?'1 atleta trovato':L.length+' atleti trovati')+'</span><button type="button" class="b sm ghost" data-act="afreset">Azzera filtri</button>':'';
+  var h;
+  if(!U.length)h=Cloud.user()?'<div class="aempty"><b>Nessun atleta nel tuo archivio</b><span>Usa «Nuovo cliente» per iniziare. Se li hai inseriti su un altro dispositivo, accedi lì con la stessa email: l’app ti proporrà di caricarli nel cloud. In alternativa importa un backup.</span><div class="dfoot"><button type="button" class="b pri" data-act="add">Nuovo cliente</button>'+(isPT()?'<button type="button" class="b" data-act="imp">Importa backup</button>':'')+'</div></div>':
+    '<div class="aempty"><b>Nessun atleta su questo dispositivo</b><span>I clienti restano nel browser in cui li hai inseriti. Se li hai già inseriti sul PC: lì «Dati e backup» → Esporta backup, poi qui Importa backup.</span><div class="dfoot"><button type="button" class="b pri" data-act="add">Nuovo cliente</button>'+(isPT()?'<button type="button" class="b" data-act="imp">Importa backup</button>':'')+'</div></div>';
+  else if(!L.length)h='<div class="aempty"><b>Nessun atleta corrisponde a ricerca e filtri</b><span>Prova a cambiare i filtri o a cercare un altro nome.</span><button type="button" class="b" data-act="afreset">Azzera filtri</button></div>';
+  else h='<div class="agrid">'+L.map(aCard).join('')+'</div>';
+  document.getElementById('ulist').innerHTML=h;
+}
+function afReset(){uq='';uf='all';AF.dis='';AF.ob='';AF.ls='';if(cur==='home')renderUtenti()}
+document.addEventListener('click',function(e){
+  var k=e.target.closest('[data-kf]');if(k){var f=k.getAttribute('data-kf');uq='';AF.dis='';AF.ob='';AF.ls='';uf=f==='sch'?'att':f;AF.so=f==='val'?'val':AF.so;cur='home';render();window.scrollTo(0,0);return}
+  var a=e.target.closest('[data-act]');if(!a)return;var c=a.getAttribute('data-act');
+  if(c==='afreset')afReset();
+  else if(c==='datam')dataModal();
+  else if(c==='dnew')newSchPick();
+  else if(c==='nsgo'){var id=a.getAttribute('data-id');closeModal();rcPush(id);guardGen(function(){goStep('gen',id)})}
+  else if(c==='dfind'){var q=gid('gq');if(q){q.focus();q.scrollIntoView({block:'center'})}}
+  else if(c==='gsall')gsAll();
+});
+// backup: data dell’ultimo export (per l’avviso «backup non recente»)
+if(typeof exportBackup==='function'){var _f72exp=exportBackup;exportBackup=async function(){var r=await _f72exp.apply(this,arguments);try{localStorage.setItem('spk_bkts',String(Date.now()))}catch(e){}if(cur==='start')try{renderStart()}catch(x){}return r}}
+// ultimo aggiornamento dell’atleta: ogni salvataggio dell’anagrafica lo aggiorna
+(function(){var p=Store.put;Store.put=function(n,o){if(n==='utenti'&&o&&typeof o==='object')o.upd=Date.now();return p.apply(this,arguments)}})();
+// ---- Editor: impostazione guidata ----
+function edGuide(u,s){var lim=[injText(u),pqState(u.pq)==='warn'?'PAR-Q: serve il parere del medico':'',isMaster(u)?'Over 55':''].filter(Boolean).join(' · ');
+  var ob=(typeof moAct==='function'&&moAct(u).length>1)?moAct(u).map(function(r){return r.g||r.o||''}).filter(Boolean).join(' · '):(u.ob||[]).join(', ');
+  var it=[['Obiettivo',ob,'anam'],['Livello',u.liv?u.liv.split(' ')[0]:'','anam'],['Giorni a settimana',s.freq?s.freq+(s.freq==1?' seduta':' sedute'):'','set'],['Durata della seduta',+s.dur?s.dur+' minuti':'','dur'],['Attrezzatura',(s.luogo||u.luogo)==='casa'?'A casa · '+((s.luogo?s.heq:u.heq)||[]).length+' attrezzi':'In palestra','set'],['Limitazioni note',lim||'Nessuna segnalata','anam']];
+  var miss=it.filter(function(x){return !x[1]}).length;
+  return '<section class="asec"><div class="edtop"><div><h3 style="margin:0">Impostazione guidata</h3><span class="status">'+(miss?miss+(miss===1?' punto da indicare':' punti da indicare')+': completali prima di scegliere gli esercizi.':'Profilo completo: gli esercizi proposti seguono questi dati.')+'</span></div></div>'+
+   '<div class="gdz">'+it.map(function(x){return '<button type="button" class="gst'+(x[1]?'':' miss')+'" data-act="edgo" data-k="'+x[2]+'"><span>'+x[0]+'</span><b>'+esc(x[1]||'Da indicare')+'</b></button>'}).join('')+'</div></section>'}
+function edGo(k){if(k==='anam'){var id=ED.uid;guardGen(function(){openAnam(id)});return}
+  var d=document.querySelector('details[data-ko="'+k+'"]');if(!d)return;d.open=true;ED.open[k]=true;d.scrollIntoView({behavior:'smooth',block:'start'});var f=d.querySelector(k==='dur'?'[data-sf="dur"]':'[data-sf="freq"]');if(f)setTimeout(function(){f.focus()},300)}
+// progressione e regressione dalla libreria funzionale (fase 71)
+var FLX=null;function flHint(n){if(!n||typeof FL!=='object')return '';if(!FLX){FLX={};Object.keys(FL).forEach(function(k){(FL[k].ex||[]).forEach(function(x){if(!FLX[ekey(x.n)])FLX[ekey(x.n)]=x})})}
+  var x=FLX[ekey(n)];if(!x||!(x.rg||x.pg))return '';return '<div class="xpr">'+(x.rg?'<span><b>Regressione:</b> '+esc(x.rg)+'</span>':'')+(x.pg?'<span><b>Progressione:</b> '+esc(x.pg)+'</span>':'')+'</div>'}
+// ---- Editor: salvataggio automatico e storico delle versioni ----
+var EAS={t:0,busy:false,s:''};
+function asInd(s,msg){EAS.s=s;var e=gid('edasv');if(!e)return;e.setAttribute('data-s',s);
+  e.innerHTML=s==='saved'?'✓ Salvato':s==='saving'?'Salvataggio in corso…':s==='error'?'Errore: <button type="button" data-act="edasretry">riprova</button>':s==='blocked'?'Non salvato: '+esc(msg||'controlla gli avvisi')+' <button type="button" data-act="edsave">Salva</button>':s==='cloud'?'Salvato sul dispositivo · cloud in attesa':s==='new'?'Nuova scheda: premi «Salva» la prima volta':s==='dirty'?'Modifiche da salvare…':''}
+function verSnap(s){var c=Object.assign({},s);delete c.ver;try{return JSON.stringify(c)}catch(e){return ''}}
+function verNext(old,quiet){var V=(old.ver||[]).slice(),sn=verSnap(old),last=V[0];
+  if(!sn||sn.length>200000||(last&&last.j===sn))return V;
+  if(quiet&&last&&Date.now()-(+last.at||0)<10*60e3)return V;
+  V.unshift({at:Date.now(),t:+old.ts||Date.now(),n:old.nome||'',j:sn});var tot=0;return V.filter(function(v,i){tot+=v.j.length;return i<8&&tot<=300000})}
+async function edPersist(asNew,quiet){
+  var o=edBuild();if(!o.days.length){if(!quiet)st('edstat','Aggiungi almeno un esercizio (con il nome) prima di salvare.');return {err:'empty'}}
+  var bad=injBad(o.days,o.wuL.concat(o.cdL),gctx);if(bad.length){if(!quiet)injBadModal(bad,asNew?'edinjfixc':'edinjfixs',asNew?'edinjsafec':'edinjsafes');return {err:'inj'}}
+  var old=ED.sid?findS(ED.sid):null;
+  if(asNew&&old&&o.nome===old.nome)o.nome+=' (copia)';
+  o.id=(!asNew&&old)?old.id:newId('s');
+  if(!asNew&&old&&old.atok){o.atok=old.atok;if(old.aoff)o.aoff=true}
+  if(old&&old.foc)o.foc=old.foc;
+  if(!asNew&&old&&old.term){o.term=true;o.fine=old.fine;if(old.fnt)o.fnt=old.fnt}
+  if(!asNew&&old)o.ver=verNext(old,quiet);
+  try{await Store.put('schede',o)}catch(e){if(!quiet)st('edstat',saveErr());return {err:'save'}}
+  var hu=find(ED.uid),hp=f38Patch(hu,o);if(hu&&o.pw&&ED.sc&&ED.sc.cdi&&JSON.stringify(cdiNorm(hu.cdi))!==JSON.stringify(cdiNorm(ED.sc.cdi)))hp.cdi=cdiNorm(ED.sc.cdi);if(hu&&Object.keys(hp).length){var nu=Object.assign({},hu,hp);Store.put('utenti',nu).then(function(){var j=U.indexOf(hu);if(j>-1)U[j]=nu}).catch(function(){})}
+  var k=SCH.findIndex(function(x){return String(x.id)===String(o.id)});if(k>-1)SCH[k]=o;else SCH.unshift(o);
+  return {o:o}}
+async function edSave(asNew){clearTimeout(EAS.t);
+  var r=await edPersist(asNew,false);if(r.err)return;var o=r.o;
+  var day=ED.day,wk0=ED.wk||0;edLoad(ED.uid,o.id);if(wk0&&ED.sc&&ED.sc.pw&&ED.sc.pw.wk[wk0]){ED.wk=wk0;ED.sc.days=edClone({days:ED.sc.pw.wk[wk0].days})}ED.day=Math.min(day,ED.sc.days.length-1);renderEd();renderNav();
+  st('edstat',(asNew?'Salvata come nuova scheda: «'+o.nome+'».':'Scheda salvata.')+(o.ss&&o.ss.cy?' Ora puoi preparare la scheda completa con «⚡ Prepara la scheda completa».':''));asInd('saved');
+}
+function edMark(){ED.dirty=true;ED.mk=(ED.mk||0)+1;var e=gid('edstat');if(e){e.textContent=ED.sid?'':'Modifiche non salvate.';e.classList.toggle('dirty',!ED.sid)}
+  if(!ED.sid){asInd('new');return}asInd('dirty');clearTimeout(EAS.t);EAS.t=setTimeout(edAutoSave,3000)}
+async function edAutoSave(){
+  if(cur!=='ed'||!ED.dirty||!ED.sid||!ED.sc)return;if(EAS.busy){clearTimeout(EAS.t);EAS.t=setTimeout(edAutoSave,1500);return}
+  var mk=ED.mk;EAS.busy=true;asInd('saving');var r;try{r=await edPersist(false,true)}catch(e){r={err:'save'}}EAS.busy=false;
+  if(r.err==='inj'){asInd('blocked','ci sono esercizi esclusi per infortunio');return}
+  if(r.err==='empty'){asInd('blocked','manca almeno un esercizio con il nome');return}
+  if(r.err){asInd('error');return}
+  if(ED.mk===mk){ED.dirty=false;var e=gid('edstat');if(e){e.textContent='';e.classList.remove('dirty')}}
+  setTimeout(function(){if(EAS.s!=='saving'&&EAS.s!=='dirty')asInd(window.Cloud&&Cloud.user()&&/^⚠/.test(Cloud.status())?'cloud':'saved')},window.Cloud&&Cloud.user()?1200:0);asInd('saved');
+  if(ED.dirty){clearTimeout(EAS.t);EAS.t=setTimeout(edAutoSave,3000)}}
+function verModal(){var sc=ED.sid?findS(ED.sid):null;if(!sc)return;var V=sc.ver||[];
+  modal('<h3>Storico modifiche</h3><p class="status" style="margin:0">'+esc(sc.nome||'Scheda')+'. Ogni salvataggio conserva la versione precedente (al massimo 8; con il salvataggio automatico una ogni 10 minuti). Ripristinando, la versione attuale resta nello storico.</p>'+
+   (V.length?'<ul class="vrl">'+V.map(function(v,i){var o={};try{o=JSON.parse(v.j)}catch(e){}var ds=(o.days||[]),ne=0;ds.forEach(function(d){ne+=(d.es||[]).filter(function(x){return x&&x.n}).length});
+     return '<li><span><b>'+esc(tsTxt(v.t||v.at))+'</b>'+esc((v.n||o.nome||'Scheda')+' · '+ds.length+(ds.length===1?' seduta':' sedute')+' · '+ne+(ne===1?' esercizio':' esercizi'))+'</span><button type="button" class="b sm" data-act="verres" data-i="'+i+'">Ripristina</button></li>'}).join('')+'</ul>':'<p class="dempty">Nessuna versione precedente: lo storico si riempie dal prossimo salvataggio.</p>')+
+   '<div class="mrow"><button data-act="mclose">Chiudi</button></div>')}
+async function verRestore(i){var sc=ED.sid?findS(ED.sid):null;if(!sc||!sc.ver||!sc.ver[i])return;var r;try{r=JSON.parse(sc.ver[i].j)}catch(e){return}
+  r.id=sc.id;r.uid=sc.uid;if(sc.atok){r.atok=sc.atok;if(sc.aoff)r.aoff=true;else delete r.aoff}else{delete r.atok;delete r.aoff}
+  r.ver=verNext(sc,false);r.ts=Date.now();
+  try{await Store.put('schede',r)}catch(e){st('edstat',saveErr());closeModal();return}
+  var k=SCH.findIndex(function(x){return String(x.id)===String(r.id)});if(k>-1)SCH[k]=r;closeModal();ED.dirty=false;clearTimeout(EAS.t);edLoad(ED.uid,r.id);renderEd();renderNav();
+  st('edstat','Versione del '+tsTxt(sc.ver[i].t||sc.ver[i].at)+' ripristinata. La versione di prima è nello storico.');asInd('saved')}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-act]');if(!a)return;var k=a.getAttribute('data-act');
+  if(k==='edgo')edGo(a.getAttribute('data-k'));
+  else if(k==='edver')verModal();
+  else if(k==='verres'){var i=+a.getAttribute('data-i');modal('<h3>Ripristinare questa versione?</h3><p>La scheda torna com’era in quel momento. La versione attuale resta nello storico, quindi puoi tornare indietro.</p><div class="mrow"><button data-act="edver">Annulla</button><button class="pri" data-act="verok" data-i="'+i+'">Ripristina</button></div>')}
+  else if(k==='verok')verRestore(+a.getAttribute('data-i'));
+  else if(k==='edasretry'){clearTimeout(EAS.t);ED.dirty=true;edAutoSave()}
+});
+// ---- Dispense: una sezione per disciplina, ricerca interna, indice cliccabile ----
+var DFOC='',DQ='';
+var DDS=[['judo','Judo','comb'],['bjj','Brazilian Jiu-Jitsu','comb'],['corsa','Corsa','corsa'],['hyrox','HYROX','hyrox'],['tri','Triathlon','tri']];
+var DFP={judo:['judo','judo12','j2010','jfun'],bjj:['bjj']};
+function dispTabs(){var oth=DISP.filter(function(d){return DCB.indexOf(d.id)<1&&['corsa','hyrox','tri'].indexOf(d.id)<0});
+  var onD=function(x){return x[2]==='comb'?dispSel==='comb'&&DFOC===x[0]:dispSel===x[2]};
+  return '<div class="dsb" role="group" aria-label="Dispense per disciplina">'+DDS.map(function(x){return '<button type="button" class="b" data-dsc="'+x[0]+'" aria-pressed="'+onD(x)+'">'+esc(x[1])+'</button>'}).join('')+'</div>'+
+   '<div class="dsb2"><span>Altre dispense:</span>'+oth.map(function(d){var p=d.id==='comb'?dispSel==='comb'&&!DFOC:dispSel===d.id;return '<button type="button" class="b sm'+(p?'':' quiet')+'" data-dsc="'+d.id+'" aria-pressed="'+p+'">'+esc(d.id==='comb'?'Sport da combattimento · tutte le parti':SPNAME[d.id]||d.t)+'</button>'}).join('')+'</div>'}
+document.addEventListener('click',function(e){if(cur!=='disp')return;var b=e.target.closest('[data-dsc]');if(!b)return;var k=b.getAttribute('data-dsc');
+  if(k==='judo'||k==='bjj'){dispSel='comb';DFOC=k}else{dispSel=k;DFOC=''}DQ='';renderDisp();window.scrollTo(0,0)});
+function dispTools(){var m=gid('main'),box=gid('dtl');if(!m||!box)return;var H=[].slice.call(m.querySelectorAll('h2.dpart, section.asec > h3'));
+  H.forEach(function(h,i){if(!h.id)h.id='dsx_'+i});
+  var fl=DFOC&&FL[DFOC]?DFOC:(['corsa','hyrox','tri'].indexOf(dispSel)>-1?dispSel:'');
+  box.innerHTML='<div class="dtool"><label class="sr-only" for="dq">Cerca nella dispensa</label><input class="search" id="dq" type="search" placeholder="Cerca nella dispensa (es. tapering, presa, soglia)…" value="'+esc(DQ)+'" autocomplete="off"><div class="dqn" id="dqn" role="status"></div></div>'+
+   '<details class="dix"'+(H.length<=14?' open':'')+'><summary>Indice · '+H.length+' sezioni</summary><ol>'+H.map(function(h){return '<li><a href="#'+h.id+'" data-dto="'+h.id+'">'+esc(h.textContent.replace(/\s+\d+$/,''))+'</a></li>'}).join('')+'</ol></details>'+
+   '<div class="dsb2"><span>Collegamenti rapidi:</span><button type="button" class="b sm" data-dto="__ex">Esercizi della dispensa'+CHV+'</button>'+(fl?'<button type="button" class="b sm" data-act="dflib" data-k="'+fl+'">Libreria funzionale: progressioni e regressioni'+CHV+'</button>':'')+'</div>';
+  gid('dq').addEventListener('input',function(e){DQ=e.target.value;dispFilter()});if(DQ)dispFilter()}
+function dispFilter(){var q=DQ.toLowerCase().trim(),m=gid('main'),S=[].slice.call(m.querySelectorAll('section.asec')),n=0,dl=[].slice.call(m.querySelectorAll('details.lg'));
+  S.forEach(function(s){if(s.querySelector('#dq'))return;var hit=!q||s.textContent.toLowerCase().indexOf(q)>-1;s.classList.toggle('dqhide',!hit);if(hit&&q)n++});
+  dl.forEach(function(d){var hit=!q||d.textContent.toLowerCase().indexOf(q)>-1;d.classList.toggle('dqhide',!hit);if(q&&hit)d.open=!!q&&d.querySelector('summary').textContent.toLowerCase().indexOf(q)<0})
+  ;[].forEach.call(m.querySelectorAll('h2.dpart'),function(h){h.classList.toggle('dqhide',!!q)});
+  var o=gid('dqn');if(o)o.textContent=q?(n?n+(n===1?' sezione contiene':' sezioni contengono')+' «'+DQ.trim()+'»':'Nessuna sezione contiene «'+DQ.trim()+'».'):''}
+document.addEventListener('click',function(e){if(cur!=='disp')return;var t=e.target.closest('[data-dto]');if(t){e.preventDefault();var id=t.getAttribute('data-dto'),el=id==='__ex'?[].slice.call(gid('main').querySelectorAll('section.asec')).filter(function(s){return s.querySelector('.lgw')}).pop():gid(id);if(el){el.classList.remove('dqhide');el.scrollIntoView({behavior:'smooth',block:'start'})}return}
+  var f=e.target.closest('[data-act="dflib"]');if(f&&typeof flOpen==='function'){try{flOpen('gen',f.getAttribute('data-k'))}catch(x){}}});
+// ---- Libreria esercizi: filtri per gruppo muscolare e livello ----
+var libM='',libV='';
+var LIBV=[['1','Principiante'],['2','Intermedio'],['3','Avanzato']];
+// i fastidi letti dal cloud aggiornano gli avvisi della Pagina iniziale (senza disturbare la ricerca in corso)
+if(typeof renderDues==='function'){var _f72dues=renderDues;renderDues=function(){var r=_f72dues.apply(this,arguments);if(cur==='start'&&document.activeElement&&document.activeElement.id!=='gq'&&!document.getElementById('modal'))try{renderStart()}catch(e){}return r}}
 </script>
 </body>
 </html>

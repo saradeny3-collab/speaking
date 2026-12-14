@@ -1,7 +1,42 @@
 # S.peaking
 
 Anamnesi · Valutazione funzionale · Preparazione atletica.
-Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense, Cestino) (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
+Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense; in fondo, discreti, «Dati e backup» e «Cestino») (in basso su smartphone), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
+
+## Fase 72: navigazione chiara, Pagina iniziale come cruscotto, schermata Atleti, editor guidato, dispense per disciplina, sistema grafico (nuovo)
+**Navigazione senza doppioni**
+- Una sola voce **«Atleti»**: ricerca, filtri, «+ Nuovo cliente», «Esporta elenco» (PDF, Excel, CSV) e «Seleziona» (sposta nel Cestino) stanno nella schermata Atleti. Tolti il pulsante «Atleti» e il menu «Elenco atleti» dalla Pagina iniziale e il blocco «Stato atleti» dalla barra laterale (i numeri sono ora nelle card riassuntive della Pagina iniziale).
+- **Dati e backup** e **Cestino** sono in fondo alla barra laterale, piccoli e grigi: «Dati e backup» apre la finestra con esporta, importa, carica nel cloud, Cestino, esci, stato del cloud e data dell’ultimo backup.
+
+**Pagina iniziale (cruscotto di lavoro)**
+- In alto saluto, data e **ricerca globale dell’atleta** (nome, obiettivo, sport; frecce e Invio da tastiera; «Apri la pagina Atleti» con la ricerca già scritta).
+- 4 **card riassuntive** cliccabili (aprono Atleti già filtrata): atleti attivi, schede attive, valutazioni da aggiornare (scadute, entro 10 giorni o mai fatte), atleti senza scheda recente.
+- **Azioni rapide** con sottotitolo: Nuovo cliente (unico pulsante viola pieno), Nuova scheda (scegli l’atleta → generatore), Cerca atleta, Apri dispense.
+- **Riprendi da dove eri**: ultima scheda modificata (apre l’editor) e ultimi atleti aperti su questo dispositivo.
+- **Prossime scadenze e valutazioni** (30 giorni, con «Rinnova la scheda») e **Avvisi** solo quando servono: fastidi segnalati, schede in scadenza, anamnesi incomplete, backup non recente (senza cloud dopo 14 giorni, con il cloud dopo 60). Atleti di sport da combattimento con lo stato della scheda test.
+
+**Schermata Atleti**
+- Ricerca sempre visibile in alto; filtri per **stato** (attivi, in scadenza, check-in, valutazione da fare, senza scheda recente, anamnesi incompleta, sport da combattimento), **disciplina** (judo, BJJ, altri sport da combattimento, corsa, HYROX, triathlon, Over 55), **obiettivo** e **data dell’ultima scheda**; **ordinamento** per cognome, ultima modifica o prossima valutazione.
+- Ogni atleta è una card compatta: nome, disciplina e obiettivi, ultima scheda, anamnesi completa o incompleta (con i dati mancanti), stato della valutazione, scadenze, «Apri ›».
+- Stato vuoto con «Azzera filtri». L’eliminazione resta con la conferma, il Cestino e «↺ Annulla».
+
+**Editor e libreria**
+- **Impostazione guidata** in cima all’editor: obiettivo, livello, giorni a settimana, durata della seduta, attrezzatura, limitazioni note; i punti mancanti sono in giallo e portano al campo giusto (o all’anamnesi).
+- **Salvataggio automatico** delle schede già salvate, 3 secondi dopo l’ultima modifica, con l’indicatore «Salvato» / «Salvataggio in corso…» / «Errore: riprova» (non salva se ci sono esercizi esclusi per infortunio: lo dice e propone «Salva»). Una scheda nuova si salva la prima volta con «Salva scheda».
+- **Storico modifiche**: ogni salvataggio conserva la versione precedente (al massimo 8; con il salvataggio automatico una ogni 10 minuti). «Ripristina» riporta la scheda a quella versione e mette la versione attuale nello storico.
+- Esercizi: campo «Reps o tempo»; sotto le note, **regressione e progressione** degli esercizi della libreria funzionale (fase 71).
+- **Libreria esercizi**: nuovi filtri **Muscolo** e **Livello**; «Tipo» diventa «Qualità / tipo», «Sport» diventa «Disciplina».
+
+**Dispense**
+- Una sezione per disciplina: **Judo** (parti judo della dispensa «Sport da combattimento»), **Brazilian Jiu-Jitsu**, **Corsa**, **HYROX**, **Triathlon**; sotto, «Altre dispense» (Sport da combattimento · tutte le parti, Over 55–70, Cucina fit, Allenamento al femminile).
+- **Ricerca interna** (nasconde le sezioni che non contengono la parola), **indice cliccabile** delle sezioni, collegamenti rapidi a «Esercizi della dispensa» e alla «Libreria funzionale: progressioni e regressioni».
+
+**Grafica**
+- Superfici distinguibili (sfondo, card, card secondaria, elemento selezionato), raggi, spaziature e ombre uniformi; pulsanti: viola pieno solo per l’azione principale, viola scuro con bordo per le secondarie, grigi e discreti per le funzioni rare. Altezza minima 44 px, hover e focus da tastiera visibili.
+- «›» solo sulle voci che aprono un’altra schermata; la freccia in giù solo sui menu che si aprono davvero. Icone lineari SVG nella navigazione e nella Pagina iniziale.
+- Sottotitolo su due righe bilanciate («Anamnesi · Valutazione funzionale» / «Preparazione atletica»); etichette dei campi senza maiuscolo e monospazio.
+- Correzione: nell’elenco atleti la rivalutazione scaduta compariva come «Scheda scaduta».
+- Dati: nel cliente `upd` (ora dell’ultima modifica), nella scheda `ver` (versioni precedenti, al massimo circa 300 KB); sul dispositivo `spk_recent` (atleti aperti di recente) e `spk_bkts` (ultimo backup). Accesso, link dell’atleta e regole di Firestore invariati.
 
 ## Fase 71: libreria funzionale e dispense per livelli · judo, BJJ, corsa, HYROX, triathlon (nuovo)
 Dalle dispense S.peaking: Dispensa_Judo_PDF, Dispensa_Brazilian_Jiu-Jitsu_PDF, Dispensa_Corsa_PDF, Dispensa_HYROX_PDF, Dispensa_Triathlon_PDF.
@@ -298,7 +333,7 @@ Dati: nel gruppo `disc`; nei test del gruppo i nuovi campi (`aslrd`, `aslrs`, `s
 - Il service worker prende sempre la versione nuova dalla rete (al massimo 4 secondi di attesa) e senza internet apre l’ultima copia: la scheda si apre anche in palestra. Le librerie Firebase restano salvate. Quando arriva una versione nuova compare «Aggiorna». I dati di Firestore non passano dal service worker.
 
 ## Pagina iniziale (nuovo)
-All’apertura l’app mostra la **Pagina iniziale**: area a destra nera come la colonna di sinistra, con pulsanti viola grandi:
+(Dalla fase 72 la Pagina iniziale è un cruscotto di lavoro: vedi «Fase 72». Questa descrizione resta per lo storico.) All’apertura l’app mostrava la **Pagina iniziale**: area a destra nera come la colonna di sinistra, con pulsanti viola grandi:
 - **Atleti**: un clic apre la tendina con l’elenco in ordine di cognome e le etichette di scadenza; un clic sul nome apre l’atleta. Con più di 6 atleti c’è la ricerca. In fondo «Apri la pagina Atleti completa» (filtri, stato, scadenze, elimina).
 - **Nuovo cliente**: apre l’anamnesi.
 - **Elenco atleti ▾**: PDF, Excel, CSV.
