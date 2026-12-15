@@ -3,6 +3,39 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense; in fondo, discreti, «Dati e backup» e «Cestino») (su smartphone in basso, 5 voci: Inizio, Atleti, Schede, Dispense, Altro), app installabile su Android (anche Samsung) e iPhone, area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
+## Fase 76: scheda test, tendina con «Eseguito» (nuovo)
+- Nell’elenco «Schede allenamento» dell’atleta, riga «🧪 Scheda test · batteria funzionale»: lo stato («Da inviare», «In attesa dei risultati», «✓ Test svolti») è ora un pulsante con ▾ che apre la tendina:
+  - **☐ ✓ Eseguito** da spuntare (salva subito; lo stato diventa «✓ Test svolti» e il riquadro viola mostra la data «Svolta»);
+  - **Svolti il** (data, predefinita quella prevista se già passata, altrimenti oggi; si cambia anche dopo la spunta);
+  - **🧪 Apri la Scheda test**.
+- Togliendo la spunta (con conferma) la scheda test torna «In attesa dei risultati».
+- Pagina iniziale → «Sport da combattimento»: con la spunta e senza risultati lo stato è «test svolti · risultati da inserire». I risultati arrivano sempre dal link dell’atleta o da «✍ Inserisci tu i risultati».
+- Dati: nel cliente `tbat.done` (data) e `tbat.man: 1` (segnata a mano). Regole di Firestore invariate.
+
+## Fase 75: avviso del cambio scheda 10 giorni prima e rinnovo con la progressione da quanto fatto e dall’obiettivo (nuovo)
+**Preavviso del cambio scheda (almeno 10 giorni)**
+- Pagina iniziale → nuovo riquadro **«Cambio scheda in arrivo»** (in alto a destra; sul telefono subito dopo le Azioni rapide): ogni scheda con il cambio entro il preavviso o già superato, con giorni che mancano, settimana in corso, sedute segnate dall’atleta, andamento della forza e 1° obiettivo con la data. Pulsanti **«♻ Prepara il rinnovo»** e «Apri la scheda». Le schede già rinnovate compaiono come «✓ Rinnovo pronto: … parte il …».
+- **Avvisami 10, 14 o 21 giorni prima** (in fondo al riquadro; mai meno di 10; vale per questo dispositivo).
+- **Finestra all’apertura** dell’app quando una scheda entra nel preavviso, e di nuovo a 3 giorni dal cambio se non è ancora rinnovata («♻ Prepara il rinnovo» o «Più tardi»).
+- **Semaforo giallo** «Cambio scheda tra N gg: prepara il rinnovo» dal preavviso (prima dai 5 giorni); stato «In scadenza» e filtro della schermata Atleti con lo stesso preavviso.
+- **Promemoria del dispositivo** (Cruscotto → Scadenzario → «🔔 Attiva i promemoria»): una notifica al giorno con le schede nel preavviso.
+- **Calendario (.ics)**: il cambio scheda ha anche il promemoria N giorni prima e 2 giorni prima, più l’evento «♻ Prepara il rinnovo della scheda» nel giorno del preavviso.
+- Nelle Avvisi tolto «N schede in scadenza» (ora c’è il riquadro dedicato).
+
+**Rinnovo dalla scheda svolta e dall’obiettivo** («♻ Rinnova scheda», fase 27)
+- Riquadro **«📋 Bilancio della scheda e obiettivo»** nella finestra del rinnovo e nel resoconto: settimane complete, sedute segnate dall’atleta rispetto alle previste (aderenza), 1RM stimato (Epley) dalla prima all’ultima settimana per esercizio con la mediana, RIR reale rispetto al previsto, 1° obiettivo con la data e le settimane che mancano.
+- **Progressione** dagli esercizi ancora, decisa da quello che l’atleta ha fatto **in tutta la scheda** (prima: ultimi 30 giorni):
+  - aderenza almeno 75% e progressi: +2,5% parte alta, +5% gambe; con il RIR reale in media 1,5 o più sopra il previsto +5% e +7,5%;
+  - progressi sotto il 2%: carichi confermati, cambio di stimolo con rotazione e mesociclo;
+  - aderenza 50–74%: parte alta ferma, gambe +2,5%;
+  - aderenza sotto il 50%: **consolidamento**, stesso mesociclo, carichi confermati, −1 serie su complementari e isolamenti;
+  - RIR reale 1 o più sotto il previsto: parte alta ferma, gambe al massimo +2,5%; Over 55 al massimo +2,5%; PAR-Q con un «Sì» niente aumenti; senza carichi dal link progressione standard dai test e dalla scheda.
+- **Obiettivo** (fase 68 e 74): con il 1° obiettivo entro la durata del mesociclo più 4 settimane il mesociclo automatico segue l’obiettivo (Forza → forza; Ipertrofia, Dimagrimento, Ricondizionamento, Mobilità → ipertrofia), altrimenti resta l’alternanza forza ↔ ipertrofia. Il **cambio scheda non va oltre la scadenza dell’obiettivo** (scarico tolto se cade nell’ultima settimana).
+- La logica di lavoro della scheda nuova comincia con «Bilancio della scheda svolta», «Progressione» e «Obiettivo».
+- Per le schede con il programma settimana per settimana di una dispensa la finestra propone **«⚡ Prepara dal generatore»** con la data di inizio al cambio scheda.
+
+Dati: sul dispositivo `spk_pav` (giorni di preavviso), `spk_pav_s` (avvisi mostrati), `spk_pavn_<data>` (notifica del giorno); nella scheda rinnovata `rin.sum`, `rin.pg`, `rin.ob`, `rin.mz`. Link dell’atleta e regole di Firestore invariati. Soglie e percentuali indicative, da validare dal Personal Trainer.
+
 ## Fase 74: un nuovo obiettivo si integra nella scheda già creata, ogni obiettivo con la sua scadenza (nuovo)
 **Scadenze obbligatorie**
 - Anamnesi → «🎯 Obiettivi con la loro scadenza»: ogni obiettivo scelto con i pulsanti ha la sua riga (si aggiunge da sola; si toglie se la riga è vuota). Per ogni riga con un obiettivo o una gara la **data della gara o la scadenza è obbligatoria**: senza data l’anamnesi non si salva, la riga è evidenziata in giallo con «manca la data». Date rapide **+4, +8, +12, +24 settimane** da oggi. Scegliendo un obiettivo nella riga si accende anche il pulsante corrispondente.
