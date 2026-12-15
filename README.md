@@ -3,6 +3,24 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense; in fondo, discreti, «Dati e backup» e «Cestino») (su smartphone in basso, 5 voci: Inizio, Atleti, Schede, Dispense, Altro), app installabile su Android (anche Samsung) e iPhone, area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
+## Fase 74: un nuovo obiettivo si integra nella scheda già creata, ogni obiettivo con la sua scadenza (nuovo)
+**Scadenze obbligatorie**
+- Anamnesi → «🎯 Obiettivi con la loro scadenza»: ogni obiettivo scelto con i pulsanti ha la sua riga (si aggiunge da sola; si toglie se la riga è vuota). Per ogni riga con un obiettivo o una gara la **data della gara o la scadenza è obbligatoria**: senza data l’anamnesi non si salva, la riga è evidenziata in giallo con «manca la data». Date rapide **+4, +8, +12, +24 settimane** da oggi. Scegliendo un obiettivo nella riga si accende anche il pulsante corrispondente.
+
+**Obiettivi e scadenze anche fuori dall’anamnesi**
+- Riquadro **«🎯 Obiettivi e scadenze»** nella scheda salvata e nel dettaglio atleta: elenco in ordine di priorità con data e settimane che mancano, e «Modifica o aggiungi», che apre una finestra con le stesse righe (date obbligatorie, date rapide) senza passare dall’anamnesi.
+
+**Scheda già creata e nuovo obiettivo**
+- Quando gli obiettivi cambiano (nuovo obiettivo, data cambiata, obiettivo tolto) e l’atleta ha una scheda in corso, l’app mostra le differenze e chiede cosa fare:
+  - **⚡ Integra nella scheda «…»**: apre il generatore sulla stessa scheda (stessi nome, data di inizio e sedute a settimana) e rigenera la proposta con tutti gli obiettivi: con 2 o più obiettivi lo split «🎯 Più obiettivi» divide le sedute con la priorità al primo in ordine di data (fase 68). Si controlla e si salva con «Aggiorna la scheda «…»»: la scheda resta la stessa (stesso link per l’atleta, carichi già segnati invariati), la versione di prima va nello storico modifiche dell’editor (fase 72) e la logica di lavoro comincia con «Scheda aggiornata il … con il nuovo obiettivo …». «Salva invece come scheda nuova» resta possibile.
+  - **✏ Modifica a mano nell’editor**.
+  - **＋ Scheda nuova** (la scheda attuale resta com’è).
+  - **Più tardi**: la scheda resta segnata da aggiornare.
+- Finché non è aggiornata: riquadro giallo nella scheda salvata e nell’editor («Gli obiettivi sono cambiati dopo la creazione di questa scheda», con Integra, Modifica nell’editor, «Va bene così») e avviso «N schede da aggiornare con i nuovi obiettivi» nella Pagina iniziale. Vale anche quando la scadenza del 1° obiettivo passa e la priorità va al successivo.
+- Se un obiettivo non ha ancora la data, «Integra» apre prima la finestra degli obiettivi.
+
+Dati: nella scheda `obs` (obiettivi per cui è costruita: `o`, `g`, `d`), nel cliente `obPend` (`sid`, `at`, `was`). Le schede salvate prima della fase 74 non hanno `obs`: l’avviso compare dal primo cambio degli obiettivi. Link dell’atleta e regole di Firestore invariati.
+
 ## Fase 73: app da installare sul Samsung (e su ogni Android), barra in basso a 5 voci, Pagina iniziale rivista (nuovo)
 **Installazione**
 - `manifest.webmanifest` completo: `id`, descrizione, categorie, **2 schermate di anteprima** (`screenshot-narrow.png`, `screenshot-wide.png`: Chrome su Android mostra la finestra di installazione completa, come per un’app del Play Store) e **scorciatoie** dell’icona (tieni premuta l’icona: «Nuovo cliente», «Atleti»; indirizzi `?go=add` e `?go=home`).

@@ -973,6 +973,33 @@ main .fl,.modal .fl,.xf>span,.xlab,.guide summary,.dtabs button span,.etab th,.s
 .stage.tablet ~ #netbar,body:has(.stage.tablet) #netbar{bottom:16px}
 html,body{overflow-x:hidden}
 @media print{#netbar,#pwamsg{display:none!important}}
+
+/* Fase 74: obiettivi con la scadenza, scheda da aggiornare */
+.mo_dw{display:flex;flex-direction:column;gap:6px;min-width:0}.mo_dw>.fl{margin:0}
+.moq{display:flex;flex-wrap:wrap;gap:4px}.moq button{min-height:30px;padding:0 8px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.moq button:hover,.moq button:focus-visible{border-color:var(--brand-hi)}
+.mor{align-items:start}.mor .req{color:#f5b301}
+.mor.miss .mo_d{border-color:#f5b301!important;box-shadow:0 0 0 2px rgba(245,179,1,.35)}
+.mor.miss .mo_dw>.fl::after{content:'manca la data';color:#f5b301;font-size:12px;font-weight:700}
+.obx{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 14px;background:rgba(255,255,255,.03)}
+.obx.need{border-color:#d9a21b;background:rgba(217,162,27,.08)}
+.obxh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.obxh .b{margin-left:auto}
+.obl{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:3px}.obl .miss{color:#f5b301;font-weight:700}
+.obxn{margin-top:10px;padding-top:10px;border-top:1px solid rgba(217,162,27,.4)}
+.obd{margin:0 0 10px;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.obch{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.obch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px}
+.obch button small{font-weight:400;opacity:.85;font-size:13px}
+.f74b{margin:0 0 14px}
+.asec .mor{grid-template-columns:96px 1fr 1.3fr 1.5fr 42px}
+#modal .mor{grid-template-columns:1fr 1fr 44px;gap:8px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+#modal .mor .mon{grid-column:1/-1}#modal .mor .mo_dw{grid-column:1/3}#modal .mor .xr{grid-column:3;grid-row:2}
+#modal .mor .mo_dw{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:8px}#modal .mor .mo_dw>.fl{flex:1 1 180px}
+.obch button{background:var(--card2,#2a2a33);color:#fff;border:1px solid var(--brand,#4B0082);cursor:pointer}
+.obch button:hover,.obch button:focus-visible{border-color:var(--brand-hi,#B794F6)}
+.obch button.pri{background:#4B0082;border-color:#4B0082}
+.obch button b{font-size:15px}
+@media print{.obx,.f74b{display:none!important}}
 </style>
 </head>
 <body>
@@ -7518,7 +7545,7 @@ async function saveScheda(send){
   else if(enOn()&&GW.pw&&GW.pw.ty==='prog'){var PE=JSON.parse(JSON.stringify(GW.pw));PE.wk[0].days=JSON.parse(JSON.stringify(days));o.pw=PE;o.deload='';o.dr=0;o.cambio=PE.cam}
   if(gctx&&gctx.mac&&gctx.mac.mf){o.foc=gctx.mac.mf;if(o.deload&&Date.parse(o.cambio)-Date.parse(o.data)>=56*864e5)o.dr=4}else if(gctx&&gctx.mac)o.mac={k:gctx.mac.k,t:gctx.mac.trav?'Scheda da viaggio':gctx.mac.t,trav:gctx.mac.trav?1:0};
   var b=gid('scsave');b.disabled=true;b.textContent='Salvataggio…';
-  try{o.id=newId('s');await Store.put('schede',o);SCH.unshift(o);
+  try{o.id=newId('s');f74Repl(o);await Store.put('schede',o);if(!f74Done(o))SCH.unshift(o);
     var hp=f38Patch(hu,o);if(hu&&o.pw&&o.pw.ty!=='prog'){hp.cbs=o.cbs;hp.cdi=cdiRead();hp.cbw={pg:o.cbw.pg||'',cat:o.cbw.cat||''};if(o.gara&&o.gara!==hu.garad){hp.garad=o.gara;if(Array.isArray(hu.obl))hp.obl=hu.obl.map(function(r){return r&&r.g===hu.gara&&r.d===hu.garad?Object.assign({},r,{d:o.gara}):r})}}if(hu&&!(gctx&&gctx.mac&&gctx.mac.hl)&&((hu.luogo||'palestra')!==hr.lu||(hr.lu==='casa'&&JSON.stringify(hu.heq||[])!==JSON.stringify(hr.heq)))){hp.luogo=hr.lu;hp.heq=hr.heq}
     if(hu&&Object.keys(hp).length){var nu=Object.assign({},hu,hp);Store.put('utenti',nu).then(function(){var k=U.indexOf(hu);if(k>-1)U[k]=nu}).catch(function(){})}
    gDirty=false;GMAC=null;GCYS=null;cur='schede';render();window.scrollTo(0,0);if(send)sendModal(o.id);else viewScheda(o.id)}
@@ -14607,6 +14634,7 @@ async function edPersist(asNew,quiet){
   if(old&&old.foc)o.foc=old.foc;
   if(!asNew&&old&&old.term){o.term=true;o.fine=old.fine;if(old.fnt)o.fnt=old.fnt}
   if(!asNew&&old)o.ver=verNext(old,quiet);
+  f74EdObs(o,asNew?null:old);
   try{await Store.put('schede',o)}catch(e){if(!quiet)st('edstat',saveErr());return {err:'save'}}
   var hu=find(ED.uid),hp=f38Patch(hu,o);if(hu&&o.pw&&ED.sc&&ED.sc.cdi&&JSON.stringify(cdiNorm(hu.cdi))!==JSON.stringify(cdiNorm(ED.sc.cdi)))hp.cdi=cdiNorm(ED.sc.cdi);if(hu&&Object.keys(hp).length){var nu=Object.assign({},hu,hp);Store.put('utenti',nu).then(function(){var j=U.indexOf(hu);if(j>-1)U[j]=nu}).catch(function(){})}
   var k=SCH.findIndex(function(x){return String(x.id)===String(o.id)});if(k>-1)SCH[k]=o;else SCH.unshift(o);
@@ -14674,6 +14702,147 @@ var libM='',libV='';
 var LIBV=[['1','Principiante'],['2','Intermedio'],['3','Avanzato']];
 // i fastidi letti dal cloud aggiornano gli avvisi della Pagina iniziale (senza disturbare la ricerca in corso)
 if(typeof renderDues==='function'){var _f72dues=renderDues;renderDues=function(){var r=_f72dues.apply(this,arguments);if(cur==='start'&&document.activeElement&&document.activeElement.id!=='gq'&&!document.getElementById('modal'))try{renderStart()}catch(e){}return r}}
+// ==== Fase 74: obiettivi con la scadenza obbligatoria e integrazione di un nuovo obiettivo nella scheda già creata ====
+// Ogni obiettivo ha la sua data (gara, competizione o traguardo). Quando gli obiettivi di un atleta cambiano e c’è una scheda in corso,
+// l’app propone di integrarli nella stessa scheda: le sedute si rigenerano con tutti gli obiettivi (priorità al primo in ordine di data),
+// la scheda resta la stessa (stesso link per l’atleta, carichi segnati invariati) e la versione di prima va nello storico modifiche.
+// Dati: nella scheda obs = obiettivi per cui è costruita [{o,g,d}]; nel cliente obPend = {sid, at} (scheda da aggiornare).
+var GREPL=null;
+function obSnap(u){return moAct(u).map(function(r){return {o:r.o||'',g:r.g||'',d:r.d||''}})}
+function obSig(L){return JSON.stringify((L||[]).map(function(r){return [r.o||'',r.g||'',r.d||'']}))}
+function obKey(r){return (r.g||'').trim().toLowerCase()+'|'+(r.o||'')}
+function obDiff(A,B){A=A||[];B=B||[];var a={},b={},R={add:[],chg:[],rm:[]};A.forEach(function(r){a[obKey(r)]=r});B.forEach(function(r){b[obKey(r)]=r});
+  B.forEach(function(r){var o=a[obKey(r)];if(!o)R.add.push(r);else if((o.d||'')!==(r.d||''))R.chg.push({r:r,was:o.d||''})});
+  A.forEach(function(r){if(!b[obKey(r)])R.rm.push(r)});return R}
+function obDiffN(d){return d.add.length+d.chg.length+d.rm.length}
+function obRowTxt(r,ref){return moTxtRow(r)+(r.d&&r.d>=todayIso()?' ('+moWk(r.d,ref)+')':'')}
+function obListTxt(L){return L.length?L.map(function(r,i){return (L.length>1?(i+1)+'° ':'')+obRowTxt(r)}).join(' · '):'nessun obiettivo con la data'}
+function obSchFor(u){return schedeOf(u.id).filter(function(s){return !s.term&&!s.sing&&s.uid!=='__tpl'&&schActive(s)})}
+// la scheda va aggiornata? obPend (obiettivi cambiati e scheda non ancora rivista) oppure obiettivi diversi da quelli con cui è stata costruita
+function obNeeds(sc){if(!sc||sc.term||sc.sing||sc.id==='__ed')return null;var u=find(sc.uid);if(!u)return null;var now=obSnap(u);
+  if(u.obPend&&String(u.obPend.sid)===String(sc.id))return {u:u,now:now,was:sc.obs||u.obPend.was||[],why:'chg'};
+  if(Array.isArray(sc.obs)&&schActive(sc)&&obSig(sc.obs)!==obSig(now)){var d=obDiff(sc.obs,now),past=d.rm.length&&!d.add.length&&!d.chg.length&&d.rm.every(function(r){return r.d&&r.d<todayIso()});
+    return {u:u,now:now,was:sc.obs,why:past?'past':'chg'}}
+  return null}
+function obPendAll(){var L=[];U.forEach(function(u){obSchFor(u).forEach(function(s){var n=obNeeds(s);if(n)L.push({u:u,s:s,n:n})})});return L}
+async function obPutU(nu){try{await Store.put('utenti',nu)}catch(e){return false}var k=U.findIndex(function(x){return String(x.id)===String(nu.id)});if(k>-1)U[k]=nu;return true}
+async function obClear(u,sc){var nu=Object.assign({},u);delete nu.obPend;await obPutU(nu);
+  if(sc){var ns=Object.assign({},sc,{obs:obSnap(nu)});try{await Store.put('schede',ns);var k=SCH.findIndex(function(x){return String(x.id)===String(sc.id)});if(k>-1)SCH[k]=ns}catch(e){}}}
+
+// ---- anamnesi: una riga con la data per ogni obiettivo scelto, scadenza obbligatoria, date rapide ----
+moRowH=function(r){r=r||{};return '<div class="mor"><span class="mon"></span>'+
+  '<label class="fl">Obiettivo<select class="mo_o"><option value="">—</option>'+OBJ.map(function(o){return '<option'+(o===r.o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></label>'+
+  '<label class="fl">Gara, competizione o sport<input class="mo_g" value="'+esc(r.g||'')+'" placeholder="Es. Hyrox Milano, Judo, Maratona, −5 kg…"></label>'+
+  '<div class="fl mo_dw"><label class="fl">Data della gara / scadenza <b class="req">*</b><input class="mo_d" type="date" value="'+esc(r.d||'')+'"></label>'+
+  '<span class="moq" aria-label="Scadenza rapida da oggi">'+[4,8,12,24].map(function(w){return '<button type="button" data-act="mo_q" data-w="'+w+'" title="Tra '+w+' settimane">+'+w+' sett.</button>'}).join('')+'</span></div>'+
+  '<button type="button" class="xr" data-act="mo_rm" aria-label="Togli questo obiettivo" title="Togli questo obiettivo">×</button></div>'};
+function obSyncRows(){var w=gid('mol');if(!w||cur!=='anam')return;var P=readG('ob'),X=moReadEl();
+  P.forEach(function(p){if(X.some(function(x){return x.r.o===p}))return;var e=X.filter(function(x){return !x.r.o&&!x.r.g&&!x.r.d})[0];
+    if(e){e.el.querySelector('.mo_o').value=p;e.r.o=p}else{w.insertAdjacentHTML('beforeend',moRowH({o:p}));X=moReadEl()}});
+  X.forEach(function(x){if(x.r.o&&P.indexOf(x.r.o)<0&&!x.r.g&&!x.r.d&&document.querySelectorAll('#mol .mor').length>1)x.el.remove()});
+  try{moUpd()}catch(e){}obMark()}
+function obMark(){[].forEach.call(document.querySelectorAll('#mol .mor'),function(w){var o=w.querySelector('.mo_o').value,g=w.querySelector('.mo_g').value.trim(),d=w.querySelector('.mo_d').value;w.classList.toggle('miss',!!(o||g)&&!d)})}
+function obBadDates(){obMark();var m=document.querySelectorAll('#mol .mor.miss');return m.length?m:null}
+var f74Sa0=saveAnam;saveAnam=async function(next){
+  if(cur==='anam'&&gid('mol')){obSyncRows();var bad=obBadDates();if(bad){st('astat','Indica la data della gara o la scadenza di ogni obiettivo (righe evidenziate in «🎯 Obiettivi con la loro scadenza»): serve per la priorità e per la scheda.');
+    var d=bad[0].querySelector('.mo_d');try{bad[0].scrollIntoView({block:'center'})}catch(e){}if(d)d.focus();return}}
+  var id=aid,old=id?find(id):null,oldR=old?obSnap(old):[];
+  var r=await f74Sa0.apply(this,arguments);
+  var u=id?find(id):null;if(!u||!old||u===old)return r;
+  var d=obDiff(oldR,obSnap(u));if(!obDiffN(d))return r;var S=obSchFor(u);if(!S.length)return r;
+  var nu=Object.assign({},u,{obPend:{sid:S[0].id,at:todayIso(),was:S[0].obs||oldR}});await obPutU(nu);
+  setTimeout(function(){obAsk(nu,S[0],d)},60);return r};
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('.tg[data-g="ob"]');if(t&&cur==='anam'){setTimeout(obSyncRows,0);return}
+  var a=e.target.closest&&e.target.closest('[data-act]');if(!a)return;var k=a.getAttribute('data-act'),inM=!!a.closest('#modal');
+  if(k==='mo_q'){var dd=a.closest('.mo_dw').querySelector('.mo_d');dd.value=addDays(todayIso(),7*(+a.getAttribute('data-w')||4));if(cur==='anam'&&!inM)updAnam();else{try{moUpd()}catch(x){}}obMark()}
+  else if(inM&&(k==='mo_add'||k==='ob74add')){gid('mol').insertAdjacentHTML('beforeend',moRowH({}));var z=gid('mol').lastElementChild.querySelector('select');if(z)z.focus();try{moUpd()}catch(x){}}
+  else if(inM&&k==='mo_rm'){var rr=a.closest('.mor');if(document.querySelectorAll('#mol .mor').length>1)rr.remove();else{rr.querySelector('.mo_o').value='';rr.querySelector('.mo_g').value='';rr.querySelector('.mo_d').value=''}try{moUpd()}catch(x){}obMark()}
+  else if(k==='ob74mod'){e.stopPropagation();obModal(a.getAttribute('data-uid'),a.getAttribute('data-sid'))}
+  else if(k==='ob74save'){e.stopPropagation();obModalSave(a.getAttribute('data-uid'),a.getAttribute('data-sid'))}
+  else if(k==='ob74int'){e.stopPropagation();obInteg(a.getAttribute('data-sid'))}
+  else if(k==='ob74ed'){e.stopPropagation();var s1=findS(a.getAttribute('data-sid'));if(s1){closeModal();openEd(s1.uid,s1.id)}}
+  else if(k==='ob74new'){e.stopPropagation();var u1=find(a.getAttribute('data-uid'));if(u1){closeModal();GREPL=null;suid=u1.id;try{sdm=false;ssel={};trend=[];eq=''}catch(x){}openGen()}}
+  else if(k==='ob74ok'){e.stopPropagation();var s2=findS(a.getAttribute('data-sid')),u2=s2&&find(s2.uid);if(u2){obClear(u2,s2).then(function(){closeModal();if(cur==='start'||cur==='home')render();pwaToast('✓ Scheda «'+s2.nome+'» confermata con gli obiettivi attuali.')})}}
+  else if(k==='ob74open'){e.stopPropagation();viewScheda(a.getAttribute('data-id'))}
+  else if(k==='ob74asnew'){e.stopPropagation();GREPL=null;var bn=gid('f74b');if(bn)bn.remove();var sb=gid('scsave');if(sb)sb.textContent='Salva scheda'}
+},true);
+document.addEventListener('change',function(e){var s=e.target;if(!s||!s.classList)return;
+  if(s.classList.contains('mo_o')&&cur==='anam'&&!s.closest('#modal')&&s.value){var b=document.querySelector('.tg[data-g="ob"][data-v="'+(window.CSS&&CSS.escape?CSS.escape(s.value):s.value)+'"]');if(b&&b.getAttribute('aria-pressed')!=='true'){b.setAttribute('aria-pressed','true');updAnam()}}
+  if(s.closest&&s.closest('#mol'))obMark()},true);
+document.addEventListener('input',function(e){if(e.target&&e.target.closest&&e.target.closest('#modal #mol')){try{moUpd()}catch(x){}obMark()}});
+
+// ---- finestra «Obiettivi e scadenze» (dal dettaglio atleta, dalla scheda salvata e dall’editor) ----
+function obModal(uid,sid){var u=find(uid);if(!u)return;var R=moSort(moRows(u));if(!R.length)R=(u.obch||u.ob||[]).map(function(o){return {o:o,g:'',d:''}});if(!R.length)R=[{}];
+  modal('<h3>🎯 Obiettivi e scadenze · '+esc(u.n+' '+u.c)+'</h3><p class="status" style="margin:0 0 10px">Per ogni obiettivo indica la gara o il traguardo e la <b>data</b>. La priorità va al primo in ordine di data; aggiungendo un obiettivo nuovo l’app ti propone di integrarlo nella scheda in corso.</p>'+
+   '<div id="mol">'+R.map(moRowH).join('')+'</div><button type="button" class="addx" data-act="ob74add">+ Aggiungi un nuovo obiettivo con la sua scadenza</button><div class="info" id="moinfo" style="margin-top:10px" hidden></div><p class="status" id="ob74st" role="status"></p>'+
+   '<div class="mrow"><button data-act="mclose">Annulla</button><button class="pri" data-act="ob74save" data-uid="'+esc(u.id)+'" data-sid="'+esc(sid||'')+'">Salva gli obiettivi</button></div>');
+  try{moUpd()}catch(e){}obMark()}
+async function obModalSave(uid,sid){var u=find(uid);if(!u)return;var R=moRead(),bad=obBadDates();
+  if(bad){st('ob74st','Indica la data della gara o la scadenza di ogni obiettivo (righe evidenziate).');var d=bad[0].querySelector('.mo_d');if(d)d.focus();return}
+  var oldR=obSnap(u),ch=(Array.isArray(u.obch)?u.obch:(u.ob||[])).slice();R.forEach(function(r){if(r.o&&ch.indexOf(r.o)<0)ch.push(r.o)});
+  var nu=Object.assign({},u,{obl:moSort(R),obch:ch,agg:todayIso()}),D=moDerive(nu);if(D){nu.gara=D.gara;nu.garad=D.garad;nu.ob=D.ob}
+  var d=obDiff(oldR,obSnap(nu)),S=obSchFor(nu),sc=(sid&&findS(sid)&&S.filter(function(s){return String(s.id)===String(sid)})[0])||S[0];
+  if(obDiffN(d)&&sc)nu.obPend={sid:sc.id,at:todayIso(),was:sc.obs||oldR};
+  if(!await obPutU(nu)){st('ob74st',saveErr());return}
+  closeModal();if(obDiffN(d)&&sc){obAsk(nu,sc,d);return}
+  pwaToast(obDiffN(d)?'✓ Obiettivi di '+nu.n+' salvati. Non ha una scheda in corso: la prossima scheda li userà tutti.':'Nessun cambiamento negli obiettivi.');if(cur!=='gen'&&cur!=='ed')render()}
+// la domanda dopo il cambio degli obiettivi
+function obAsk(u,sc,d){var li=function(t,L,f){return L.length?'<li><b>'+t+'</b> '+L.map(f).map(esc).join(' · ')+'</li>':''};
+  var A=moAct(u),ff=sc.cambio?' fino al '+fdate(sc.cambio):'';
+  modal('<h3>🎯 Gli obiettivi di '+esc(u.n+' '+u.c)+' sono cambiati</h3><ul class="obd">'+
+   li('Nuovo:',d.add,function(r){return obRowTxt(r)})+li('Data cambiata:',d.chg,function(x){return moLbl(x.r)+': '+(x.was?fdate(x.was):'senza data')+' → '+(x.r.d?fdate(x.r.d):'senza data')})+li('Tolto o raggiunto:',d.rm,function(r){return moTxtRow(r)})+'</ul>'+
+   '<p>La scheda in corso <b>«'+esc(sc.nome)+'»</b> (dal '+fdate(sc.data)+ff+') è costruita per: '+esc(obListTxt(sc.obs||[]).replace('nessun obiettivo con la data','gli obiettivi di prima'))+'.</p>'+
+   (A.length>1?'<p class="status">Con l’integrazione le sedute vengono divise tra gli obiettivi con la priorità al primo in ordine di data: '+esc(obListTxt(A))+'.</p>':'')+
+   '<div class="obch"><button type="button" class="pri" data-act="ob74int" data-sid="'+esc(sc.id)+'"><b>⚡ Integra nella scheda «'+esc(sc.nome)+'»</b><small>Rigenera le sedute con tutti gli obiettivi; stessa scheda e stesso link per l’atleta, la versione di prima resta nello storico modifiche</small></button>'+
+   '<button type="button" data-act="ob74ed" data-sid="'+esc(sc.id)+'"><b>✏ Modifica a mano nell’editor</b><small>Aggiungi o cambi tu sedute ed esercizi</small></button>'+
+   '<button type="button" data-act="ob74new" data-uid="'+esc(u.id)+'"><b>＋ Scheda nuova</b><small>Apre il generatore; la scheda attuale resta com’è</small></button></div>'+
+   '<div class="mrow"><button data-act="mclose">Più tardi</button></div>')}
+// integrazione: generatore con la scheda da aggiornare, stessi nome, inizio e sedute a settimana
+function obInteg(sid){var sc=findS(sid),u=sc&&find(sc.uid);if(!u)return;
+  if(moRows(u).some(function(r){return (r.o||r.g)&&!r.d})){obModal(u.id,sc.id);st('ob74st','Prima indica la scadenza di ogni obiettivo, poi integra la scheda.');return}
+  closeModal();GREPL={sid:sc.id,nome:sc.nome,data:sc.data};suid=u.id;try{sdm=false;ssel={};trend=[];eq=''}catch(x){}openGen();
+  setTimeout(function(){if(cur!=='gen'||!GREPL)return;var n=gid('sc_n');if(n)n.value=sc.nome;
+    var f=gid('sc_f');if(f&&sc.freq&&!sc.pw){f.value=String(Math.min(6,Math.max(1,+sc.freq)));f.dispatchEvent(new Event('change',{bubbles:true}))}
+    var s=gid('sc_start');if(s&&sc.data){s.value=sc.data;s.dispatchEvent(new Event('change',{bubbles:true}));s.dispatchEvent(new Event('input',{bubbles:true}))}
+    try{buildAuto()}catch(e){}
+    var t=todayIso(),cm=gid('sc_cam');if(cm&&cm.value&&cm.value<addDays(t,7)){var P=moAct(u)[0];cm.value=P&&P.d&&P.d>addDays(t,7)?P.d:addDays(t,28);var dl=gid('sc_del');if(dl&&dl.value&&dl.value<t)dl.value=''}
+    var n2=gid('sc_n');if(n2)n2.value=sc.nome;f74GenBanner()},80)}
+function f74GenBanner(){if(cur!=='gen'||!GREPL)return;var sc=findS(GREPL.sid),u=find(suid);if(!sc||!u)return;var sb=gid('scsave');if(sb)sb.textContent='Aggiorna la scheda «'+sc.nome+'»';
+  if(gid('f74b'))return;var m=gid('main');if(!m)return;
+  var h='<div class="info f74b" id="f74b">🎯 <b>Stai aggiornando la scheda «'+esc(sc.nome)+'»</b> con gli obiettivi: '+esc(obListTxt(moAct(u)))+'. Controlla le sedute proposte e salva: la scheda resta la stessa (stesso link per l’atleta, carichi già segnati invariati) e la versione di prima resta nello storico modifiche dell’editor. <button type="button" class="b sm ghost" data-act="ob74asnew">Salva invece come scheda nuova</button></div>';
+  var g=m.querySelector('.genbar');if(g&&g.parentNode)g.parentNode.insertBefore(document.createRange().createContextualFragment(h),g);else m.insertAdjacentHTML('afterbegin',h)}
+// salvataggio dal generatore: sostituisce la scheda (GREPL) e ricorda gli obiettivi per cui è costruita
+function f74Repl(o){var u=find(o.uid);if(u)o.obs=obSnap(u);if(!GREPL)return;var old=findS(GREPL.sid);if(!old||String(old.uid)!==String(o.uid)){GREPL=null;return}
+  o.id=old.id;['atok','aoff','avv','foc'].forEach(function(k){if(old[k]!=null&&o[k]==null)o[k]=old[k]});o.ver=verNext(old,false);o.ts=Date.now();
+  var A=u?moAct(u):[],nw=old.obs?obDiff(old.obs,obSnap(u)).add:[];
+  o.logica='• Scheda aggiornata il '+fdate(todayIso())+(nw.length?' con '+(nw.length>1?'i nuovi obiettivi ':'il nuovo obiettivo ')+nw.map(function(r){return '«'+moLbl(r)+'»'+(r.d?' ('+fdate(r.d)+')':'')}).join(', '):' con gli obiettivi aggiornati')+': '+obListTxt(A)+'. La versione di prima è nello storico modifiche.'+(o.logica?'\n'+o.logica:'')}
+function f74Done(o){if(!GREPL)return false;var k=SCH.findIndex(function(x){return String(x.id)===String(o.id)});GREPL=null;if(k<0)return false;SCH[k]=o;
+  var u=find(o.uid);if(u&&u.obPend){var nu=Object.assign({},u);delete nu.obPend;obPutU(nu)}return true}
+function f74EdObs(o,old){var u=find(o.uid);if(old&&Array.isArray(old.obs))o.obs=old.obs;else if(u&&!old)o.obs=obSnap(u)}
+
+// ---- dove si vede: scheda salvata, dettaglio atleta, editor, Pagina iniziale ----
+function obBox(sc,u){var n=obNeeds(sc),A=moAct(u),cur0=n?n.now:A;
+  var h='<div class="noprn obx'+(n?' need':'')+'"><div class="obxh">🎯 <b>Obiettivi e scadenze</b><button type="button" class="b sm ghost" data-act="ob74mod" data-uid="'+esc(u.id)+'" data-sid="'+esc(sc.id)+'">Modifica o aggiungi</button></div>'+
+   '<ol class="obl">'+(cur0.length?cur0.map(function(r,i){return '<li><b>'+esc(moLbl(r))+'</b>'+(r.g&&r.o?' · '+esc(r.o.toLowerCase()):'')+' · '+(r.d?fdate(r.d)+' <span class="status">('+esc(moWk(r.d))+')</span>':'<span class="miss">manca la data</span>')+(i===0&&cur0.length>1?' <i class="pill ok">priorità</i>':'')+'</li>'}).join(''):'<li class="status">Nessun obiettivo con la data: aggiungilo con «Modifica o aggiungi».</li>')+'</ol>';
+  if(n){h+='<div class="obxn"><b>'+(n.why==='past'?'La scadenza del 1° obiettivo è passata: la priorità passa al successivo.':'Gli obiettivi sono cambiati dopo la creazione di questa scheda.')+'</b> Costruita per: '+esc(obListTxt(n.was||[]).replace('nessun obiettivo con la data','gli obiettivi di prima'))+'.'+
+    '<div class="mrow" style="justify-content:flex-start;margin-top:8px"><button type="button" class="pri" data-act="ob74int" data-sid="'+esc(sc.id)+'">⚡ Integra nella scheda</button><button type="button" data-act="ob74ed" data-sid="'+esc(sc.id)+'">✏ Modifica nell’editor</button><button type="button" data-act="ob74ok" data-sid="'+esc(sc.id)+'">Va bene così</button></div></div>'}
+  return h+'</div>'}
+var f74Vs0=viewScheda;viewScheda=function(id){var r=f74Vs0.apply(this,arguments);try{var sc=findS(id),u=sc&&find(sc.uid);if(sc&&u&&sc.id!=='__ed'&&!sc.sing&&sc.uid!=='__tpl'){var h3=document.querySelector('#modal .mbox h3');if(h3)h3.insertAdjacentHTML('afterend',obBox(sc,u))}}catch(e){}return r};
+var f74Ou0=openUser;openUser=function(id){var r=f74Ou0.apply(this,arguments);try{var u=find(id);if(u){var h3=document.querySelector('#modal .mbox h3')||document.querySelector('#main h2');var S=obSchFor(u),sc=S[0];
+  var h=sc?obBox(sc,u):'<div class="noprn obx"><div class="obxh">🎯 <b>Obiettivi e scadenze</b><button type="button" class="b sm ghost" data-act="ob74mod" data-uid="'+esc(u.id)+'">Modifica o aggiungi</button></div><ol class="obl">'+(moAct(u).map(function(r){return '<li><b>'+esc(moLbl(r))+'</b> · '+(r.d?fdate(r.d)+' <span class="status">('+esc(moWk(r.d))+')</span>':'<span class="miss">manca la data</span>')+'</li>'}).join('')||'<li class="status">Nessun obiettivo con la data.</li>')+'</ol></div>';
+  if(h3)h3.insertAdjacentHTML('afterend',h)}}catch(e){}return r};
+var f74Al0=dAlerts;dAlerts=function(D){var h=f74Al0.apply(this,arguments),P=obPendAll();if(!P.length)return h;
+  var li='<li class="am"><span><b>'+(P.length===1?'1 scheda da aggiornare con i nuovi obiettivi':P.length+' schede da aggiornare con i nuovi obiettivi')+'</b>'+esc(P.slice(0,3).map(function(x){return x.u.n+' '+x.u.c+' · «'+x.s.nome+'»'}).join(' · ')+(P.length>3?' e altre '+(P.length-3):''))+'</span><button type="button" class="b sm" data-act="ob74open" data-id="'+esc(P[0].s.id)+'">Apri'+CHV+'</button></li>';
+  if(h.indexOf('<ul class="avl">')>-1)return h.replace('<ul class="avl">','<ul class="avl">'+li);return h.replace(/<p class="dempty">[^<]*<\/p>/,'<ul class="avl">'+li+'</ul>')};
+var f74R0=render;render=function(){var r=f74R0.apply(this,arguments);
+  if(cur!=='gen'&&GREPL)GREPL=null;
+  if(cur==='gen'&&GREPL)setTimeout(f74GenBanner,0);
+  if(cur==='anam')setTimeout(obSyncRows,0);
+  if(cur==='ed'&&typeof ED!=='undefined'&&ED&&ED.sid)setTimeout(function(){var sc=findS(ED.sid),u=sc&&find(sc.uid),m=gid('main');if(!sc||!u||!m||gid('f74e'))return;var n=obNeeds(sc);if(!n)return;
+    m.insertAdjacentHTML('afterbegin','<div id="f74e">'+obBox(sc,u)+'</div>')},0);
+  return r};
+
 </script>
 </body>
 </html>
