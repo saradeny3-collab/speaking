@@ -4694,7 +4694,94 @@ var EXRAW11=[
  'Risali stringendo i glutei fino ad allineare il corpo, senza inarcare.',
  'Non salire con la zona lombare; un disco al petto quando diventa facile.','m']
 ];
-var EXDB=EXRAW.concat(EXRAW2,EXRAW3,EXRAW4,EXRAW5,EXRAW6,EXRAW7,EXRAW8,EXRAW9,EXRAW10,EXRAW11).map(function(r,i){return {n:r[0],p:r[1],sub:r[2],m:r[3],sy:r[4]?r[4].split(','):[],lv:r[5],role:r[6],fl:r[7]?r[7].split(','):[],mp:r[8],ms:r[9],sc:r[10],as:r[11],ec:r[12],co:r[13],si:r[14],eq:(r[15]||EQO[r[0]]||'w').split(','),x:i>=EXRAW.length?1:0}});
+// ---- Esercizi a casa con elastici e materiale minimo (fase 78): dispensa Over 55–70, validi per chiunque si alleni a casa ----
+var EXRAW12=[
+['Piegamenti al muro (wall push-up)','Push','po','Petto','Tricipiti,Deltoidi',1,'acc','bw','Grande pettorale, tricipiti','Deltoide anteriore, core',
+ 'Spinta orizzontale senza carico sulle articolazioni: la prima tappa verso i piegamenti, sicura anche con poca forza.',
+ 'In piedi di fronte al muro, a un passo e mezzo, mani appoggiate all’altezza delle spalle e un po’ più larghe; corpo dritto dalla testa ai talloni.',
+ 'Piega i gomiti a circa 45° dal corpo e avvicina il petto al muro in 2–3 secondi.',
+ 'Spingi il muro fino a distendere le braccia, senza staccare i talloni.',
+ 'Più lontano dal muro = più difficile; poi piegamenti al tavolo o al bordo del letto. Niente dolore alla spalla.','w'],
+['Spinta al petto con elastico (in piedi)','Push','po','Petto','Tricipiti,Deltoidi',1,'acc','','Grande pettorale, tricipiti','Deltoide anteriore, core',
+ 'Chest press a casa: spinta orizzontale con la resistenza che cresce verso la fine del movimento.',
+ 'Elastico dietro la schiena all’altezza delle scapole (o ancorato alla porta chiusa dietro di te), una maniglia per mano, piedi sfalsati.',
+ 'Torna con le mani vicino al petto lentamente, senza farti tirare dall’elastico.',
+ 'Spingi in avanti fino a distendere le braccia, polsi dritti.',
+ 'Controlla che l’elastico non sia rovinato; spalle basse, niente apnea.','k'],
+['Rematore con elastico da seduto','Pull','lo','Dorso','Bicipiti',1,'acc','','Gran dorsale, romboidi, trapezio medio','Bicipite, deltoide posteriore',
+ 'Tirata orizzontale a casa: postura, scapole e forza per tirare e sollevare nella vita quotidiana.',
+ 'Seduto a terra con le gambe tese (o su una sedia con l’elastico ancorato alla porta), elastico intorno alla pianta dei piedi, schiena dritta.',
+ 'Lascia tornare le mani avanti lentamente, senza curvare la schiena.',
+ 'Tira i gomiti indietro vicino ai fianchi e avvicina le scapole; pausa di 1 secondo.',
+ 'Busto fermo: non dondolare all’indietro. Se la schiena si curva, siediti su un cuscino o sulla sedia.','k'],
+['Tirata verso il basso con elastico (alla porta)','Pull','lv','Dorso','Bicipiti',1,'acc','','Gran dorsale, grande rotondo','Bicipite, romboidi',
+ 'Lat machine a casa: trazione verticale per dorso e postura, senza appendersi.',
+ 'Elastico ancorato in alto alla porta chiusa (ancoraggio da porta), in ginocchio o seduto, braccia in alto con le maniglie.',
+ 'Riporta le braccia in alto lentamente, fino quasi a distenderle.',
+ 'Tira i gomiti verso il basso e i fianchi, petto aperto, fino alle mani all’altezza delle spalle.',
+ 'La porta deve aprirsi dalla parte opposta a te; niente collo in avanti.','k'],
+['Lento in alto con elastico (piano scapolare)','Push','pv','Deltoidi','Tricipiti',1,'acc','','Deltoide anteriore e laterale','Tricipiti, trapezio superiore',
+ 'Spinta verticale delicata per le spalle: braccia leggermente avanti (piano scapolare), più naturale per l’articolazione.',
+ 'In piedi o seduto, elastico sotto i piedi, maniglie all’altezza delle spalle, gomiti un po’ avanti.',
+ 'Torna giù lentamente fino alle spalle.',
+ 'Spingi in alto e leggermente avanti, senza bloccare i gomiti.',
+ 'Fermati sotto la linea del dolore; con impingement di spalla arriva solo all’altezza della fronte.','k'],
+['Stacco rumeno con elastico','Hinge','hb','Ischiocrurali','Glutei',1,'acc','','Ischiocrurali, grande gluteo','Erettori spinali',
+ 'Cerniera d’anca a casa: femorali e glutei con poco carico sulla schiena.',
+ 'In piedi sull’elastico, piedi alla larghezza delle anche, maniglie in mano, ginocchia morbide.',
+ 'Porta il bacino indietro e scendi con le mani lungo le gambe fino a sentire l’allungamento dei femorali.',
+ 'Torna in piedi spingendo il bacino in avanti e stringendo i glutei.',
+ 'Schiena neutra; con lombalgia scendi solo fino a metà coscia.','k'],
+['Leg curl con elastico','Hinge','hh','Ischiocrurali','',1,'iso','lr','Ischiocrurali','Gastrocnemio',
+ 'Rinforzo dei femorali a casa, utile per ginocchio e camminata.',
+ 'In piedi con le mani su una sedia (o prono sul tappetino), elastico intorno alla caviglia ancorato davanti a te in basso.',
+ 'Riporta il piede giù lentamente.',
+ 'Piega il ginocchio portando il tallone verso il gluteo.',
+ 'Bacino fermo, coscia ferma; niente scatti.','k'],
+['Ponte glutei con miniband','Hinge','hg','Glutei','Ischiocrurali',1,'acc','','Grande e medio gluteo','Ischiocrurali',
+ 'Ponte con la miniband sopra le ginocchia: glutei e stabilità del ginocchio insieme.',
+ 'Supino sul tappetino, ginocchia piegate, piedi alla larghezza delle anche, miniband appena sopra le ginocchia.',
+ 'Scendi lentamente tenendo le ginocchia aperte contro la banda.',
+ 'Spingi dai talloni sollevando il bacino, ginocchia in fuori, pausa di 2 secondi in alto.',
+ 'Non inarcare la zona lombare; con osteoporosi niente ponte molto alto.','k'],
+['Curl con elastico','Pull','li','Bicipiti','',1,'iso','','Bicipite brachiale','Brachiale, avambracci',
+ 'Forza delle braccia per sollevare e portare oggetti.',
+ 'In piedi sull’elastico, maniglie in mano, gomiti vicino ai fianchi.',
+ 'Distendi le braccia lentamente.',
+ 'Piega i gomiti portando le mani verso le spalle.',
+ 'Gomiti fermi, niente slancio con la schiena.','k'],
+['Estensioni dei tricipiti con elastico','Push','pi','Tricipiti','',1,'iso','','Tricipite brachiale','—',
+ 'Forza per spingere: alzarsi dalla sedia con le braccia, aprire porte pesanti.',
+ 'Elastico ancorato in alto alla porta (pushdown) oppure tenuto con una mano sulla spalla opposta, gomiti vicino al corpo.',
+ 'Torna con le mani all’altezza del petto lentamente.',
+ 'Distendi le braccia verso il basso senza muovere i gomiti.',
+ 'Spalle basse, polsi dritti.','k'],
+['Pull-apart con elastico','Pull','li','Deltoidi','Dorso',1,'iso','','Deltoide posteriore, romboidi','Trapezio medio, rotatori esterni',
+ 'Postura: apre il petto e rinforza la parte alta della schiena, contro le spalle chiuse in avanti.',
+ 'In piedi, braccia tese davanti all’altezza del petto, elastico tra le mani alla larghezza delle spalle.',
+ 'Torna lentamente con le braccia davanti.',
+ 'Apri le braccia allargando l’elastico fino a portarlo al petto, scapole vicine.',
+ 'Collo rilassato, niente schiena inarcata.','k'],
+['Pallof press con elastico','Isopush','cr','Core','',1,'core','lr','Obliqui, trasverso dell’addome','Glutei, stabilizzatori della spalla',
+ 'Anti-rotazione a casa: il tronco resiste all’elastico che tira di lato.',
+ 'Elastico ancorato di lato all’altezza del petto (maniglia della porta), in piedi, mani al petto, piedi alla larghezza delle spalle.',
+ 'Riporta le mani al petto lentamente.',
+ 'Spingi le braccia in avanti e tieni 2 secondi senza ruotare il busto.',
+ 'Bacino e spalle fermi; respira, niente apnea.','k'],
+['Equilibrio in tandem (tallone-punta)','Isopush','ci','Core','Polpacci',1,'core','tm','Stabilizzatori di caviglia, ginocchio e anca','Core',
+ 'Prevenzione delle cadute: allena l’equilibrio con la base d’appoggio stretta.',
+ 'In piedi vicino al muro o allo schienale di una sedia, un piede davanti all’altro, tallone che tocca la punta.',
+ 'Tieni la posizione respirando con calma, sguardo avanti.',
+ 'Quando è facile: braccia incrociate, poi sguardo che si sposta, poi camminata tallone-punta.',
+ 'Sempre con un appoggio a portata di mano; niente occhi chiusi senza assistenza.','w'],
+['Marcia sul posto a ritmo sostenuto','Carry','k','','',1,'cond','','Sistema aerobico, flessori dell’anca','Polpacci, core',
+ 'Cardio a casa a basso impatto, anche con il tempo brutto: aiuta ad arrivare ai 150 minuti a settimana.',
+ 'In piedi, vicino a un appoggio, scarpe comode; si può fare anche da seduti alzando le ginocchia.',
+ 'Marcia alzando le ginocchia e muovendo le braccia, a un ritmo che permette di parlare a frasi brevi.',
+ 'Ogni 2–3 minuti 30 secondi un po’ più veloci, poi torna al ritmo di base.',
+ 'Interrompi con fiato corto eccessivo, dolore al petto o vertigini.','w']
+];
+var EXDB=EXRAW.concat(EXRAW2,EXRAW3,EXRAW4,EXRAW5,EXRAW6,EXRAW7,EXRAW8,EXRAW9,EXRAW10,EXRAW11,EXRAW12).map(function(r,i){return {n:r[0],p:r[1],sub:r[2],m:r[3],sy:r[4]?r[4].split(','):[],lv:r[5],role:r[6],fl:r[7]?r[7].split(','):[],mp:r[8],ms:r[9],sc:r[10],as:r[11],ec:r[12],co:r[13],si:r[14],eq:(r[15]||EQO[r[0]]||'w').split(','),x:i>=EXRAW.length?1:0}});
 // Esercizi a catena posteriore classificati come complementari nel manuale CSEN
 ['Ponte glutei','Hyperextension 45°','Nordic curl'].forEach(function(n){EXDB.forEach(function(e){if(e.n===n)e.cx=1})});
 EXDB.forEach(function(e){var m=EXM[e.n];if(m)Object.assign(e,m)});
@@ -7890,7 +7977,7 @@ document.addEventListener('change',function(e){
   else if(t.id==='sc_f')custRender();
   else if(t.classList.contains('sc_ct'))gCust[+t.getAttribute('data-ci')]=t.value;
   if(t.id==='sc_dur'&&durReq()){if(!gTouched)buildAuto();else st('durst','Hai modificato le sedute a mano: premi «⚖ Adatta le sedute alla durata» per portarle a '+durReq()+' minuti.')}
-  if(t.id==='sc_lu'){gid('sc_heqw').hidden=t.value!=='casa';gctx.home=homeOf(t.value,homeRead('sc').heq);var lg0=gid('sc_logic');if(lg0)lg0.removeAttribute('data-man')}
+  if(t.id==='sc_lu'){gid('sc_heqw').hidden=t.value!=='casa';gctx.home=homeOf(t.value,homeRead('sc').heq);if(gctx.fase&&gctx.fase.sp==='m55'){gctx.fase.n=m55Fase(gctx);var fs78=gid('sc_fase');if(fs78)fs78.value=gctx.fase.n;var fc78=gid('fasech');if(fc78)fc78.textContent=faseHint()}var lg0=gid('sc_logic');if(lg0)lg0.removeAttribute('data-man')}
   if(t.id==='sc_f'||t.id==='sc_sp'||t.id==='sc_fase'||t.id==='sc_lu'||t.classList.contains('sc_ct')){
     if(!gTouched)buildAuto();
     else st('sph','Hai modificato le sedute a mano: premi «Genera proposta automatica» per ricostruirle con '+gid('sc_f').value+' sedute '+gid('sc_sp').value+'.');
@@ -15182,6 +15269,128 @@ var sd77Vs=viewScheda;viewScheda=function(id){var r=sd77Vs.apply(this,arguments)
  '.dtabs .sdtf{display:block;font-style:normal;font-size:11px;font-weight:700;color:#6b4e00;background:#fff3cd;border-radius:99px;padding:0 7px;margin-top:3px;width:max-content}.avtabs .sdtf{font-size:11px;opacity:.8}'+
  '.avsd{margin:10px 0 4px;border-left:4px solid #4B0082;background:var(--t-pur-bg);border-radius:8px;padding:8px 12px;font-size:14px}.avsd.f{border-left-color:#e0a000;background:var(--t-amb-bg)}.avsdw{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;margin:6px 0}.avsdw span{border:1px solid var(--line);border-radius:99px;padding:2px 9px}'+
  '@media print{.sdb.w{border-color:#000}.sdn{color:#000}}';document.head.appendChild(s)})();
+// ---- Fase 78: Over 55–70 a casa con elastici e materiale minimo · rinnovo con l’impostazione completa · legenda per la casa ----
+// 1. Programma Over 55–70: terza fase «a casa» (elastici, miniband, sedia, muro, gradino, tappetino)
+FASI.m55[3]={t:'Fase casa · elastici e materiale minimo',w:'allenamento solo a casa',o:'mantenere forza, potenza ed equilibrio con elastici, miniband, una sedia stabile, il muro e un gradino, senza macchine'};
+SPT.m55.MA.f[3]=[X('Sit-to-stand dalla sedia','=Box squat alla sedia o panca',{s:3,r:'8-12',rir:'2–3',tg:'Braccia incrociate sul petto · quando è facile, elastico sotto i piedi o zaino leggero',rec:90},{g:1}),
+ X('Piegamenti al muro (wall push-up)','=Spinta al petto con elastico (in piedi)',{s:3,r:'8-12',rir:'2–3',tg:'Più lontano dal muro per renderlo più difficile',rec:60},{g:1}),
+ X('Rematore con elastico da seduto','lo',{s:3,r:'10-12',rir:'2',tg:'Pausa di 1 s con le scapole vicine',rec:60},{g:1}),
+ X('Ponte glutei con miniband','=Ponte glutei',{s:3,r:'10-12',rir:'2',tg:'Pausa di 2 s in alto · zero carico sulla colonna',rec:60},{g:1}),
+ X('Step-up su gradino basso (20 cm)','su',{s:2,r:'8-10 per lato',tg:'Con una mano al muro o al corrimano',rpe:'6',rec:60},{g:1}),
+ X('Pallof press con elastico','=Bird dog|Plank sulle ginocchia',{s:2,r:'8 per lato',tg:'2 s di tenuta, busto fermo',rpe:'6',rec:45},{g:1})];
+SPT.m55.MB.f[3]=[X('Sit-to-stand dalla sedia','=Box squat alla sedia o panca',{s:3,r:'6-8',tg:'Potenza: alzati il più velocemente possibile, siediti in 3 s',rpe:'6',rec:90},{g:1}),
+ X('Stacco rumeno con elastico','=Ponte glutei',{s:3,r:'10-12',rir:'2–3',tg:'Schiena neutra, scendi fino a sentire i femorali',rec:60},{g:1}),
+ X('Lento in alto con elastico (piano scapolare)','=Alzate laterali',{s:3,r:'10-12',rir:'2',tg:'Sotto la linea del dolore',rec:60},{g:1}),
+ X('Tirata verso il basso con elastico (alla porta)','=Rematore con elastico da seduto',{s:3,r:'10-12',rir:'2',tg:'Porta che si apre dalla parte opposta',rec:60},{g:1}),
+ X('Abduzioni con elastico','hg',{s:2,r:'12-15 per lato',rir:'1–2',tg:'Con una mano sullo schienale della sedia',rec:45},{g:1}),
+ X('Equilibrio in tandem (tallone-punta)','=Equilibrio monopodalico su cuscino propriocettivo',{s:3,r:'20-30 s',tg:'Vicino al muro · poi braccia incrociate',rpe:'5',rec:30},{g:1}),
+ X('Pull-apart con elastico','li',{s:2,r:'12-15',tg:'Postura: petto aperto',rpe:'6',rec:45},{g:1}),
+ X('Marcia sul posto a ritmo sostenuto','=Camminata a passo svelto all’aperto',{s:1,r:'10-15 min',tg:'60–70% della FC (Karvonen) · frasi brevi',rpe:'4–5',rec:''},{g:1})];
+SPO.m55[3]=SPO.m55[1];if(FASB.m55.length<4)FASB.m55.push(0);
+var m55F78=m55Fase;m55Fase=function(c){return c&&c.home?3:m55F78(c)};
+// legenda: cosa serve a casa ed elastico giusto
+var lgB78=legendBody;legendBody=function(e){var h=lgB78(e);try{if(!e||e.role==='wu')return h;var nd=homeNeedTxt(e);if(!nd||nd==='solo in palestra')return h;
+  var el=/elastic|miniband|pull-apart|fascia/i.test(e.n);
+  h+='<p class="lhome"><b>🏠 A casa:</b> '+(nd==='corpo libero'?'basta il corpo libero (al massimo una sedia stabile, il muro o il tappetino).':'serve '+esc(nd)+'.')+
+   (el?' <b>Elastico giusto:</b> quello con cui fai tutte le ripetizioni pulite lasciandone 2–3 in riserva; per aumentare passa a un elastico più duro, accorcia l’elastico o allontanati dall’ancoraggio. Controlla che non abbia tagli o zone sbiancate, ancoralo alla porta chiusa che si apre dalla parte opposta e non lasciarlo mai andare di colpo.':'')+'</p>'}catch(x){}return h};
+(function(){var Z=function(n,x){var e=EXI[ekey(n)];if(e)(DZX[e.n]=DZX[e.n]||[]).push(['Over 55',x])};
+ ['Piegamenti al muro (wall push-up)','Spinta al petto con elastico (in piedi)','Rematore con elastico da seduto','Tirata verso il basso con elastico (alla porta)','Lento in alto con elastico (piano scapolare)','Stacco rumeno con elastico','Leg curl con elastico','Ponte glutei con miniband','Curl con elastico','Estensioni dei tricipiti con elastico','Pull-apart con elastico','Pallof press con elastico'].forEach(function(n){Z(n,'Fase casa (elastici e materiale minimo): 2–3 serie da 8–15 ripetizioni a RIR 2–3, mai a cedimento, respirazione senza apnea. Progressione: elastico più duro, più ripetizioni, eccentrica più lenta.')});
+ Z('Equilibrio in tandem (tallone-punta)','Fase casa: prevenzione delle cadute, 3 × 20–30 s sempre vicino a un appoggio.');
+ Z('Marcia sul posto a ritmo sostenuto','Fase casa: cardio a basso impatto, 10–15 minuti a fine seduta; con le camminate arriva ai 150 minuti a settimana.');
+ Z('Sit-to-stand dalla sedia','Fase casa: forza (8–12, braccia incrociate) nel giorno A e potenza (6–8, alzati veloce, siediti in 3 s) nel giorno B.');
+ var D=DISP.filter(function(d){return d.id==='master'})[0];if(!D||!D.s)return;
+ var T=function(h,R){return '<table class="stab"><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+R.map(function(r){return '<tr>'+r.map(function(x,i){return '<td style="white-space:normal;min-width:'+(i?160:120)+'px">'+(i?x:'<b>'+x+'</b>')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'};
+ var rw=function(k){return SPT.m55[k].f[3].map(function(x){var d=x.d||{};return [esc(x.n),d.s+' × '+esc(d.r||''),esc([d.rir?'RIR '+d.rir:'',d.tg||''].filter(Boolean).join(' · ')),d.rec?d.rec+' s':'—']})};
+ D.s.push(['Allenamento solo a casa: elastici e materiale minimo',
+  '<p>Per chi non va in palestra o non può spostarsi: lo stesso Total Body multicomponente (forza, potenza, equilibrio, cardio) con <b>elastici e materiale minimo</b>. Nel generatore: «Dove si allena» → «A casa» con gli attrezzi spuntati, split «Over 55–70» → fase <b>«Fase casa · elastici e materiale minimo»</b> (proposta da sola quando l’atleta si allena a casa).</p>'+
+  '<h5>Materiale</h5><ul><li><b>Elastici con maniglie</b> di 2–3 resistenze (leggera, media, forte) e un <b>ancoraggio da porta</b>.</li><li><b>Miniband</b> leggera o media.</li><li><b>Sedia stabile</b> senza ruote, appoggiata al muro; un <b>gradino</b> basso (20 cm) con corrimano; il <b>muro</b>; un <b>tappetino</b>.</li><li>Facoltativi: manubri leggeri (o bottiglie d’acqua), cuscino per l’equilibrio.</li></ul>'+
+  '<h5>Giorno A · forza base e stabilità (a casa)</h5>'+T(['Esercizio','Serie × ripetizioni','Indicazioni','Recupero'],rw('MA'))+
+  '<h5>Giorno B · equilibrio, potenza e mobilità (a casa)</h5>'+T(['Esercizio','Serie × ripetizioni','Indicazioni','Recupero'],rw('MB'))+
+  '<p class="status">2–3 sedute a settimana alternando A e B (A-B-A, poi B-A-B), più camminate fino a 150 minuti a settimana di attività aerobica moderata.</p>'+
+  '<h5>Come scegliere e far progredire l’elastico</h5><ul><li>L’elastico giusto permette tutte le ripetizioni pulite lasciandone <b>2–3 in riserva</b> (RIR 2–3); mai il cedimento.</li><li>Progressione, un passo alla volta: più ripetizioni (fino al massimo del range) → eccentrica più lenta (3 secondi) → elastico più corto o più lontano dall’ancoraggio → elastico più duro → da 2 a 3 serie.</li><li>Potenza: nel sit-to-stand e nelle spinte la fase di salita è veloce, la discesa lenta.</li></ul>'+
+  '<h5>Sicurezza a casa</h5><ul><li>Controlla l’elastico prima di ogni seduta (tagli, zone sbiancate, maniglie); ancoralo alla porta chiusa che si apre dalla parte opposta; non lasciarlo mai andare di colpo.</li><li>Equilibrio sempre vicino al muro, al tavolo o allo schienale della sedia; spazio libero da tappeti e oggetti.</li><li>Respirazione fluida senza apnea (ipertensione); interrompi con dolore articolare acuto, dolore al petto o vertigini.</li><li>Condizioni del prontuario (osteoporosi, ernia o lombalgia, gonartrosi, spalla): valgono gli stessi adattamenti della palestra.</li></ul>'+
+  '<p>Ogni esercizio ha nella <b>legenda</b> della scheda (e in «Come si esegue» nel link dell’atleta) assetto, esecuzione, respirazione, sicurezza e la riga <b>«🏠 A casa»</b> con il materiale e l’elastico giusto. Dosaggi indicativi, da validare dal Personal Trainer.</p>']);
+ D.g=(D.g||'')+' Per chi si allena <b>solo a casa</b> c’è la fase «elastici e materiale minimo» (ultima sezione).'})();
+// 2. Rinnovo della scheda: si riparte sempre dall’impostazione completa (obiettivi, progressione, sedute, durata, luogo, sport e cardio)
+var RIN78={uid:null,sid:null,pg:'auto'};
+var R78PG=[['auto','Automatica dal bilancio della scheda svolta'],['std','Standard: +2,5% parte alta, +5% gambe'],['up','Più decisa: +5% parte alta, +7,5% gambe (carichi leggeri)'],['keep','Carichi confermati: lo stimolo nuovo viene dagli esercizi e dal mesociclo'],['cons','Consolidamento: carichi confermati e una serie in meno su complementari e isolamenti']];
+var r75P78=r75Prog;r75Prog=function(S,c){var P=r75P78(S,c),k=RIN78.pg;if(!k||k==='auto'||c.pq)return P;
+  var o=k==='std'?{up:0.025,lo:0.05,vol:0,keep:false}:k==='up'?{up:0.05,lo:0.075,vol:0,keep:false}:k==='keep'?{up:0,lo:0,vol:0,keep:false}:{up:0,lo:0,vol:-1,keep:true};
+  if(c.master){o.up=Math.min(o.up,0.025);o.lo=Math.min(o.lo,0.025)}
+  var lb=(R78PG.filter(function(x){return x[0]===k})[0]||['',''])[1];
+  return Object.assign({},P,o,{k:k==='cons'?'cons':'pt'+k,t:'Scelta del Personal Trainer: '+lb.charAt(0).toLowerCase()+lb.slice(1)+(c.master&&k==='up'?' (Over 55: al massimo +2,5%)':'')+'. Dal bilancio l’app proponeva: '+P.t.charAt(0).toLowerCase()+P.t.slice(1)})};
+var cbU78=carBoxU;carBoxU=function(box){return box&&box.id==='rncar'?find(RIN78.uid):cbU78(box)};
+function r78Html(u,sc){var R=moSort(moRows(u));if(!R.length)R=(u.obch||u.ob||[]).map(function(o){return {o:o,g:'',d:''}});if(!R.length)R=[{}];
+  var f=+sc.freq||sdObl(schedaDays(sc)).length||3,dur=+sc.dur||+u.tdur||'',lu=sc.luogo||u.luogo||'palestra',heq=sc.luogo?sc.heq:u.heq;
+  return '<section class="r78"><h4>⚙ Impostazione della scheda nuova</h4><p class="status" style="margin-top:0">Si riparte sempre da qui: i valori vengono dalla scheda svolta e dall’anamnesi, cambiali se serve. Con «Aggiorna anche l’anamnesi» restano per le prossime schede.</p>'+
+   '<h5>🎯 Obiettivi e scadenze</h5><div id="mol">'+R.map(moRowH).join('')+'</div><button type="button" class="addx" data-act="ob74add">+ Aggiungi un obiettivo con la sua scadenza</button><div class="info" id="moinfo" style="margin-top:10px" hidden></div>'+
+   '<h5>📈 Progressione dalla scheda precedente</h5><label class="fl">Come aumentare i carichi<select id="r78pg">'+R78PG.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===RIN78.pg?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select></label><p class="status" id="r78pgt"></p>'+
+   '<h5>📅 Sedute, durata e luogo</h5><div class="fg"><label class="fl">Allenamenti a settimana<select id="r78f">'+[1,2,3,4,5,6,7].map(function(n){return '<option'+(n===f?' selected':'')+'>'+n+'</option>'}).join('')+'</select></label>'+
+   '<label class="fl">Durata della seduta (min)<input id="r78d" type="number" min="15" max="300" step="5" inputmode="numeric" value="'+esc(dur)+'" placeholder="es. 60"></label>'+homeHtml('r78',lu,heq)+'</div>'+
+   '<h5>🏃 Altri sport e attività nella settimana</h5>'+tgs('r78sp',SPORTS,u.sp||[])+
+   '<div class="fg"><label class="fl">Altro sport o attività<input id="r78spalt" value="'+esc(u.spAlt||'')+'" placeholder="es. judo, pilates, ballo…"></label><label class="fl">Giorni a settimana<input id="r78sfq" type="number" min="0" max="7" step="1" value="'+esc(u.sfreq||'')+'"></label><label class="fl">Durata media (min)<input id="r78sdu" type="number" min="0" step="5" value="'+esc(u.sdur||'')+'"></label><label class="fl">Intensità media (RPE 1–10)<input id="r78srp" type="number" min="1" max="10" step="0.5" value="'+esc(u.srpe||'')+'"></label>'+
+   '<label class="fl full">Note su calendario, gare e giorni liberi<input id="r78scal" value="'+esc(u.scal||'')+'" placeholder="es. judo martedì e giovedì sera, gara il 15 marzo"></label></div>'+
+   '<p class="status" id="r78load"></p><h5>❤️ Cardio della settimana</h5>'+carEdit('rncar',u.card||[],u,null)+
+   '<label class="ychk" style="margin-top:10px"><input type="checkbox" id="r78an" checked> Aggiorna anche l’anamnesi dell’atleta con queste scelte</label><p class="status" id="r78hint"></p></section>'}
+function r78Read(){var sp=[].map.call(document.querySelectorAll('.tg[data-g="r78sp"][aria-pressed="true"]'),function(b){return b.getAttribute('data-v')}),v=function(id){var e=gid(id);return e?e.value.trim():''};
+  return {R:moRead(),pg:v('r78pg')||'auto',f:+v('r78f')||3,d:+v('r78d')||0,home:homeRead('r78'),sp:sp,spAlt:v('r78spalt'),sfreq:num(v('r78sfq')),sdur:num(v('r78sdu')),srpe:num(v('r78srp')),scal:v('r78scal'),card:carRead(gid('rncar')),an:!!(gid('r78an')&&gid('r78an').checked)}}
+function r78User(u,X){var ch=(Array.isArray(u.obch)?u.obch:(u.ob||[])).slice();X.R.forEach(function(r){if(r.o&&ch.indexOf(r.o)<0)ch.push(r.o)});
+  var nu=Object.assign({},u,{obl:moSort(X.R),obch:ch,tdur:X.d||u.tdur||'',luogo:X.home.lu,heq:X.home.heq,sp:X.sp,spAlt:X.spAlt,sfreq:X.sfreq,sdur:X.sdur,srpe:X.srpe,scal:X.scal,card:carList(X.card),agg:todayIso()}),D=moDerive(nu);
+  if(D){nu.gara=D.gara;nu.garad=D.garad;nu.ob=D.ob}return nu}
+function r78Hint(){var sc=findS(RINS);if(!sc||!gid('r78hint'))return;var X=r78Read(),n=sdObl(schedaDays(sc)).length,L=[],lu0=sc.luogo||'palestra';
+  if(X.f>n)L.push('Allenamenti a settimana da '+n+' a '+X.f+': alla scheda si aggiungono '+(X.f-n)+(X.f-n===1?' seduta costruita':' sedute costruite')+' dal profilo con lo stesso tipo di quelle svolte.');
+  else if(X.f<n)L.push(X.f+(X.f===1?' allenamento':' allenamenti')+' a settimana con '+n+' sedute diverse: si alternano a rotazione. Per cambiare split usa «⚡ Rigenera dal generatore».');
+  if(X.home.lu!==lu0)L.push(X.home.lu==='casa'?'Dalla palestra a casa: gli esercizi che non si fanno con gli attrezzi spuntati sono sostituiti con l’alternativa dello stesso movimento.':'Da casa alla palestra: gli esercizi restano, il generatore sfrutta di più l’attrezzatura completa.');
+  if(X.d)L.push('Le sedute si adattano a '+X.d+' minuti.');
+  var w=(+X.sfreq||0)*(+X.sdur||0);gid('r78load').textContent=w?'Sport e attività extra: circa '+w+' minuti a settimana'+(X.srpe?', carico ≈ '+Math.round(w*X.srpe)+' UA (minuti × RPE)':'')+'.':'';
+  gid('r78hint').textContent=L.join(' ')}
+var ro78=renewOpen;renewOpen=function(id){ro78(id);var sc=findS(id);if(!sc||RINS!==sc.id||!gid('rin_m'))return;var u=find(sc.uid);if(!u)return;
+  if(RIN78.sid!==sc.id)RIN78={uid:u.id,sid:sc.id,pg:'auto'};
+  var st0=gid('rinst');if(st0&&!document.querySelector('#modal .r78'))st0.insertAdjacentHTML('beforebegin',r78Html(u,sc));
+  var ok=gid('rinok');if(ok&&!gid('r78gen'))ok.insertAdjacentHTML('beforebegin','<button data-act="r78gen" id="r78gen" title="Scheda costruita da zero con queste impostazioni">⚡ Rigenera dal generatore</button>');
+  document.querySelector('#modal .mbox').classList.add('xl');try{moUpd()}catch(e){}r78Pg(sc);r78Hint()};
+function r78Pg(sc){var t=gid('r78pgt');if(!t)return;try{var u=find(sc.uid),c=profile(u),P=r75Prog(r75Sum(sc),c);t.textContent=P.t}catch(e){t.textContent=''}}
+document.addEventListener('change',function(e){var t=e.target;if(!t||!t.closest||!t.closest('#modal .r78'))return;var sc=findS(RINS);
+  if(t.id==='r78pg'){RIN78.pg=t.value;if(sc){r78Pg(sc);try{r75Fill(sc)}catch(x){}}}
+  if(t.id==='r78_lu'){var w=gid('r78_heqw');if(w)w.hidden=t.value!=='casa'}
+  r78Hint()});
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.closest&&t.closest('#modal .r78'))r78Hint()});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.tg[data-g="r78sp"],.tg[data-g="r78heq"]');if(t)setTimeout(r78Hint,0)});
+// aggiunge sedute fino agli allenamenti richiesti, dello stesso tipo di quelle svolte
+function r78Type(t){var b=String(t||'').replace(/ [A-F]$/,'').replace(/ \(.*\)$/,''),k=Object.keys(DTT).filter(function(x){return DT[x]&&DTT[x]===b})[0];return k||null}
+function r78Fit(B,c,X){var s=B.sc,rep=[],add=[];
+  s.days.forEach(function(d,j){var names=d.es.map(function(x){return x.n}).filter(Boolean);
+    d.es=d.es.map(function(x){var e=x.n&&EXI[ekey(x.n)];if(!e||okEx(e,c,3))return x;var h=injHit(e,c),b=h.lvl==='avoid'?(safeAlts(e.n,names,c,1)[0]||null):(altList(e.n,names,c,null,null).filter(function(z){return z.same||z.s>=2})[0]||null);
+      if(!b){rep.push((d.t||'Seduta '+(j+1))+': tolto «'+e.n+'» (nessuna alternativa con gli attrezzi indicati)');return null}
+      var e2=b.e,o;names.push(e2.n);if(e2.role===e.role)o=Object.assign({},x,{n:e2.n,p:e2.p,m:e2.m,nt:exNote(e2),k:''});else{var r=rowFrom(e2,c);o=Object.assign({},x,{n:e2.n,p:r.p,m:r.m,s:r.s,r:r.r,rpe:r.rpe,tg:r.tg,k:r.k,rec:r.rec,nt:r.nt})}
+      if(o.tg)o.tg=String(o.tg).replace(/\s*·?\s*≈ [\d,.]+ kg/g,'');rep.push((d.t||'Seduta '+(j+1))+': «'+e.n+'» → «'+e2.n+'»');return o}).filter(Boolean);if(!d.es.length)d.es=[{}]});
+  var obl=sdObl(s.days),n=obl.length;
+  if(X.f>n&&n){var types=obl.map(function(d){return r78Type(d.t)||'F'}),used={};s.days.forEach(function(d){d.es.forEach(function(x){if(x.n)used[x.n]=(used[x.n]||0)+1})});
+    for(var i=n;i<X.f;i++){var tp=types[i%types.length],tpl=DT[tp][i%DT[tp].length].map(slot),es=[],nm=0;tpl.forEach(function(sl){var e=pick(sl,c,used,es);if(e){es.push(e);used[e.n]=(used[e.n]||0)+1}});
+      var rows=es.map(function(e){if(e.role==='main'&&++nm>2)e=Object.assign({},e,{role:'acc'});return rowFrom(e,c)});
+      var base=DTT[tp],cnt=s.days.filter(function(d){return String(d.t||'').indexOf(base)===0}).length,t=base+' '+String.fromCharCode(65+cnt);
+      s.days.push({t:t,es:rows.length?rows:[{}],man:1});add.push(t)}}
+  s.freq=X.f;return {rep:rep,add:add}}
+async function r78Go(gen){var sc=findS(RINS);if(!sc)return;var u=find(sc.uid);if(!u)return;var X=r78Read();
+  if(obBadDates()){st('rinst','Indica la data della gara o la scadenza di ogni obiettivo (righe evidenziate).');var bd=document.querySelector('#mol .mor.miss .mo_d');if(bd)bd.focus();return}
+  RIN78.pg=X.pg;var nu=r78User(u,X);
+  if(X.an){if(!await obPutU(nu)){st('rinst',saveErr());return}}
+  if(gen){var td=todayIso(),start=sc.cambio&&sc.cambio>td?sc.cambio:td,go=function(){suid=nu.id;openGen();setTimeout(function(){var set=function(id,v){var i=gid(id);if(i&&v!==''&&v!=null){i.value=v;['input','change'].forEach(function(t){i.dispatchEvent(new Event(t,{bubbles:true}))})}};
+      set('sc_start',start);set('sc_f',Math.min(6,X.f));if(X.d)set('sc_dur',X.d);set('sc_lu',X.home.lu);
+      var lg=gid('sc_logic');if(lg&&!lg.getAttribute('data-man')){var S=r75Sum(sc),P=r75Prog(S,profile(nu));lg.value='Rinnovo di «'+(sc.nome||'scheda')+'»: '+P.t+'\n\n'+lg.value}},350)};
+    closeModal();if(cur==='ed'&&ED.dirty&&typeof guardGen==='function')guardGen(go);else go();return}
+  var m=(gid('rin_m')||{}).value||'auto',B=renewBuild(sc,nu,{meso:m,mw:+((gid('rin_w')||{}).value||8),fs:(gid('rin_f')||{}).value||'none'});
+  var c=profile(nu);c.home=homeOf(X.home.lu,X.home.heq);
+  B.sc.luogo=X.home.lu;B.sc.heq=X.home.lu==='casa'?X.home.heq.slice():[];if(X.d)B.sc.dur=X.d;B.sc.car=carList(X.card);
+  var F=r78Fit(B,c,X),lg=['IMPOSTAZIONE DEL RINNOVO: '+X.f+(X.f===1?' allenamento':' allenamenti')+' a settimana'+(X.d?', sedute di '+X.d+' minuti':'')+', '+homeTxt(X.home.lu,X.home.heq).charAt(0).toLowerCase()+homeTxt(X.home.lu,X.home.heq).slice(1)+'; obiettivi: '+(moAct(nu).map(function(r){return moLbl(r)+(r.d?' ('+fdate(r.d)+')':'')}).join(', ')||(nu.ob||[]).join(', ')||'—')+'; sport e attività extra: '+([].concat(X.sp.filter(function(s){return s!=='Altro'}),X.spAlt?[X.spAlt]:[]).join(', ')||'nessuno')+(X.sfreq&&X.sdur?', '+X.sfreq+' giorni × '+X.sdur+' min'+(X.srpe?' a RPE '+fnum(X.srpe):''):'')+(carList(X.card).length?'; cardio: '+carList(X.card).map(carTxt).join(' · '):'')+'.'];
+  if(F.add.length)lg.push('Sedute aggiunte per arrivare a '+X.f+' allenamenti: '+F.add.join(', ')+'.');
+  if(F.rep.length)lg.push('Adattamenti agli attrezzi e al profilo: '+F.rep.join('; ')+'.');
+  B.sc.logica=lg.join('\n')+'\n\n'+(B.sc.logica||'');closeModal();
+  cur='ed';ED.uid=nu.id;ED.sid=null;ED.day=0;ED.sg=null;ED.wk=0;ED.sc=B.sc;ED.dirty=true;gctx=c;
+  render();window.scrollTo(0,0);if(X.d&&typeof durFit==='function'){try{durFit(true)}catch(x){}}
+  renewReport(B.R);st('edstat','Scheda rinnovata con la nuova impostazione, non ancora salvata: controlla e premi «Salva scheda».'+(F.add.length?' Sedute aggiunte: '+F.add.join(', ')+'.':''))}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-act="rinok"],[data-act="r78gen"]');if(!a||!document.querySelector('#modal .r78'))return;e.stopImmediatePropagation();e.preventDefault();r78Go(a.getAttribute('data-act')==='r78gen')},true);
+(function(){var s=document.createElement('style');s.textContent='.r78{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--surface)}.r78 h4{margin:0 0 4px}.r78 h5{margin:14px 0 6px;font-size:14px}.r78 .tgs{margin-bottom:8px}.lhome{border-left:3px solid #4B0082;padding-left:8px}';document.head.appendChild(s)})();
 </script>
 </body>
 </html>
