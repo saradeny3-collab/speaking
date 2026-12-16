@@ -4637,7 +4637,64 @@ var EXRAW10=[
   ['Stretching polpacci alla parete','Stretching statico 20–30 s dopo l’allenamento, mai a freddo.'],['Allungamento flessori dell’anca','Stretching statico 20–30 s dopo la bici e la corsa.'],['Allungamento femorali con elastico','Stretching statico 20–30 s.'],
   ['Mobilità di spalla e colonna toracica','Mobilità delle articolazioni più sollecitate: spalle, anche e ginocchia.']].forEach(function(x){Z(x[0],x[1])});
 })();
-var EXDB=EXRAW.concat(EXRAW2,EXRAW3,EXRAW4,EXRAW5,EXRAW6,EXRAW7,EXRAW8,EXRAW9,EXRAW10).map(function(r,i){return {n:r[0],p:r[1],sub:r[2],m:r[3],sy:r[4]?r[4].split(','):[],lv:r[5],role:r[6],fl:r[7]?r[7].split(','):[],mp:r[8],ms:r[9],sc:r[10],as:r[11],ec:r[12],co:r[13],si:r[14],eq:(r[15]||EQO[r[0]]||'w').split(','),x:i>=EXRAW.length?1:0}});
+// ---- Esercizi glutei (fase 77), dalle sedute glutei A, B e C: entrano nella libreria e nella dispensa «Allenamento al femminile» ----
+var EXRAW11=[
+['Kas glute bridge','Hinge','hg','Glutei','Ischiocrurali',1,'acc','','Grande gluteo','Ischiocrurali, medio gluteo',
+ 'Variante corta dell’hip thrust: lavora solo nella parte alta del movimento, dove i glutei sono più accorciati.',
+ 'Schiena alta sulla panca come nell’hip thrust, bilanciere protetto sulle anche, tibie verticali con l’anca in alto.',
+ 'Scendi di pochi centimetri senza appoggiare il bacino: il movimento resta corto.',
+ 'Spingi dai talloni fino all’estensione completa e stringi i glutei per 2 secondi.',
+ 'Costole chiuse e mento giù: la spinta parte dall’anca, non dalla zona lombare.','b'],
+['Frog pump','Hinge','hg','Glutei','',1,'iso','','Grande gluteo','Medio gluteo, rotatori dell’anca',
+ 'Ponte a ripetizioni alte con le piante dei piedi unite: pompaggio dei glutei a fine seduta.',
+ 'Supino, piante dei piedi unite vicino ai glutei, ginocchia aperte; un manubrio sulle anche se serve.',
+ 'Riporta il bacino giù in modo controllato.',
+ 'Spingi le anche in alto e stringi i glutei in cima, senza inarcare la schiena.',
+ 'Ritmo costante, niente slancio con la zona lombare.','w,d'],
+['Cable kickback','Hinge','hg','Glutei','',1,'iso','lr','Grande gluteo','Medio gluteo, ischiocrurali',
+ 'Isolamento del grande gluteo al cavo, con la gamba che lavora indietro e un po’ verso l’esterno.',
+ 'Cavigliera al cavo basso, mani alla struttura, busto inclinato in avanti, bacino fermo.',
+ 'Riporta la gamba avanti lentamente.',
+ 'Porta la gamba indietro e leggermente fuori, punta del piede verso il basso, e stringi il gluteo.',
+ 'Niente slancio e niente iperestensione della schiena: si muove solo l’anca.','c'],
+['Kickback con elastico','Hinge','hg','Glutei','',1,'iso','lr','Grande gluteo','Medio gluteo',
+ 'Versione leggera del kickback, a casa o nel riposo attivo.',
+ 'In quadrupedia o in piedi con un appoggio, elastico intorno ai piedi o alle caviglie.',
+ 'Riporta la gamba lentamente, contro la resistenza dell’elastico.',
+ 'Spingi la gamba indietro stringendo il gluteo, bacino fermo.',
+ 'Movimento controllato, schiena neutra.','k'],
+['Abduzioni al cavo','Hinge','hg','Glutei','',1,'iso','lr','Medio e piccolo gluteo','Tensore della fascia lata',
+ 'Abduzione in piedi per la parte alta e laterale del gluteo, alternativa alla abductor machine.',
+ 'Cavigliera al cavo basso sulla caviglia lontana dalla macchina, busto leggermente inclinato, mano alla struttura.',
+ 'Torna lentamente senza far appoggiare il peso.',
+ 'Porta la gamba di lato e tieni 1 secondo in apertura.',
+ 'Il busto non si piega dall’altra parte: lavora l’anca.','c'],
+['Bulgarian split squat inclinato (focus glutei)','Squat','su','Glutei','Quadricipiti',2,'acc','lr','Grande gluteo, quadricipiti','Medio gluteo, adduttori',
+ 'Bulgarian con passo lungo e busto inclinato: sposta il lavoro dal quadricipite al gluteo.',
+ 'Piede posteriore sulla panca, passo lungo, busto inclinato in avanti di circa 30°, manubri in mano.',
+ 'Scendi in diagonale, indietro e giù, fino a sentire l’allungamento del gluteo della gamba avanti.',
+ 'Risali spingendo dal tallone della gamba avanti.',
+ 'Ginocchio in linea con il piede, senza cedere verso l’interno; parti a corpo libero.','d,w'],
+['Reverse lunge in deficit','Squat','su','Glutei','Quadricipiti',2,'acc','lr','Grande gluteo, quadricipiti','Medio gluteo, ischiocrurali',
+ 'Affondo indietro con il piede avanti su un rialzo basso: più escursione e più allungamento dei glutei.',
+ 'Piede anteriore su un rialzo basso e stabile (step o disco), manubri in mano, busto leggermente inclinato.',
+ 'Fai un passo lungo indietro e scendi lentamente.',
+ 'Torna su spingendo dal tallone del piede sul rialzo.',
+ 'Ginocchio anteriore in linea con il piede; rialzo basso.','d,w'],
+['Step-up alto controllato','Squat','su','Glutei','Quadricipiti',2,'acc','lr','Grande gluteo, quadricipiti','Medio gluteo, polpacci',
+ 'Salita su un box alto con discesa lenta: forza su una gamba con molto lavoro del gluteo.',
+ 'Box all’altezza del ginocchio o poco sopra, piede intero sul box, manubri se serve.',
+ 'Scendi in 3 secondi, controllando il ginocchio.',
+ 'Sali spingendo solo con la gamba sul box, senza spinta del piede a terra.',
+ 'Box stabile; se il ginocchio cede verso l’interno, abbassa il box.','d,w'],
+['Hyperextension 45° focus glutei','Hinge','hg','Glutei','Ischiocrurali',1,'acc','','Grande gluteo','Ischiocrurali, erettori spinali',
+ 'Hyperextension con la schiena un po’ arrotondata e le punte fuori: il lavoro va ai glutei invece che alla zona lombare.',
+ 'Anche sul cuscinetto, punte dei piedi verso l’esterno, schiena leggermente arrotondata, braccia al petto.',
+ 'Scendi lentamente piegando l’anca.',
+ 'Risali stringendo i glutei fino ad allineare il corpo, senza inarcare.',
+ 'Non salire con la zona lombare; un disco al petto quando diventa facile.','m']
+];
+var EXDB=EXRAW.concat(EXRAW2,EXRAW3,EXRAW4,EXRAW5,EXRAW6,EXRAW7,EXRAW8,EXRAW9,EXRAW10,EXRAW11).map(function(r,i){return {n:r[0],p:r[1],sub:r[2],m:r[3],sy:r[4]?r[4].split(','):[],lv:r[5],role:r[6],fl:r[7]?r[7].split(','):[],mp:r[8],ms:r[9],sc:r[10],as:r[11],ec:r[12],co:r[13],si:r[14],eq:(r[15]||EQO[r[0]]||'w').split(','),x:i>=EXRAW.length?1:0}});
 // Esercizi a catena posteriore classificati come complementari nel manuale CSEN
 ['Ponte glutei','Hyperextension 45°','Nordic curl'].forEach(function(n){EXDB.forEach(function(e){if(e.n===n)e.cx=1})});
 EXDB.forEach(function(e){var m=EXM[e.n];if(m)Object.assign(e,m)});
@@ -4678,6 +4735,7 @@ EXDB=EXDB.concat(WUX.map(function(r){return {n:r[0],p:'Mobilità',sub:'w',m:'',s
 var EXI={};EXDB.forEach(function(e){EXI[ekey(e.n)]=e});
 // Nomi della versione precedente e nomi usati nel repertorio CSEN, per le schede già salvate e per la ricerca
 EXI[ekey('Body row')]=EXI[ekey('Body row (trazioni orizzontali)')];
+[['Romanian deadlift','Stacco rumeno'],['Hip thrust bilanciere','Hip thrust'],['Abduzioni elastico','Abduzioni con elastico'],['Deficit reverse lunge','Reverse lunge in deficit'],['Kickback ai cavi','Cable kickback'],['Kas bridge','Kas glute bridge']].forEach(function(a){if(EXI[ekey(a[1])]&&!EXI[ekey(a[0])])EXI[ekey(a[0])]=EXI[ekey(a[1])]});
 [['Push up','Piegamenti'],['Piegamenti su braccia','Piegamenti'],['Distensioni panca orizzontale','Panca piana'],['Parallele per il petto','Dip alle parallele'],['Croci cavi incrociati','Croci ai cavi'],['Lat machine avanti','Lat machine'],['Pull up','Trazioni alla sbarra'],['Chin up','Trazioni presa supina (chin-up)'],
  ['Lat pulley','Pulley basso'],['Rematore 1 manubrio','Rematore manubrio'],['Pull down braccia tese','Pullover ai cavi'],['Lento avanti bilanciere','Military press'],['Dumbbell shoulder press','Lento manubri seduto'],['Shrugs','Scrollate (shrugs)'],['Hammer curl','Curl a martello'],['Push down poliercolina','Pushdown ai cavi'],
  ['French press bilanciere','French press'],['Squat libero','Squat'],['Deadlift','Stacco da terra'],['RDL','Stacco rumeno'],['Walking lunge','Affondi camminati'],['Step up','Step-up'],['Salite alla panca','Step-up'],['Plank & side plank','Plank']].forEach(function(a){EXI[ekey(a[0])]=EXI[ekey(a[1])]});
@@ -5448,7 +5506,7 @@ function cbUpd(){if(cur!=='gen'||!cbOn())return;var u=find(suid),L=cbClean(cbRea
 function cbPwHtml(P,ed){if(!P||!P.wk||!P.wk.length)return '<p class="status">Indica data di inizio e data della competizione (dopo l’inizio) per costruire il programma settimana per settimana.</p>';
   return '<p class="status" style="margin:0 0 10px">'+P.wk.length+(P.wk.length===1?' settimana':' settimane')+' fino alla gara del '+fdate(P.gara)+'. '+(ed?'La settimana 1 è quella modificabile qui sopra; le altre si modificano nell’editor dopo il salvataggio (menu «Settimana»).':'')+'</p>'+
    P.wk.map(function(x,i){return '<details class="pww"'+(i===0?' open':'')+'><summary>'+esc(cbWkLbl(x))+' · '+x.days.length+(x.days.length===1?' seduta':' sedute')+(x.cd&&x.cd.length?' · 🫀 '+x.cd.length+' cardio':'')+'</summary>'+(x.nt.length?'<p class="status" style="margin:6px 0">'+x.nt.map(esc).join(' · ')+'</p>':'')+
-    (i===0&&ed?'<p class="status">Sedute della settimana 1 qui sopra.</p>':x.days.map(function(d,j){return '<h4>Seduta '+(j+1)+(d.t?' — '+esc(d.t):'')+'</h4>'+exTable(d.es)}).join(''))+cdiTable(x,find(suid))+'</details>'}).join('')}
+    (i===0&&ed?'<p class="status">Sedute della settimana 1 qui sopra.</p>':x.days.map(function(d,j){return '<h4>Seduta '+(j+1)+(d.t?' — '+esc(d.t):'')+sdBadge(d)+'</h4>'+sdNts(d)+exTable(d.es)}).join(''))+cdiTable(x,find(suid))+'</details>'}).join('')}
 function cbBuild(){var u=find(suid),c=gctx,sp=gid('sc_sp').value,start=gid('sc_start').value||todayIso(),gara=cbGara(),f=+gid('sc_f').value||2,keep=gTouched?readDays():null;
   c.garad=gara;GW.pw=cbWeeks(u,c,sp,f,start,gara);if(GW.pw)cdiApply(GW.pw,u,c,cbClean(cbRead()),cdiRead(),cbwRead());
   var s=SPSI[sp],n1=GW.pw?GW.pw.wk[0].n:cbPh(s,gara,start);c.fase={sp:s,n:n1};
@@ -5478,7 +5536,7 @@ function cbSavedHtml(sc,u){var h='',w=sc.cbw||{},C=cbwCalc(w,sc.data,sc.gara);
   return h}
 function cbWeeksSaved(sc,u){var P=sc.pw,now=sc.data?Math.floor(ago(sc.data)/7)+1:1;if(!P||!P.wk)return '';
   return '<h4>📅 Programma settimana per settimana fino alla gara</h4><p class="status noprn">'+esc(cbTimeline(P).join(' · '))+'</p>'+P.wk.map(function(x){return '<details class="pww"'+(x.w===Math.max(1,Math.min(P.wk.length,now))?' open':'')+'><summary>'+esc(cbWkLbl(x))+'</summary>'+(x.nt&&x.nt.length?'<p class="status">'+x.nt.map(esc).join(' · ')+'</p>':'')+
-   x.days.map(function(d,j){return '<h4>Seduta '+(j+1)+(d.t?' — '+esc(d.t):'')+'</h4>'+exTable(d.es)}).join('')+cdiTable(x,u)+'</details>'}).join('')}
+   x.days.map(function(d,j){return '<h4>Seduta '+(j+1)+(d.t?' — '+esc(d.t):'')+sdBadge(d)+'</h4>'+sdNts(d)+exTable(d.es)}).join('')+cdiTable(x,u)+'</details>'}).join('')}
 function pwDays(sc,w){return sc&&sc.pw&&sc.pw.wk&&sc.pw.wk[w-1]?sc.pw.wk[w-1].days:schedaDays(sc)}
 function pwAllEs(sc){var a=[];(sc.pw&&sc.pw.wk||[]).forEach(function(x){a=a.concat(flatEs(x.days))});return a}
 // le settimane per il link dell’atleta (stesso formato di D)
@@ -5493,7 +5551,7 @@ function avCbBox(wk){if(!AV||!AV.WT)return '';var x=AV.WT[wk-1]||[],h='<div clas
 window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details.pww'),function(d){d.setAttribute('data-wo',d.open?'1':'');d.open=true})});
 window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details.pww'),function(d){if(d.getAttribute('data-wo')==='')d.open=false;d.removeAttribute('data-wo')})});
 // ---- editor: una settimana alla volta ----
-function edDaysOut(days){var o=days.map(function(d,j){var r={t:(d.t||'').trim()||('Seduta '+(j+1)),es:d.es.filter(function(x){return x.n&&String(x.n).trim()}).map(function(x){return Object.assign({},x,{n:String(x.n).trim()})})};if(d.dt)r.dt=d.dt;if(d.ph)r.ph=d.ph;return r}).filter(function(d){return d.es.length});
+function edDaysOut(days){var o=days.map(function(d,j){var r={t:(d.t||'').trim()||('Seduta '+(j+1)),es:d.es.filter(function(x){return x.n&&String(x.n).trim()}).map(function(x){return Object.assign({},x,{n:String(x.n).trim()})})};if(d.dt)r.dt=d.dt;if(d.ph)r.ph=d.ph;Object.assign(r,sdMeta(d));return r}).filter(function(d){return d.es.length});
   o.forEach(function(d){var gn=0;d.es.forEach(function(x,i){if(x.lk&&i>0){if(!d.es[i-1].g)d.es[i-1].g=++gn;x.g=d.es[i-1].g}});d.es.forEach(function(x){delete x.lk;delete x.auto;delete x.af})});return o}
 function edWkSel(s){if(!s.pw||!s.pw.wk||!s.pw.wk.length)return '';
   var PR=s.pw.ty==='prog';return '<div class="edwk"><label class="fl">Settimana del programma ('+(PR?'fino al cambio scheda del '+fdate(s.pw.cam):'fino alla gara del '+fdate(s.gara))+')<select id="edwk">'+s.pw.wk.map(function(x,i){return '<option value="'+i+'"'+(i===(ED.wk||0)?' selected':'')+'>'+esc(cbWkLbl(x))+'</option>'}).join('')+'</select></label>'+
@@ -7575,7 +7633,7 @@ function exTable(es){
 }
 function schedaBody(sc,u,crb){
   var days=schedaDays(sc),v2=!!(sc.days&&sc.days.length),es=flatEs(days),f=+sc.freq||1;
-  var h='<div class="status">'+(u?esc(u.n+' '+u.c)+' · ':'')+'inizio '+fdate(sc.data)+'<span class="noprn">'+(v2?' · '+f+(f===1?' seduta':' sedute')+' a settimana'+(sc.split?' · '+esc(sc.split):''):(f>1?' · '+f+' volte a settimana':''))+'</span></div>';
+  var h='<div class="status">'+(u?esc(u.n+' '+u.c)+' · ':'')+'inizio '+fdate(sc.data)+'<span class="noprn">'+(v2?' · '+f+(f===1?' seduta':' sedute')+' a settimana'+sdFacN(days)+(sc.split?' · '+esc(sc.split):''):(f>1?' · '+f+' volte a settimana':''))+'</span></div>';
   if(sc.sing)h+=ssBanner(sc);
   var lg=sc.logica||sc.note;if(lg)h+='<div class="noprn"><h4>Logica di lavoro</h4><div class="prot">'+esc(lg)+'</div></div>';
   if(sc.pw&&sc.pw.ty==='prog')h+=enTimesHtml(sc);
@@ -7586,12 +7644,14 @@ function schedaBody(sc,u,crb){
   var dsum=durSum(sc);if(dsum)h+='<p class="status"><b>⏱ '+esc(dsum.charAt(0).toUpperCase()+dsum.slice(1))+'.</b></p>';
   if(sc.dim&&sc.dim.on&&sc.dim.po)h+='<div class="noprn keyd"><h4>🎯 Obiettivo di dimagrimento</h4>'+dimHtml(dimCalc(sc.dim,u,sc.data,sc.cambio),true)+'</div>';
   if(sc.wuL&&sc.wuL.length)h+='<h4>Riscaldamento (warm-up)</h4>'+wuTable(sc.wuL,'wu');else if(sc.wu)h+='<h4>Riscaldamento (warm-up)</h4><div class="prot">'+esc(sc.wu)+'</div>';
-  if(sc.pw)h+=cbWeeksSaved(sc,u);else days.forEach(function(d,i){h+='<h4>'+(v2?'Seduta '+(i+1)+(d.t&&d.t!=='Seduta '+(i+1)?' — '+esc(d.t):''):'Esercizi')+'</h4>'+exTable(d.es)});
-  if(v2&&days.length!==f&&!sc.pw)h+='<p class="status noprn">Le '+days.length+' sedute si alternano a rotazione per arrivare a '+f+' allenamenti a settimana.</p>';
+  if(!sc.pw&&v2)h+=sdWeekHtml(days);
+  if(sc.pw)h+=cbWeeksSaved(sc,u);else days.forEach(function(d,i){h+='<h4>'+(v2?'Seduta '+(i+1)+(d.t&&d.t!=='Seduta '+(i+1)?' — '+esc(d.t):'')+sdBadge(d):'Esercizi')+'</h4>'+sdNts(d)+exTable(d.es)});
+  var nO77=sdObl(days).length;if(v2&&nO77!==f&&!sc.pw)h+='<p class="status noprn">Le '+nO77+' sedute obbligatorie si alternano a rotazione per arrivare a '+f+' allenamenti a settimana.</p>';
+  if(v2&&nO77<days.length&&!sc.pw)h+='<p class="status noprn">Sedute facoltative: si fanno solo se il recupero lo permette; non contano nelle sedute previste né nel volume per muscolo.</p>';
   if(sc.cdm==='car'&&sc.cdc&&sc.cdc.tp)h+='<h4>Cardio di fine seduta <small class="status">al posto del defaticamento</small></h4>'+finTable(sc.cdc,u);
   else if(sc.cdL&&sc.cdL.length)h+='<h4>Defaticamento (cool-down)</h4>'+wuTable(sc.cdL,'cd');else if(sc.cd)h+='<h4>Defaticamento (cool-down)</h4><div class="prot">'+esc(sc.cd)+'</div>';
   if(crb)h+=crb;else if(carList(sc.car).length)h+='<h4>Cardio della settimana</h4>'+carTable(sc.car,u);
-  if(es.some(function(e){return e.m}))h+='<div class="ptx"><h4>Volume settimanale per muscolo</h4>'+volHtml(es,f/days.length,u)+'</div>';
+  if(es.some(function(e){return e.m}))h+='<div class="ptx"><h4>Volume settimanale per muscolo</h4>'+volHtml(flatEs(sdObl(days).length?sdObl(days):days),f/(sdObl(days).length||days.length),u)+'</div>';
   h+='<h4>Legenda e guida all’esecuzione</h4>'+legendHtml(sc.pw?pwAllEs(sc):es,(sc.wuL||[]).concat(sc.cdL||[]));
   h+='<details class="glw"><summary>📖 Glossario dei termini tecnici</summary>'+glossHtml()+'</details>';
   return h;
@@ -7947,7 +8007,7 @@ function xlsxScheda(sc,u){
   var head=base.concat([]);if(PWM)head.push('Carichi fatti');else for(i=0;i<wk;i++)head.push('Sett. '+(i+1)+(dw.indexOf(i+1)>-1?' (scarico)':''));
   (PWM?sc.pw.wk:[{days:days}]).forEach(function(WK){var days=WK.days;if(PWM){var wb=[[cbWkLbl(WK)+(WK.nt&&WK.nt.length?' — '+WK.nt.join(' · '):''),8]];r=add(wb,hgt(wb[0][0],150));mer(r,0,N-1)}
   days.forEach(function(d,j){
-    var dn=d.t||'Seduta '+(j+1),t=days.length>1||d.t?'Seduta '+(j+1)+(d.t&&d.t!=='Seduta '+(j+1)?' — '+d.t:''):'Esercizi',bar=[[t,5]];for(i=1;i<N;i++)bar.push(['',5]);
+    var dn=(d.t||'Seduta '+(j+1))+(sdFac(d)?' (facoltativa)':''),t=days.length>1||d.t?'Seduta '+(j+1)+(d.t&&d.t!=='Seduta '+(j+1)?' — '+d.t:'')+(sdTxt(d)?' ('+sdTxt(d)+')':''):'Esercizi',bar=[[t,5]];for(i=1;i<N;i++)bar.push(['',5]);
     r=add(bar,22);mer(r,0,N-1);
     add(head.map(function(h){return [h,3]}),32);
     d.es.forEach(function(e){
@@ -7980,7 +8040,7 @@ function csvScheda(sc,u){
   row(['Sedute a settimana',String(sc.freq||1)+(sc.split?' · '+sc.split:'')]);if(sc.luogo==='casa')row(['Dove si allena',homeTxt(sc.luogo,sc.heq)]);carList(sc.car).forEach(function(x){row(['Cardio',carTxt(x)])});row([]);
   var h=['Seduta','Esercizio','Serie','Ripetizioni','Carico target (%1RM / RIR)','Recupero (s)','Note esecutive'];var i;if(PWM){h.unshift('Settimana');h.push('Carichi fatti')}else for(i=0;i<wk;i++)h.push('Sett. '+(i+1)+(dw.indexOf(i+1)>-1?' (scarico)':''));row(h);
   if(PWM)sc.pw.wk.forEach(function(WK){WK.days.forEach(function(d,j){d.es.forEach(function(e){row([cbWkLbl(WK),d.t||'Seduta '+(j+1),(e.g?'SS '+String.fromCharCode(64+(+e.g))+' · ':'')+e.n,e.s,e.r,tgK(e),e.rec,e.nt||'',logCell(sc,WK.w,j,e.n)])})});(WK.cd||[]).forEach(function(s){row([cbWkLbl(WK),'Cardio integrativo · '+cdiDayLbl(s),s.t+' · '+s.mz,'',s.dur+' min',cdiInt(s,u),'',s.pr+(s.q?' · '+s.q:''),''])})});
-  else days.forEach(function(d,j){d.es.forEach(function(e){var r=[d.t||'Seduta '+(j+1),(e.g?'SS '+String.fromCharCode(64+(+e.g))+' · ':'')+e.n,e.s,e.r,tgK(e),e.rec,e.nt||''];for(i=0;i<wk;i++)r.push(logCell(sc,i+1,j,e.n));row(r)})});
+  else days.forEach(function(d,j){d.es.forEach(function(e){var r=[(d.t||'Seduta '+(j+1))+(sdFac(d)?' (facoltativa)':''),(e.g?'SS '+String.fromCharCode(64+(+e.g))+' · ':'')+e.n,e.s,e.r,tgK(e),e.rec,e.nt||''];for(i=0;i<wk;i++)r.push(logCell(sc,i+1,j,e.n));row(r)})});
   return new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'});
 }
 async function expScheda(id,kind){
@@ -8099,8 +8159,8 @@ function edChips(){var b=gid('edchips');if(!b)return;var q=ED.q.toLowerCase().tr
 function edF(k,l,v,t){return '<label class="fl">'+l+'<input data-sf="'+k+'" type="'+(t||'text')+'" value="'+esc(v||'')+'"></label>'}
 function edA(k,l,v,act){return '<div class="fl full"><span>'+l+(act?' <button type="button" class="mini" data-act="'+act+'">Scrivi in automatico</button>':'')+'</span><textarea data-sf="'+k+'" aria-label="'+esc(l)+'">'+esc(v||'')+'</textarea></div>'}
 function edTabs(){var s=ED.sc;return s.days.map(function(d,i){var n=d.es.filter(function(x){return x.n}).length;
-  return '<button type="button" role="tab" data-edd="'+i+'" aria-selected="'+(i===ED.day)+'"><span>Seduta '+(i+1)+'</span><b>'+esc(d.t||('Seduta '+(i+1)))+'</b><i>'+n+(n===1?' esercizio':' esercizi')+'</i></button>'}).join('')+
-  '<button type="button" class="dtadd" data-act="edaddday">+ Seduta</button>'}
+  return '<button type="button" role="tab" data-edd="'+i+'" aria-selected="'+(i===ED.day)+'"><span>Seduta '+(i+1)+'</span><b>'+esc(d.t||('Seduta '+(i+1)))+'</b><i>'+n+(n===1?' esercizio':' esercizi')+'</i>'+(sdFac(d)?'<i class="sdtf">facoltativa</i>':'')+'</button>'}).join('')+
+  '<button type="button" class="dtadd" data-act="edaddday" title="Aggiungi una seduta obbligatoria o facoltativa">+ Seduta</button>'}
 function edRows(){
   var es=ED.sc.days[ED.day].es,names=es.map(function(z){return z.n}).filter(Boolean),o=function(list,v){return '<option value="">—</option>'+list.map(function(m){return '<option'+(v===m?' selected':'')+'>'+m+'</option>'}).join('')};
   return es.map(function(x,i){var g=x.lk||(es[i+1]&&es[i+1].lk),v=function(f){return esc(x[f]==null?'':x[f])};
@@ -8128,7 +8188,7 @@ function edReplace(i,n){
   D.es[i]=Object.assign(o,keep,{lk:x.lk});edMark();edRefresh();st('edstat','Sostituito «'+(was||'esercizio')+'» con «'+e.n+'». Modifiche non salvate.');
 }
 function edWuExtra(){return ED.sc?(ED.sc.wuL||[]).concat(ED.sc.cdm==='car'?[]:ED.sc.cdL||[]):[]}
-function edVolHtml(){var s=ED.sc,n=s.days.length||1,f=+s.freq||n,es=flatEs(s.days).filter(function(x){return x.n});
+function edVolHtml(){var s=ED.sc,DO=sdObl(s.days).length?sdObl(s.days):s.days,n=DO.length||1,f=+s.freq||n,es=flatEs(DO).filter(function(x){return x.n});
   return (n!==f?'<p class="status" style="margin-top:0">'+n+(n===1?' seduta diversa':' sedute diverse')+' per '+f+(f==1?' allenamento':' allenamenti')+' a settimana: il volume tiene conto della rotazione.</p>':'')+volHtml(es,f/n,find(ED.uid))}
 function edRefresh(){if(!gid('edrows'))return;var D=ED.sc.days[ED.day];gid('edrows').innerHTML=edRows();gid('edtabs').innerHTML=edTabs();setLeg(gid('edleg'),legendHtml(D.es,edWuExtra()));gid('edvol').innerHTML=edVolHtml();edInjUpd();sgFit();durUpd()}
 function edBody(){
@@ -8147,7 +8207,7 @@ function edBody(){
   h+=edWkSel(s)+'<div id="edinj"></div><div class="dtabs" id="edtabs" role="tablist" aria-label="Sedute">'+edTabs()+'</div>';
   h+='<section class="asec day"><div class="dayh"><span class="kick">Seduta '+(ED.day+1)+'</span><input class="day_t" data-sf="dayt" aria-label="Nome della seduta" value="'+esc(D.t)+'">'+(s.ss&&s.ss.cy?'<label class="status" style="display:inline-flex;gap:6px;align-items:center">Data <input type="date" data-sf="dayd" aria-label="Data della seduta" value="'+esc(D.dt||'')+'"></label>':'')+'<span class="sp"></span>'+
    '<button type="button" class="mini" data-act="edlib">Libreria esercizi</button><button type="button" class="mini" data-act="edblock">+ Blocco</button><button type="button" class="mini" data-act="eddupday">Duplica seduta</button><button type="button" class="mini" data-act="edrmday"'+(s.days.length>1?'':' disabled')+'>Elimina seduta</button></div>'+
-   '<div class="exs" id="edrows">'+edRows()+'</div>'+
+   (s.ss?'':sdEdRow(D,s))+'<div class="exs" id="edrows">'+edRows()+'</div>'+
    '<div class="genbar"><button type="button" class="addx" data-act="edaddex">+ Aggiungi esercizio</button><button type="button" class="addx" data-act="edblock">+ Aggiungi blocco</button><button type="button" class="addx" data-act="edlib">Cerca nella libreria</button><button type="button" class="addx" data-act="flopened">📚 Libreria funzionale per sport</button></div></section>'+
    '<details class="asec edfold" data-ko="dur"'+(ED.open.dur===false?'':' open')+'><summary><b>⏱ Durata delle sedute</b><span class="status">'+(+s.dur?'richiesta '+s.dur+' min':'durata complessiva richiesta dal cliente')+'</span></summary><div class="fg" style="margin-top:12px">'+edF('dur','Durata complessiva della seduta (min)',s.dur,'number')+'</div><div id="eddur" style="margin-top:12px"></div><div class="genbar"><button type="button" class="btn sm blk" data-act="durfit">⚖ Adatta le sedute alla durata</button></div></details>';
   h+='<details class="asec edfold" data-ko="wu"'+(ED.open.wu===false?'':' open')+'><summary><b>Riscaldamento e fine seduta</b><span class="status">'+(s.cdm==='car'?'riscaldamento dalla libreria · cardio al posto del defaticamento':'esercizi dalla libreria · massimo 10 minuti ciascuno · validi per tutta la scheda')+'</span></summary>'+
@@ -8225,7 +8285,8 @@ function addBlock(id){
   if(id==='c2010'){c20Open({ed:1});return}
   var b=BLK.filter(function(x){return x.id===id})[0];if(!b||!ED.sc)return;
   var D=ED.sc.days[ED.day],c=gctx||profile({}),used=edUsed(),day=D.es.filter(function(x){return x.n}).map(function(x){return {n:x.n}}),rows=[];
-  if(b.empty){for(var i=0;i<b.empty;i++)rows.push({lk:i>0})}
+  if(b.glu){rows=gluRows(b.glu,c).rows}
+  else if(b.empty){for(var i=0;i<b.empty;i++)rows.push({lk:i>0})}
   else if(b.rows){b.rows.forEach(function(x){var e=EXI[ekey(x[0])];if(!e||!okEx(e,c,3))return;var r=edRowFrom(e,c);spDose(r,x[1],e,c);r.af={s:r.s,r:r.r,rpe:r.rpe,tg:r.tg,k:r.k,rec:r.rec};if(x[2]&&rows.length)r.lk=true;rows.push(r)})}
   else if(b.mob){var need=c.mob.length?c.mob:['mh','ms','mi','mk'];
     EXDB.filter(function(e){return e.role==='mob'&&okEx(e,c,3)&&!day.some(function(x){return x.n===e.n})}).map(function(e){return {e:e,s:need.filter(function(m){return hasF(e,m)}).length*2-(used[e.n]||0)}})
@@ -8281,7 +8342,7 @@ document.addEventListener('click',function(e){
   if(k==='ednew')guardGen(function(){edNew();renderEd()});
   else if(k==='edgen')guardGen(function(){ED.dirty=false;suid=ED.uid;openGen()});
   else if(!s)return;
-  else if(k==='edaddday'){s.days.push({t:'Seduta '+(s.days.length+1),es:[{}]});ED.day=s.days.length-1;ED.sg=null;edMark();renderEd()}
+  else if(k==='edaddday'){if(!(s.ss&&s.ss.cy)){smOpen();return}s.days.push({t:'Seduta '+(s.days.length+1),es:[{}]});ED.day=s.days.length-1;ED.sg=null;edMark();renderEd()}
   else if(k==='eddupday'){var cp=JSON.parse(JSON.stringify(D));cp.t=(D.t||'Seduta')+' (copia)';s.days.splice(ED.day+1,0,cp);ED.day++;ED.sg=null;edMark();renderEd()}
   else if(k==='edrmday'){if(s.days.length<2)return;var n=D.es.filter(function(x){return x.n}).length;
     modal('<h3>Eliminare la seduta?</h3><p>«'+esc(D.t)+'» e '+(n===1?'il suo esercizio':'i suoi '+n+' esercizi')+' verranno tolti dalla scheda. Diventa definitivo solo quando salvi.</p><div class="mrow"><button data-act="mclose">Annulla</button><button class="danger" data-act="edrmdayok">Elimina seduta</button></div>')}
@@ -8680,8 +8741,8 @@ function avRender(){
    (AV.P?'<div class="avfl"><button type="button" class="btn sm" data-act="avpdf">📄 Scarica il PDF</button><button type="button" class="btn sm" data-act="avxls">📊 Scarica l’Excel</button></div><p class="status" id="avfst" role="status" style="margin:6px 0 0;font-size:13px"></p>':'')+
    (AV.live?'<p class="avnet" id="avnet" role="status">'+esc(AVNT||'I kg e le ripetizioni che segni arrivano in automatico al tuo PT.')+'</p>':'')+
    avCbBox(wk)+(avFw(wk)?'<div class="avdl avfem"><b>'+esc(avFw(wk)[0])+'</b><br>'+esc(avFw(wk)[1])+'<br><small>Se il ciclo arriva prima o dopo, avvisa il tuo PT: conta sempre come ti senti.</small></div>':'')+avFbBox()+(AV.fe?'<div class="avdl avfe">🗄 Questa scheda è terminata il '+fdate(AV.fe)+'. Chiedi al tuo Personal Trainer la scheda nuova.</div>':'')+(dw.indexOf(wk)>-1?'<div class="avdl">Settimana di scarico: stessi esercizi con circa il 40% di serie in meno (già tolte qui sotto) e carichi un po’ più leggeri (RPE 6–7, RIR 3–4). Serve a smaltire la fatica e far arrivare la supercompensazione.</div>':'')+'</div>'+
-   (D.length>1?'<div class="avtabs" role="tablist">'+D.map(function(x,j){return '<button role="tab" data-avd="'+j+'" aria-selected="'+(j===di)+'">'+esc(x[0]||'Seduta '+(j+1))+'</button>'}).join('')+'</div>':'')+
-   avWuList(AV.W,AV.wt,'🔥 Riscaldamento');
+   (D.length>1?'<div class="avtabs" role="tablist">'+D.map(function(x,j){return '<button role="tab" data-avd="'+j+'" aria-selected="'+(j===di)+'">'+esc(x[0]||'Seduta '+(j+1))+(x[2]&&x[2].f?' <small class="sdtf">facoltativa</small>':'')+'</button>'}).join('')+'</div>':'')+
+   avSdBox(d,D)+avWuList(AV.W,AV.wt,'🔥 Riscaldamento');
   var cx=avCtx();
   h+=d[1].map(function(e,j){
     var k=di+'|'+e[0],sets=lg[k]||[],n=avRtN(avNum(e[1]),EXI[ekey(e[0])],wk),g=e[8],ex=EXI[ekey(e[0])],done=0,rows='',pv=avPrev(k,wk),tr=String(e[2]||'rip').slice(0,8);
@@ -11891,7 +11952,7 @@ var TPLP=[
  {id:'tv',n:'Travel / outdoor · elastici e TRX (estate)',cat:'Viaggio / outdoor',u:{liv:'Intermedio (6–24 mesi)',luogo:'casa',heq:['ela','trx','tap']},mac:'est',f:3,sp:'Full Body',w:3,d:'Mantenimento con corpo libero, elastici e TRX.'}];
 function tplAll(){return SCH.filter(function(x){return x.uid==='__tpl'}).sort(function(a,b){return (b.ts||0)-(a.ts||0)})}
 function tplDays(days){return days.map(function(d,j){var gn=0,es=d.es.filter(function(x){return x.n}).map(function(x){var o=Object.assign({},x);delete o.auto;delete o.af;return o});
-  es.forEach(function(x,i){if(x.lk&&i>0){if(!es[i-1].g)es[i-1].g=++gn;x.g=es[i-1].g}});es.forEach(function(x){delete x.lk;x.k='';x.tg=String(x.tg||'').replace(/\s*·?\s*≈ [\d,.]+ kg/g,'')});return {t:d.t||'Seduta '+(j+1),es:es}}).filter(function(d){return d.es.length})}
+  es.forEach(function(x,i){if(x.lk&&i>0){if(!es[i-1].g)es[i-1].g=++gn;x.g=es[i-1].g}});es.forEach(function(x){delete x.lk;x.k='';x.tg=String(x.tg||'').replace(/\s*·?\s*≈ [\d,.]+ kg/g,'')});return Object.assign(sdMeta(d),{t:d.t||'Seduta '+(j+1),es:es})}).filter(function(d){return d.es.length})}
 function tplFlat(days){var f=[];days.forEach(function(d,i){d.es.forEach(function(x){f.push(Object.assign({d:i},x))})});return f}
 function tplLogic(t){return String(t||'').split('\n').filter(function(l){return !/infortun|fastidio|PAR-Q|Shoulder|Overhead|Plank sotto|Pull-up|Thomas|ASLR|Single Leg|anamnesi|preferenza del cliente|Assegnato dal template|Sostituzioni per il profilo|Over 55 \(|1RM stimat|prontuario|Macrociclo annuale|Scheda da viaggio/i.test(l)}).join('\n')}
 function tplFromPreset(P){var u=Object.assign({id:'__tpl',n:'',c:''},P.u),c=profile(u),sp=P.sp==='m55'?SPS.m55:P.sp;
@@ -13789,7 +13850,7 @@ function enGen(){if(!enOn()||!gid('days'))return;var u=find(suid),c=gctx,sp=gid(
 function enPwHtml(P,ed){if(!P||!P.wk||!P.wk.length)return '';
   return '<p class="status" style="margin:0 0 10px">'+P.wk.length+(P.wk.length===1?' settimana':' settimane')+' dal '+fdate(P.start)+' al cambio scheda del '+fdate(P.cam)+(P.gara?' (gara il '+fdate(P.gara)+')':'')+'. '+(ed?'La settimana 1 è quella qui sopra: modificandola, le altre settimane si ricalcolano da sole con gli incrementi. Lo stesso programma lo vede l’atleta nel link, settimana per settimana.':'')+'</p>'+
    P.wk.map(function(x,i){return '<details class="pww"'+(i===0?' open':'')+'><summary>'+esc(cbWkLbl(x))+'</summary>'+(x.nt.length?'<p class="status" style="margin:6px 0">'+x.nt.map(esc).join(' · ')+'</p>':'')+
-    (i===0&&ed?'<p class="status">Sedute della settimana 1 qui sopra.</p>':x.days.map(function(d,j){return '<h4>Seduta '+(j+1)+(d.t?' — '+esc(d.t):'')+'</h4>'+exTable(d.es)}).join(''))+'</details>'}).join('')}
+    (i===0&&ed?'<p class="status">Sedute della settimana 1 qui sopra.</p>':x.days.map(function(d,j){return '<h4>Seduta '+(j+1)+(d.t?' — '+esc(d.t):'')+sdBadge(d)+'</h4>'+sdNts(d)+exTable(d.es)}).join(''))+'</details>'}).join('')}
 function enLogic(P){if(!P)return '';var sf=P.soft;
   return 'Progressione settimana per settimana dal '+fdate(P.start)+' al cambio scheda del '+fdate(P.cam)+' ('+P.wk.length+(P.wk.length===1?' settimana':' settimane')+': '+P.wk.map(function(x){return x.w+' '+x.tp}).join(', ')+'). '+
    'Uscite continue di corsa, bici, nuoto ed ergometri: +'+(sf?5:10)+'% di distanza o tempo a settimana (regola del 10%); ripetute e stazioni: una serie in più a settimana, al massimo +'+(sf?1:2)+'; '+(sf?'carichi di forza fermi (PAR-Q con un «Sì» o Over 55)':'forza +2,5% dei carichi a settimana (kg dal 1RM o percentuale), isolamenti invariati')+'. '+
@@ -14873,7 +14934,7 @@ function r75DW(sc,w){try{if(sc.pw&&typeof pwDays==='function'){var D=pwDays(sc,w
 function r75Sum(sc){var W=weeksOf(sc),we=r75Wk(sc),L=ALOG[sc.id],lg=L&&L.l||{},o={W:W,we:we,plan:0,done:0,pct:null,ex:[],prog:null,rir:null,any:false,cloud:!!(sc.atok&&!sc.aoff)};
   var has=function(Lw,k){return !!logSets((Lw||{})[k])};
   o.any=Object.keys(lg).some(function(w){var Lw=lg[w]||{};return Object.keys(Lw).some(function(k){return has(Lw,k)})});
-  for(var w=1;w<=we;w++){var D=r75DW(sc,w),Lw=lg[w]||{},S={};Object.keys(Lw).forEach(function(k){if(has(Lw,k))S[k.split('|')[0]]=1});o.plan+=D.length;o.done+=Math.min(D.length,Object.keys(S).length)}
+  for(var w=1;w<=we;w++){var D=r75DW(sc,w),Lw=lg[w]||{},S={};Object.keys(Lw).forEach(function(k){if(has(Lw,k))S[k.split('|')[0]]=1});var nO=0,dO=0;D.forEach(function(d,i){if(d&&d.op==='f'){o.fp=(o.fp||0)+1;if(S[i])o.fd=(o.fd||0)+1}else{nO++;if(S[i])dO++}});o.plan+=nO;o.done+=dO}
   if(o.any&&o.plan)o.pct=Math.min(100,Math.round(o.done/o.plan*100));
   var Dx=rDiary(sc,1);Object.keys(Dx.ex).forEach(function(n){var x=Dx.ex[n],ws=Object.keys(x).map(Number).sort(function(a,b){return a-b});if(ws.length<2)return;var a=x[ws[0]],b=x[ws[ws.length-1]];if(a>0)o.ex.push({n:n,a:a,b:b,d:(b/a-1)*100,w:ws.length})});
   o.ex.sort(function(a,b){return b.d-a.d});
@@ -14907,12 +14968,12 @@ function r75Meso(m0,c,PG,O,mw){var om=O&&R75OM[O.o]||'',alt=m0==='forza'?'ipertr
   return {m:c.ob.indexOf('Ipertrofia')>-1&&c.ob.indexOf('Forza')<0?'forza':'ipertrofia',t:'dagli obiettivi dell’anamnesi'}}
 function r75Cons(days){days.forEach(function(d){(d.es||[]).forEach(function(x){var e=EXI[ekey(x.n)];if(e&&(e.role==='acc'||e.role==='iso')&&(+x.s||0)>2){x.s=(+x.s)-1;if(x.af)x.af.s=x.s}})})}
 function r75Lg(S,PG,O,MZ,meso,start,len){var end=addDays(start,len),cut=O&&O.d&&O.d>start&&O.d<end;
-  return 'BILANCIO DELLA SCHEDA SVOLTA: '+(S.we?'settimane svolte '+S.we+' di '+S.W:'scheda appena iniziata')+(S.pct!=null?', sedute segnate dall’atleta '+S.done+' su '+S.plan+' ('+S.pct+'%)':S.any?'':', nessun carico segnato dal link')+
+  return 'BILANCIO DELLA SCHEDA SVOLTA: '+(S.we?'settimane svolte '+S.we+' di '+S.W:'scheda appena iniziata')+(S.pct!=null?', sedute segnate dall’atleta '+S.done+' su '+S.plan+' ('+S.pct+'%)'+(S.fp?', sedute facoltative fatte '+(S.fd||0)+' su '+S.fp:''):S.any?'':', nessun carico segnato dal link')+
    (S.ex.length?'; 1RM stimato (Epley) dalla prima all’ultima settimana: '+S.ex.slice(0,6).map(function(x){return x.n+' '+fnum(Math.round(x.a))+' → '+fnum(Math.round(x.b))+' kg ('+f75p(x.d)+')'}).join(', '):'')+(S.rir?'; RIR reale rispetto al previsto: '+(S.rir.d>=0?'+':'−')+fnum(Math.abs(Math.round(S.rir.d*10)/10))+' in media su '+S.rir.n+' serie':'')+'.\n'+
    'PROGRESSIONE: '+PG.t+'\n'+
    'OBIETTIVO: '+(O?'«'+O.lbl+'»'+(O.o&&O.g?' ('+O.o.toLowerCase()+')':'')+(O.d?' entro il '+fdate(O.d)+' ('+O.w+(O.w===1?' settimana':' settimane')+' dall’inizio)':' senza data')+(O.n>1?', poi altri '+(O.n-1)+(O.n===2?' obiettivo':' obiettivi'):''):'non indicato nell’anamnesi')+'. Mesociclo '+R75MN[meso].toLowerCase()+': '+MZ.t+'.'+(cut?' Cambio scheda alla scadenza dell’obiettivo ('+fdate(O.d)+'): dopo, la scheda nuova riparte dal successivo.':'')}
 function r75Html(S,PG,O,MZ,full){var li=[];
-  li.push('<b>Svolta</b>: '+(S.we?(S.we===1?'1 settimana completa':S.we+' settimane complete')+' su '+S.W:'appena iniziata')+(S.pct!=null?' · sedute segnate '+S.done+' su '+S.plan+' <span class="vs '+(S.pct>=75?'ok':S.pct>=50?'hi':'lo')+'">'+S.pct+'%</span>':S.any?'':' · '+(S.cloud?'nessun carico segnato dal link':'senza il link sempre aggiornato')));
+  li.push('<b>Svolta</b>: '+(S.we?(S.we===1?'1 settimana completa':S.we+' settimane complete')+' su '+S.W:'appena iniziata')+(S.pct!=null?' · sedute segnate '+S.done+' su '+S.plan+' <span class="vs '+(S.pct>=75?'ok':S.pct>=50?'hi':'lo')+'">'+S.pct+'%</span>'+(S.fp?' · facoltative '+(S.fd||0)+' su '+S.fp:''):S.any?'':' · '+(S.cloud?'nessun carico segnato dal link':'senza il link sempre aggiornato')));
   if(S.ex.length)li.push('<b>Forza</b> (1RM stimato, prima → ultima settimana): mediana '+f75p(S.prog)+' · '+S.ex.slice(0,full?8:3).map(function(x){return esc(x.n)+' '+fnum(Math.round(x.a))+' → '+fnum(Math.round(x.b))+' kg <span class="vs '+(x.d>=2?'ok':x.d>=0?'hi':'lo')+'">'+f75p(x.d)+'</span>'}).join(' · '));
   if(S.rir)li.push('<b>RIR</b> reale rispetto al previsto: '+(S.rir.d>=0?'+':'−')+fnum(Math.abs(Math.round(S.rir.d*10)/10))+' in media ('+S.rir.n+' serie)');
   li.push('<b>Obiettivo</b>: '+(O?esc(O.lbl)+(O.o&&O.g?' ('+esc(O.o.toLowerCase())+')':'')+(O.d?' · '+fdate(O.d)+' · '+(O.w?'tra '+O.w+(O.w===1?' settimana':' settimane'):'questa settimana')+' dall’inizio della scheda nuova':' · senza data'):'non indicato')+(MZ?' · mesociclo '+R75MN[MZ.m].toLowerCase()+' ('+esc(MZ.t)+')':''));
@@ -14963,6 +15024,164 @@ var nt75=ntfCheck;ntfCheck=function(force){nt75(force);try{if(ntfState()!=='on'|
   var o={body:L.slice(0,4).map(function(r){return r.u.n+' '+r.u.c+' · «'+(r.sc.nome||'Scheda')+'» '+leftTxt(r.left)}).join(' · ')+(L.length>4?' e altre '+(L.length-4):'')+'. Prepara il rinnovo.',tag:'spk-pav'};
   try{var n=new Notification('S.peaking · cambio scheda in arrivo',o);n.onclick=function(){window.focus();cur='start';render()}}catch(e){if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.showNotification('S.peaking · cambio scheda in arrivo',o)}).catch(function(){})}}catch(e){}};
 (function(){var s=document.createElement('style');s.textContent='#r75c .drx{display:flex;gap:8px;flex-wrap:wrap}#r75c .dr small{display:block;white-space:normal;overflow:visible;text-overflow:clip}.r75s{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut,#bbb)}.r75s select{width:auto;min-height:36px;padding:4px 8px}.r75b{margin:0 0 12px}.r75l{margin:6px 0 4px;padding-left:18px}.r75l li{margin:3px 0}@media print{#r75c{display:none}}';document.head.appendChild(s)})();
+// ---- Fase 77: esercizi glutei della dispensa e sedute manuali obbligatorie o facoltative ----
+// Programma glutei: seduta A (pesante) e B (forma alta e pump) obbligatorie, C (riposo attivo) facoltativa.
+// Ogni riga: [esercizio, dosaggio, collegato in superserie alla riga sopra, alternative se l’esercizio non va per il profilo]
+var GLU={
+ A:{t:'Glutei A · pesante',op:'o',min:'65–70',d:'Hip thrust, stacco rumeno e Bulgarian inclinato pesanti, poi kickback ai cavi e abduzioni: 65–70 minuti.',
+  n:'Riscaldamento di 8′: bike o corda leggera 3′, ponte glutei 2 × 12, abduzioni con elastico 2 × 15, squat a corpo libero 1 × 10; sul primo esercizio serie di avvicinamento al 40, 60 e 80% del carico. Progressione: quando chiudi tutte le serie al massimo delle ripetizioni con tecnica pulita, +2,5 kg su hip thrust e stacco rumeno, +1–2 kg ai manubri, una tacca a cavi e macchine.',
+  rows:[['Hip thrust',{s:4,r:'6-8',rir:'1–2',rec:150,rt:'2–3 min',tg:'Pausa 1 s in alto · ultima serie RIR 1'},0,['Kas glute bridge','Ponte glutei']],
+   ['Stacco rumeno',{s:3,r:'8-10',rir:'2',rec:120},0,['Stacco rumeno monopodalico','Pull-through ai cavi']],
+   ['Bulgarian split squat inclinato (focus glutei)',{s:3,r:'8-10 per lato',rir:'1–2',rec:90},0,['Bulgarian split squat','Affondi']],
+   ['Cable kickback',{s:2,r:'12-15 per lato',rec:60},0,['Kickback con elastico','Slanci al cavo basso']],
+   ['Abductor machine',{s:2,r:'15-20',rec:60,tg:'Pausa in apertura · ultima serie a cedimento tecnico'},0,['Abduzioni al cavo','Abduzioni con elastico']]]},
+ B:{t:'Glutei B · forma alta e pump',op:'o',min:'60–65',d:'Kas glute bridge, reverse lunge in deficit, step-up alto, hyperextension per i glutei, frog pump con abduzioni: 60–65 minuti.',
+  n:'Riscaldamento di 8′ come nella seduta A. Progressione: quando chiudi tutte le serie al massimo delle ripetizioni con tecnica pulita, aumenta il carico al passo più piccolo dell’attrezzo.',
+  rows:[['Kas glute bridge',{s:3,r:'10-12',rir:'1',rec:90,tg:'Pausa 2 s in alto'},0,['Hip thrust','Ponte glutei']],
+   ['Reverse lunge in deficit',{s:3,r:'10 per lato',rir:'2',rec:90},0,['Affondi','Bulgarian split squat']],
+   ['Step-up alto controllato',{s:2,r:'8-10 per lato',rec:90,tg:'Discesa in 3 s'},0,['Step-up']],
+   ['Hyperextension 45° focus glutei',{s:2,r:'12-15',rec:75,tg:'Disco al petto quando diventa facile'},0,['Hyperextension 45°','Pull-through ai cavi']],
+   ['Frog pump',{s:2,r:'20',rec:''},0,['Ponte glutei']],
+   ['Abduzioni con elastico',{s:2,r:'15',rec:60,tg:'Subito dopo il frog pump'},1,['Abduzioni al cavo']]]},
+ C:{t:'Glutei C · riposo attivo',op:'f',min:'20–30',d:'Ponte, abduzioni, kickback con elastico e frog pump a RIR 3–4, mai a cedimento: 20–30 minuti.',
+  n:'Solo se hai recuperato bene: con stanchezza, indolenzimento o sonno scarso saltala, quel giorno è riposo.',
+  rows:[['Ponte glutei',{s:3,r:'15',rir:'3–4',rec:45}],['Abduzioni con elastico',{s:3,r:'20',rir:'3–4',rec:45}],
+   ['Kickback con elastico',{s:2,r:'15 per lato',rir:'3–4',rec:45},0,['Slanci in quadrupedia']],['Frog pump',{s:2,r:'25',rir:'3–4',rec:45},0,['Ponte glutei']]]}};
+function gluRows(k,c){var G=GLU[k],rows=[],sw=[],miss=[];if(!G)return {rows:rows,sw:sw,miss:miss};c=c||profile({});
+  G.rows.forEach(function(x){var L=[x[0]].concat(x[3]||[]),e=null,i,y;for(i=0;i<L.length;i++){y=EXI[ekey(L[i])];if(y&&okEx(y,c,3)){e=y;break}}
+    if(!e){miss.push(x[0]);return}if(e.n!==x[0])sw.push(x[0]+' → '+e.n);
+    var r=edRowFrom(e,c);spDose(r,x[1],e,c);if(x[1].rec==='')r.rec='';r.af={s:r.s,r:r.r,rpe:r.rpe,tg:r.tg,k:r.k,rec:r.rec};if(x[2]&&rows.length)r.lk=true;rows.push(r)});
+  return {rows:rows,sw:sw,miss:miss}}
+BLK.splice(BLK.length-1,0,
+ {id:'gluA',t:'Glutei A · pesante (dispensa femminile)',d:GLU.A.d,glu:'A'},
+ {id:'gluB',t:'Glutei B · forma alta e pump (dispensa femminile)',d:GLU.B.d,glu:'B'},
+ {id:'gluC',t:'Glutei C · riposo attivo (dispensa femminile)',d:GLU.C.d,glu:'C'});
+// Generatore con la dispensa femminile: i nuovi esercizi entrano tra le scelte dei tre vettori (dopo quelli di prima)
+FEMV.h.push('Kas glute bridge','Frog pump');FEMV.v.push('Bulgarian split squat inclinato (focus glutei)','Reverse lunge in deficit','Step-up alto controllato');FEMV.f.push('Abduzioni al cavo');
+// Dispensa «Allenamento al femminile»: sezione del programma glutei ed esercizi segnati «Femminile»
+(function(){var Z=function(n,x){var e=EXI[ekey(n)];if(e)(DZX[e.n]=DZX[e.n]||[]).push(['Femminile',x])};
+ Z('Kas glute bridge','Programma glutei, seduta B: 3 × 10–12 con 2 s di pausa in alto, RIR 1. Movimento corto, solo nella parte alta.');
+ Z('Frog pump','Programma glutei: a fine seduta B (2 × 20, in superserie con le abduzioni) e nella seduta C (2 × 25).');
+ Z('Cable kickback','Programma glutei, seduta A: 2 × 12–15 per lato, recupero 60 s. Gamba indietro e leggermente fuori.');
+ Z('Kickback con elastico','Programma glutei, seduta C facoltativa: 2 × 15 per lato a RIR 3–4.');
+ Z('Abduzioni al cavo','Alternativa alla abductor machine nella seduta A (2 × 15–20): medio gluteo, parte alta e laterale.');
+ Z('Bulgarian split squat inclinato (focus glutei)','Programma glutei, seduta A: 3 × 8–10 per lato, RIR 1–2. Più inclinazione e passo lungo = più gluteo, meno quadricipite.');
+ Z('Reverse lunge in deficit','Programma glutei, seduta B: 3 × 10 per lato, RIR 2, recupero 90 s.');
+ Z('Step-up alto controllato','Programma glutei, seduta B: 2 × 8–10 per lato, discesa in 3 s, nessuna spinta dal piede a terra.');
+ Z('Hyperextension 45° focus glutei','Programma glutei, seduta B: 2 × 12–15, punte fuori e schiena leggermente arrotondata.');
+ Z('Hip thrust','Programma glutei, seduta A: 4 × 6–8, RIR 1–2, recupero 2–3 min; +2,5 kg quando chiudi tutte le serie a 8.');
+ Z('Stacco rumeno','Programma glutei, seduta A: 3 × 8–10, RIR 2, recupero 2 min; +2,5 kg quando chiudi tutte le serie a 10.');
+ Z('Ponte glutei','Riscaldamento delle sedute glutei (2 × 12) e seduta C facoltativa (3 × 15).');
+ var D=DISP.filter(function(d){return d.id==='fem'})[0];if(!D)return;
+ var T=function(h,R){return '<table class="stab"><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+R.map(function(r){return '<tr>'+r.map(function(x,i){return '<td style="white-space:normal;min-width:'+(i?180:120)+'px">'+(i?x:'<b>'+x+'</b>')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'};
+ var rw=function(k){return GLU[k].rows.map(function(x){var d=x[1];return '<li><b>'+esc(x[0])+'</b> — '+d.s+' × '+esc(d.r)+(d.rir?', RIR '+d.rir:'')+(d.rec?', recupero '+(d.rt?d.rt:d.rec>=120?(d.rec/60).toString().replace('.',',')+' min':d.rec+' s'):'')+(d.tg?'. '+esc(d.tg):'')+(x[2]?' (in superserie con l’esercizio sopra)':'')+'</li>'}).join('')};
+ D.s.push(['7. Programma glutei: 2 sedute obbligatorie e 1 facoltativa',
+  '<p>Da affiancare alla scheda e agli sport della settimana (judo, corsa…): due sedute <b>obbligatorie</b> con il sovraccarico progressivo e una <b>facoltativa</b> di riposo attivo, solo se il recupero lo permette.</p>'+
+  T(['Seduta','Quando','Esercizi'],[['A · pesante (obbligatoria)','65–70 minuti, lontana dalle sedute di gambe pesanti','<ol>'+rw('A')+'</ol>'],['B · forma alta e pump (obbligatoria)','60–65 minuti, almeno 48 ore dopo la A','<ol>'+rw('B')+'</ol>'],['C · riposo attivo (facoltativa)','20–30 minuti, nel giorno di riposo','<ol>'+rw('C')+'</ol><p>Mai a cedimento, RIR 3–4. '+esc(GLU.C.n)+'</p>']])+
+  '<h5>Riscaldamento (8 minuti, ogni seduta)</h5><p>Bike o corda leggera 3 minuti · ponte glutei 2 × 12 · abduzioni con elastico 2 × 15 · squat a corpo libero 1 × 10. Sul primo esercizio serie di avvicinamento al 40, 60 e 80% del carico.</p>'+
+  '<h5>Come scegliere i carichi</h5><ul><li><b>RIR</b> = ripetizioni in riserva: RIR 2 vuol dire fermarsi quando se ne potrebbero fare ancora 2 pulite.</li><li>Prima settimana: trovare i carichi che lasciano RIR 2 e segnarli (dal link della scheda).</li><li><b>Progressione</b> (doppio progressivo): quando tutte le serie arrivano al massimo delle ripetizioni con tecnica pulita, la volta dopo +2,5 kg su hip thrust e stacco rumeno, +1–2 kg ai manubri, una tacca a cavi e macchine.</li></ul>'+
+  '<h5>Quando ridurre</h5><ul><li>Se per due settimane calano le prestazioni nello sport, nella corsa o il sonno: togliere la seduta C e ridurre la B del 30%.</li><li>Gara, esame di cintura o competizione il giorno stesso o il giorno dopo: saltare la seduta A o B, oppure ridurre carico e volume del 50%.</li><li>Dolore lombare, al ginocchio o all’anca: ridurre il carico e ricontrollare la tecnica, senza forzare (vedi il filtro dei fastidi).</li></ul>'+
+  '<h5>Misure e alimentazione</h5><p>Ogni 4 settimane: foto con la stessa luce e la stessa posa, circonferenza dei glutei nel punto più largo, carichi di hip thrust e stacco rumeno. Proteine intorno a 1,8–2,2 g/kg al giorno e calorie almeno di mantenimento: in deficit, con sport e corsa, i glutei crescono poco. <span class="status">Indicazioni generali: il piano alimentare spetta al professionista della nutrizione.</span></p>'+
+  '<h5>Nell’app</h5><p>Nella scheda già creata: <b>«+ Seduta manuale»</b> (scheda salvata o editor, linguetta «+ Seduta») → contenuto «Glutei A», «Glutei B» o «Glutei C», <b>obbligatoria o facoltativa</b>, giorno e ora. Oppure, dentro una seduta, <b>«+ Blocco»</b> → «Glutei A / B / C». Gli esercizi rispettano livello, PAR-Q, attrezzi e infortuni dell’atleta (con l’alternativa se serve). Dosaggi indicativi, da validare dal Personal Trainer.</p>']);
+ D.g+=' Il <b>programma glutei</b> (sezione 7) si aggiunge a una scheda già creata con «+ Seduta manuale», segnando le sedute obbligatorie e quella facoltativa.';
+ GLOSS.push(['Seduta facoltativa','Seduta della scheda da fare solo se il recupero lo permette: non conta nelle sedute previste della settimana né nel volume per muscolo; se l’atleta la fa, i carichi si segnano come sempre.'],
+  ['Kas glute bridge','Variante corta dell’hip thrust che lavora solo nella parte alta, con 1–2 secondi di contrazione dei glutei in cima.'],['Frog pump','Ponte con le piante dei piedi unite e le ginocchia aperte, a ripetizioni alte, per il pompaggio dei glutei.'])})();
+
+// ---- Sedute manuali: obbligatorie o facoltative, con giorno, ora e nota per l’atleta ----
+// Campi della seduta: op ('o' obbligatoria · 'f' facoltativa), gg (0 = lunedì … 6 = domenica), ora ('hh:mm'), nts (nota per l’atleta), man (1 = aggiunta a mano).
+var GGN=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'],GGS=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+function sdFac(d){return !!(d&&d.op==='f')}
+function sdGg(d){return d&&d.gg!==undefined&&d.gg!==null&&d.gg!==''&&GGN[+d.gg]?+d.gg:-1}
+function sdWhen(d){var g=sdGg(d);return [g>-1?GGN[g].toLowerCase():'',d&&d.ora?'ore '+d.ora:''].filter(Boolean).join(' ')}
+function sdTxt(d){if(!d)return '';return [d.op==='f'?'facoltativa':d.op==='o'?'obbligatoria':'',sdWhen(d)].filter(Boolean).join(' · ')}
+function sdBadge(d){if(!d)return '';var w=sdWhen(d);return (d.op?' <span class="sdb '+(d.op==='f'?'f':'o')+'">'+(d.op==='f'?'Facoltativa':'Obbligatoria')+'</span>':'')+(w?' <span class="sdb w">'+esc(w)+'</span>':'')}
+function sdNts(d){return d&&d.nts?'<p class="sdn">'+esc(d.nts)+'</p>':''}
+function sdObl(days){return (days||[]).filter(function(d){return !sdFac(d)})}
+function sdMeta(d){var o={};if(!d)return o;['op','gg','ora','nts','man'].forEach(function(k){var v=d[k];if(v!==undefined&&v!==null&&v!=='')o[k]=v});return o}
+function sdFacN(days){var n=(days||[]).filter(sdFac).length;return n?' + '+n+(n===1?' facoltativa':' facoltative'):''}
+function sdWeekHtml(days){var D=(days||[]).map(function(d,i){return {d:d,i:i}}).filter(function(x){return sdGg(x.d)>-1});if(!D.length)return '';
+  var nog=(days||[]).length-D.length;
+  return '<h4>🗓 Settimana tipo</h4><div class="xwrap"><table class="stab sdwk"><thead><tr><th>Giorno</th><th>Sedute</th></tr></thead><tbody>'+GGN.map(function(g,k){var L=D.filter(function(x){return sdGg(x.d)===k}).sort(function(a,b){return String(a.d.ora||'').localeCompare(String(b.d.ora||''))});
+    return '<tr><td><b>'+g+'</b></td><td style="white-space:normal">'+(L.length?L.map(function(x){return (x.d.ora?esc(x.d.ora)+' · ':'')+'Seduta '+(x.i+1)+(x.d.t&&x.d.t!=='Seduta '+(x.i+1)?' — '+esc(x.d.t):'')+(sdFac(x.d)?' <i>(facoltativa)</i>':'')}).join('<br>'):'<span class="status">—</span>')+'</td></tr>'}).join('')+'</tbody></table></div>'+
+   (nog?'<p class="status">'+nog+(nog===1?' seduta senza giorno fisso.':' sedute senza giorno fisso.')+'</p>':'')}
+function sdLink(d){if(!d)return 0;var o={};if(d.op==='f')o.f=1;else if(d.op==='o')o.o=1;var g=sdGg(d);if(g>-1)o.g=g;if(d.ora)o.h=String(d.ora).slice(0,5);if(d.nts)o.n=String(d.nts).slice(0,600);return Object.keys(o).length?o:0}
+// pagina dell’atleta: obbligatoria o facoltativa, giorno e nota della seduta aperta, e la settimana
+function avSdBox(d,D){var m=d&&d[2],h='';
+  if(m&&(m.f||m.o||m.g!=null||m.h||m.n))h+='<div class="avsd'+(m.f?' f':'')+'"><b>'+(m.f?'Seduta facoltativa':'Seduta obbligatoria')+'</b>'+(m.g!=null||m.h?' · '+esc([m.g!=null&&GGN[m.g]?GGN[m.g].toLowerCase():'',m.h?'ore '+m.h:''].filter(Boolean).join(' ')):'')+
+   (m.n?'<br><small>'+esc(m.n)+'</small>':m.f?'<br><small>Falla solo se hai recuperato bene: con stanchezza, indolenzimento o poco sonno saltala senza problemi.</small>':'')+'</div>';
+  var W=(D||[]).map(function(x,j){return {x:x,j:j}}).filter(function(o){return o.x[2]&&o.x[2].g!=null});
+  if(W.length)h+='<p class="avsdw">🗓 '+W.sort(function(a,b){return a.x[2].g-b.x[2].g||String(a.x[2].h||'').localeCompare(String(b.x[2].h||''))}).map(function(o){return '<span>'+GGS[o.x[2].g]+(o.x[2].h?' '+esc(o.x[2].h):'')+' · '+esc(o.x[0]||'Seduta '+(o.j+1))+(o.x[2].f?' (facoltativa)':'')+'</span>'}).join('')+'</p>';
+  return h}
+var sd77Share=shareData;shareData=function(sc,u,lite){var o=sd77Share.apply(this,arguments);
+  try{var ds=schedaDays(sc);if(o&&o.D)o.D.forEach(function(x,i){var m=sdLink(ds[i]);if(m)x[2]=m});
+    if(o&&o.WD&&sc.pw&&sc.pw.wk)o.WD.forEach(function(W,w){(W||[]).forEach(function(x,i){var wk=sc.pw.wk[w],m=sdLink(wk&&wk.days&&wk.days[i]);if(m)x[2]=m})})}catch(e){}
+  return o};
+// editor: riga «Nella settimana · Giorno · Ora · Nota» sotto il nome della seduta
+function sdCntTxt(s){var n=s.days.length,f=s.days.filter(sdFac).length;return (n-f)+(n-f===1?' seduta obbligatoria':' sedute obbligatorie')+(f?' e '+f+(f===1?' facoltativa':' facoltative'):'')+' · sedute a settimana: '+(+s.freq||n-f)+'. Le facoltative non contano nelle sedute previste né nel volume per muscolo.'}
+function sdEdRow(D,s){var g=sdGg(D);
+  return '<div class="sdedr"><label class="fl">Nella settimana<select data-sd="op" aria-label="Obbligatoria o facoltativa"><option value="o"'+(sdFac(D)?'':' selected')+'>Obbligatoria</option><option value="f"'+(sdFac(D)?' selected':'')+'>Facoltativa</option></select></label>'+
+   '<label class="fl">Giorno<select data-sd="gg"><option value="">—</option>'+GGN.map(function(x,k){return '<option value="'+k+'"'+(g===k?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label>'+
+   '<label class="fl">Ora<input type="time" data-sd="ora" value="'+esc(D.ora||'')+'"></label>'+
+   '<label class="fl sdnt">Nota per l’atleta<input data-sd="nts" maxlength="600" placeholder="es. solo se hai recuperato bene" value="'+esc(D.nts||'')+'"></label>'+
+   '<p class="status" id="sdcnt">'+esc(sdCntTxt(s))+'</p></div>'}
+function sdEdSet(k,v){var s=ED.sc,D=s&&s.days[ED.day];if(!D)return;
+  if(k==='op'){var p=sdObl(s.days).length;D.op=v==='f'?'f':'o';var q=sdObl(s.days).length;if(+s.freq===p||!+s.freq)s.freq=Math.max(1,Math.min(7,q));var fs=document.querySelector('[data-sf="freq"]');if(fs)fs.value=s.freq;
+    if(gid('edvol'))gid('edvol').innerHTML=edVolHtml();if(typeof durUpd==='function')durUpd()}
+  else if(k==='gg'){if(v==='')delete D.gg;else D.gg=+v}
+  else{if(v)D[k]=v;else delete D[k]}
+  if(gid('edtabs'))gid('edtabs').innerHTML=edTabs();var c=gid('sdcnt');if(c)c.textContent=sdCntTxt(s);edMark()}
+['input','change'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target,k=t&&t.getAttribute&&t.getAttribute('data-sd');if(!k)return;e.stopImmediatePropagation();
+  if(cur!=='ed'||!ED.sc)return;if(t.tagName==='SELECT'&&ev==='input')return;if(t.tagName!=='SELECT'&&ev==='change'&&k!=='ora')return;sdEdSet(k,t.value)},true)});
+// finestra «+ Seduta manuale»
+var SM={op:'o',nm:0};
+function smDef(src){var s=ED.sc;if(src.charAt(0)==='g'){var G=GLU[src.slice(1)];return {t:G.t,op:G.op,n:G.n}}
+  if(src.charAt(0)==='c'){var d=s.days[+src.slice(1)]||{};return {t:(d.t||'Seduta')+' (extra)',op:SM.op,n:''}}
+  if(src.charAt(0)==='t')return {t:DTT[src.slice(1)]||'Seduta',op:SM.op,n:''};
+  return {t:'Seduta manuale',op:SM.op,n:''}}
+function smOpen(){var s=ED.sc;if(!s)return;var PW=!!(s.pw&&s.pw.wk&&s.pw.wk.length);SM={op:'o',nm:0,nt:0};
+  modal('<div class="lhd"><h3>+ Seduta manuale</h3><button type="button" class="xr" data-act="mclose" aria-label="Chiudi">×</button></div>'+
+   '<p class="status" style="margin-top:0">Si aggiunge alla scheda «'+esc(s.nome||'Scheda')+'»'+(ED.sid?': resta la stessa scheda, con lo stesso link per l’atleta, e i carichi già segnati non cambiano.':'.')+'</p>'+
+   '<div class="ufil" role="group" aria-label="Nella settimana" id="smop"><button type="button" data-smop="o" aria-pressed="true">Obbligatoria</button><button type="button" data-smop="f" aria-pressed="false">Facoltativa</button></div>'+
+   '<p class="status" id="smoph">Obbligatoria: conta nelle sedute a settimana ('+(+s.freq||sdObl(s.days).length)+' → '+Math.min(7,(+s.freq||sdObl(s.days).length)+1)+'), nell’aderenza e nel volume per muscolo.</p>'+
+   '<div class="fg"><label class="fl full">Contenuto<select id="smsrc"><option value="">Vuota: aggiungo io gli esercizi</option>'+
+    '<optgroup label="Programma glutei (dispensa «Allenamento al femminile»)">'+['A','B','C'].map(function(k){return '<option value="g'+k+'"'+'>'+esc(GLU[k].t)+(GLU[k].op==='f'?' (facoltativa)':'')+' · '+GLU[k].min+' min</option>'}).join('')+'</optgroup>'+
+    '<optgroup label="Copia di una seduta della scheda">'+s.days.map(function(d,i){return '<option value="c'+i+'">Seduta '+(i+1)+(d.t?' — '+esc(d.t):'')+'</option>'}).join('')+'</optgroup>'+
+    '<optgroup label="Seduta completa dal profilo dell’atleta">'+CUSTT.map(function(t){return '<option value="t'+t+'">'+esc(DTT[t])+'</option>'}).join('')+'</optgroup></select></label>'+
+   '<label class="fl">Nome della seduta<input id="smnm" value="Seduta manuale"></label>'+
+   '<label class="fl">Giorno<select id="smgg"><option value="">— senza giorno fisso</option>'+GGN.map(function(x,k){return '<option value="'+k+'">'+x+'</option>'}).join('')+'</select></label>'+
+   '<label class="fl">Ora<input type="time" id="smora"></label>'+
+   '<label class="fl full">Nota per l’atleta<input id="smnt" maxlength="600" placeholder="es. solo se hai recuperato bene"></label></div>'+
+   (PW?'<label class="ychk"><input type="checkbox" id="small" checked> In tutte le settimane del programma, dalla settimana '+((ED.wk||0)+1)+' in poi</label>':'')+
+   '<p class="status" id="smst" role="status"></p><div class="mrow"><button data-act="mclose">Annulla</button><button class="pri" data-act="smok">Aggiungi la seduta</button></div>');
+  document.querySelector('#modal .mbox').classList.add('xl')}
+function smOpUpd(){var s=ED.sc;[].forEach.call(document.querySelectorAll('[data-smop]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-smop')===SM.op))});
+  var f=+s.freq||sdObl(s.days).length,h=gid('smoph');if(h)h.textContent=SM.op==='f'?'Facoltativa: l’atleta la fa solo se recupera bene. Non cambia le sedute a settimana ('+f+'), non conta nell’aderenza né nel volume per muscolo; se la fa, i carichi si segnano come sempre.':'Obbligatoria: conta nelle sedute a settimana ('+f+' → '+Math.min(7,f+1)+'), nell’aderenza e nel volume per muscolo.'}
+function smAdd(){var s=ED.sc;if(!s)return;var c=gctx||profile({}),src=gid('smsrc').value,rows=[],msg=[],k0=src.charAt(0);
+  if(k0==='g'){var r=gluRows(src.slice(1),c);rows=r.rows;if(r.sw.length)msg.push('alternative per il profilo: '+r.sw.join(', '));if(r.miss.length)msg.push('non inseriti (livello, attrezzi o infortuni): '+r.miss.join(', '))}
+  else if(k0==='c'){var d0=s.days[+src.slice(1)];rows=d0?JSON.parse(JSON.stringify(d0.es.filter(function(x){return x.n}))):[]}
+  else if(k0==='t'){var tp=src.slice(1);if(DT[tp]){var used=edUsed(),tpl=DT[tp][s.days.length%DT[tp].length].map(slot),es=[],nm=0;tpl.forEach(function(sl){var e=pick(sl,c,used,es);if(e){es.push(e);used[e.n]=(used[e.n]||0)+1}});
+    rows=es.map(function(e){if(e.role==='main'&&++nm>2)e=Object.assign({},e,{role:'acc'});return edRowFrom(e,c)})}}
+  var d={t:(gid('smnm').value||'').trim()||'Seduta manuale',es:rows.length?rows:[{}],op:SM.op,man:1},gv=gid('smgg').value,ov=gid('smora').value,nv=(gid('smnt').value||'').trim();
+  if(gv!=='')d.gg=+gv;if(ov)d.ora=ov;if(nv)d.nts=nv;
+  var p=sdObl(s.days).length,f0=+s.freq||p;s.days.push(d);if(SM.op!=='f')s.freq=Math.min(7,f0+1);
+  var all=gid('small')&&gid('small').checked,nw=0;
+  if(all&&s.pw&&s.pw.wk){var cp=edDaysOut([d])[0];if(cp)for(var j=(ED.wk||0)+1;j<s.pw.wk.length;j++){s.pw.wk[j].days=(s.pw.wk[j].days||[]).concat([JSON.parse(JSON.stringify(cp))]);nw++}}
+  ED.day=s.days.length-1;ED.sg=null;closeModal();edMark();renderEd();
+  st('edstat','Aggiunta la seduta '+(SM.op==='f'?'facoltativa':'obbligatoria')+' «'+d.t+'»'+(rows.length?' con '+rows.length+(rows.length===1?' esercizio':' esercizi'):' (vuota: aggiungi gli esercizi)')+(nw?', anche nelle '+nw+' settimane successive':'')+(msg.length?'. '+msg.join('; '):'')+(ED.sid?'. Si salva da sola.':'. Modifiche non salvate.'))}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-smop],[data-act="smok"],[data-act="smfromv"]');if(!a)return;
+  if(a.hasAttribute('data-smop')){SM.op=a.getAttribute('data-smop');smOpUpd();if(!SM.nt){var n=gid('smnt'),src=(gid('smsrc')||{}).value||'';if(n&&src.charAt(0)!=='g')n.value=SM.op==='f'?'Solo se hai recuperato bene.':''}return}
+  var k=a.getAttribute('data-act');if(k==='smok'){smAdd();return}
+  if(k==='smfromv'){var sc=findS(a.getAttribute('data-id'));if(!sc)return;closeModal();var go=function(){openEd(sc.uid,sc.id);setTimeout(smOpen,60)};if(cur==='ed'&&ED.dirty&&typeof guardGen==='function')guardGen(go);else go()}});
+document.addEventListener('change',function(e){var t=e.target;if(!t)return;
+  if(t.id==='smsrc'&&ED.sc){var D=smDef(t.value);if(!SM.nm){var nm=gid('smnm');if(nm)nm.value=D.t}if(t.value.charAt(0)==='g'){SM.op=D.op;smOpUpd()}if(!SM.nt){var n=gid('smnt');if(n)n.value=D.n||(SM.op==='f'?'Solo se hai recuperato bene.':'')}}},true);
+document.addEventListener('input',function(e){var t=e.target;if(!t)return;if(t.id==='smnm')SM.nm=1;else if(t.id==='smnt')SM.nt=1});
+// scheda salvata: pulsante «+ Seduta manuale» accanto a «Modifica nell’editor»
+var sd77Vs=viewScheda;viewScheda=function(id){var r=sd77Vs.apply(this,arguments);try{var sc=findS(id);if(sc&&sc.id!=='__ed'&&!sc.sing&&sc.uid!=='__tpl'&&!sc.term){var b=document.querySelector('#modal [data-act="edopen"][data-id]');if(b&&!document.querySelector('#modal [data-act="smfromv"]'))b.insertAdjacentHTML('afterend','<button data-act="smfromv" data-id="'+esc(sc.id)+'" title="Aggiungi una seduta obbligatoria o facoltativa a questa scheda">＋ Seduta manuale</button>')}}catch(e){}return r};
+(function(){var s=document.createElement('style');s.textContent='.sdb{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sdb.o{background:#4B0082;color:#fff}.sdb.f{background:#fff3cd;color:#6b4e00;border:1px solid #e0a000}.sdb.w{background:transparent;color:inherit;border:1px solid currentColor;font-weight:600}'+
+ '.sdn{font-size:13.5px;margin:2px 0 8px;opacity:.9}.sdedr{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0 12px;align-items:end}.sdedr .sdnt{grid-column:span 2}.sdedr .status{grid-column:1/-1;margin:0}@media(max-width:560px){.sdedr .sdnt{grid-column:1/-1}}'+
+ '.dtabs .sdtf{display:block;font-style:normal;font-size:11px;font-weight:700;color:#6b4e00;background:#fff3cd;border-radius:99px;padding:0 7px;margin-top:3px;width:max-content}.avtabs .sdtf{font-size:11px;opacity:.8}'+
+ '.avsd{margin:10px 0 4px;border-left:4px solid #4B0082;background:var(--t-pur-bg);border-radius:8px;padding:8px 12px;font-size:14px}.avsd.f{border-left-color:#e0a000;background:var(--t-amb-bg)}.avsdw{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;margin:6px 0}.avsdw span{border:1px solid var(--line);border-radius:99px;padding:2px 9px}'+
+ '@media print{.sdb.w{border-color:#000}.sdn{color:#000}}';document.head.appendChild(s)})();
 </script>
 </body>
 </html>
