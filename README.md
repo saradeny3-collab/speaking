@@ -3,7 +3,41 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense; in fondo, discreti, «Dati e backup» e «Cestino») (su smartphone in basso, 5 voci: Inizio, Atleti, Schede, Dispense, Altro), app installabile su Android (anche Samsung) e iPhone, link unico per l’atleta con più schede (fase 80), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
-## Fase 81: follow-up degli atleti (nuovo)
+## Fase 85: atleti di judo e sport da combattimento nei gruppi Yanagi (nuovo)
+- **«🥋 Aggiungi alla Yanagi Academy»**: finestra con il gruppo da scegliere (o «+ Crea un gruppo nuovo») e gli atleti da spuntare; filtri Tutti, Judo, Altri sport da combattimento, ricerca e «Seleziona tutti». Chi è già nel gruppo è segnato.
+- **Chi compare**: chi ha il judo o un altro sport da combattimento negli obiettivi con la data, negli sport dell’anamnesi o in una scheda non terminata (split judo o combattimento).
+- **Dove**: elenco dei gruppi, gruppo → «Atleti, test e infortuni», dettaglio atleta, pagina delle sue schede, Pagina iniziale → «Sport da combattimento». In «Atleti» → «Seleziona» si aggiungono anche atleti senza uno sport da combattimento indicato.
+- **Impostazioni del gruppo**: gli atleti da combattimento si spuntano direttamente; gli altri restano nel menu.
+- L’atleta resta uno solo, in archivio, con schede e link invariati, e può stare in più gruppi. Se il gruppo è condiviso, la finestra avvisa che maestro o altro utente vedranno nome, età e peso (infortuni solo con la spunta della condivisione).
+- Dati: solo `atl` del gruppo, come prima. Regole di Firestore invariate.
+
+## Fasi 82–84: nessuno sparisce, risultati visibili, muscoli solo per il coach
+**Chi vede cosa.** Cruscotto, semaforo, note, registro, volume per muscolo, figure 2D e 3D, progressi e foto: solo il PT dopo l’accesso. La pagina dell’atleta non li carica e i link, i PDF e gli Excel non li contengono. Regole di Firestore invariate.
+
+**Fase 82 · Nessuno sparisce**
+- **Stand-by**: l’atleta esce da cruscotto, semafori, scadenzario, Pagina iniziale e promemoria finché non si riattiva. In pausa non conta più il «nessun feedback».
+- **Silenzio**: giallo da 3 e rosso da 7 giorni dal giorno fisso mancato; nel Follow-up si può tornare a 5 e 10.
+- **Colore a mano con una nota** di una riga.
+- **Promemoria con «✓ Fatto» e «⏭ Rimanda»** (nuova data): metà scheda, modifica entro 48 ore dal feedback, review, sviluppo della prossima scheda (con «♻ Prepara il rinnovo»), ricontrollo, prossima azione. «Check-in mancante» entra nello scadenzario e nella notifica.
+- **«✓ Modifica fatta…»**: dopo un giallo o un dolore si scrive che cosa è cambiato; il ricontrollo arriva 3 giorni dopo l’intervento.
+- **📋 Registro scadenze**: per ogni scheda inizio, metà, review, sviluppo (modificabile lì), fine; sotto, le ultime azioni fatte o rimandate.
+- **Storico in grafico** di energia, motivazione e aderenza (ultimi 12 check-in). Nelle righe: disciplina, «Apri scheda», «Copia check-in».
+
+**Fase 83 · Risultati visibili e tempo liberato**
+- **🏁 Review prima e dopo** (scheda salvata, Follow-up): tre risultati proposti dai dati segnati, tabella con massimali stimati, misure, test e check-in, obiettivo e novità della prossima scheda. PDF, messaggio già compilato, «✓ Review fatta».
+- **⏱ Nuovo atleta in 10 minuti** (Pagina iniziale): dati, PAR-Q e infortuni, obiettivo con la data e settimana, poi l’elenco **🚀 Avvio** (scheda, link unico, check-in, benvenuto, test) che si spunta da solo dai dati. Il follow-up parte attivo. L’anamnesi completa resta disponibile.
+- **Scheda nuova in tre strade**: generatore, modello, duplicazione da qualsiasi atleta («⧉ Duplica»). Esercizi e kg si adattano al profilo; originale, link e carichi non cambiano.
+- **Pagina dell’atleta più semplice**: si apre sulla seduta giusta, con esercizi, serie, ripetizioni, kg, nota per il PT e check-in (se arriva dal link unico). PDF, misure, attività, traguardi, timer e glossario sono in «Altro». Le note si leggono nella scheda salvata, sopra i carichi.
+- **💪 Volume e muscoli** (Cruscotto): serie fatte e previste per gruppo e per settimana (ultime 8), figura davanti e dietro, obiettivo di volume; vista di tutti gli atleti insieme. Gruppi contati come nella scheda (dirette 1, sinergici metà).
+
+**Fase 84 · Muscoli per esercizio**
+- Miniature nella libreria e nella scheda salvata; vista con modello 3D ruotabile o figure 2D: primari viola #4B0082, secondari viola chiaro, legenda scritta, nome al tocco, confronto tra due esercizi. «✎ Correggi i muscoli» cambia la mappa per tutti gli atleti.
+- **Modello 3D: geometria originale di S.peaking**, generata dal codice in `index.html` (circa 13 KB, più 17 KB di figure 2D). Nessun file, libreria o modello di terzi, nessuna licenza esterna. È una figura stilizzata, non un atlante anatomico. Se il telefono non ha WebGL si usano le figure 2D. Disegna solo mentre si ruota.
+- **📈 Progressi**: serie svolte, massimali stimati, misure e foto. Nessuna crescita muscolare calcolata, simulata o prevista.
+- **Foto**: solo con il consenso registrato e solo per maggiorenni; restano in un archivio separato di questo browser (`speaking_foto`): mai nel cloud, nei link, nel backup JSON o nella cache dell’app. «Revoca e cancella tutte»; si cancellano anche con l’eliminazione definitiva dell’atleta e con «Esci e cancella da questo dispositivo». Cancellando i dati del browser si perdono.
+- Dati facoltativi nuovi: in `fu` `iv`, `rm`, `mf`, `lg`, `man.n`, `cfg.si`, `cfg.mm`; nel cliente `rvw`, `onb`, `fcons`; nei carichi dell’atleta la nota `n|<seduta>`. Atleti e schede di prima si aprono come sempre. `sw.js` invariato.
+
+## Fase 81: follow-up degli atleti 
 Dal «Sistema follow-up atleti»: un check-in breve ogni settimana, un colore che dice come sta l’atleta e la prossima cosa da fare.
 - **Dove**: Cruscotto atleti → **«💬 Follow-up»**, riquadro «Follow-up atleti» nella Pagina iniziale, pulsante «💬 Follow-up» nel dettaglio atleta.
 - **Si attiva atleta per atleta** («▶ Attiva»). Stati: attivo, in pausa con la data di rientro (obbligatoria; alla data riparte da solo), stand-by (nessun promemoria, link chiuso).
