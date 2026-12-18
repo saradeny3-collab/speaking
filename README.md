@@ -3,7 +3,23 @@
 Anamnesi · Valutazione funzionale · Preparazione atletica.
 Barra di navigazione scura a sinistra (Pagina iniziale, Atleti, Yanagi Academy, Cruscotto atleti, Schede allenamento, Sezione nutrizionale, Editor schede, Dispense; in fondo, discreti, «Dati e backup» e «Cestino») (su smartphone in basso, 5 voci: Inizio, Atleti, Schede, Dispense, Altro), app installabile su Android (anche Samsung) e iPhone, link unico per l’atleta con più schede (fase 80), area di lavoro centrale **grigio antracite** (più chiara della barra di sinistra, che resta nera) con testi bianchi (riquadri grigio scuro, avvisi colorati in versione scura), colore principale **viola #4B0082** con testo bianco, stampa A4 pulita (in stampa e PDF i fogli restano bianchi con testo nero). La pagina dell’atleta aperta dal link resta chiara.
 
-## Fase 80: link unico dell’atleta con più schede in contemporanea (nuovo)
+## Fase 81: follow-up degli atleti (nuovo)
+Dal «Sistema follow-up atleti»: un check-in breve ogni settimana, un colore che dice come sta l’atleta e la prossima cosa da fare.
+- **Dove**: Cruscotto atleti → **«💬 Follow-up»**, riquadro «Follow-up atleti» nella Pagina iniziale, pulsante «💬 Follow-up» nel dettaglio atleta.
+- **Si attiva atleta per atleta** («▶ Attiva»). Stati: attivo, in pausa con la data di rientro (obbligatoria; alla data riparte da solo), stand-by (nessun promemoria, link chiuso).
+- **Check-in settimanale dell’atleta** (link personale `#a=<codice>`, senza password, lo stesso anche quando cambia scheda): allenamenti fatti su previsti; energia 1–10 e dolori con zona, intensità e segnali; motivazione 1–10 e cosa blocca nella scheda. Uno per settimana, modificabile, con lo storico; senza rete resta sul telefono e parte alla riapertura. Se l’atleta ha il **link unico**, il check-in compare anche lì. Nel link della singola scheda non c’è.
+- **Il PT può registrarlo a mano** («✍ Registra check-in») per chi risponde in chat.
+- **Semaforo** (vale il segnale più grave; si può cambiare a mano):
+  - 🟢 allenamenti almeno 80%, o uno solo saltato sopra il 50%; energia e motivazione 7–10; nessun dolore;
+  - 🟡 allenamenti sotto questa soglia, energia o motivazione 4–6, dolore 1–3, un blocco segnalato, nessuna risposta da 5 giorni;
+  - 🔴 dolore da 4 in su, in aumento o con instabilità, formicolii, debolezza; energia o motivazione 1–3; zero allenamenti per 2 settimane; «sto pensando di smettere»; nessuna risposta da 10 giorni; due gialli di fila (rosso leggero).
+  - I «🚦 Semafori atleti» (scadenze, certificati, abbonamenti) restano come prima; il check-in settimanale conta come feedback.
+- **Promemoria**: giorno del check-in a scelta (domenica all’inizio), metà scheda, **review 7 giorni prima della fine**, anticipata a 2 giorni prima dello «Sviluppo della prossima scheda» se questo viene prima. Entrano nello Scadenzario, nella notifica del giorno e nel calendario .ics (il check-in come evento settimanale). Ad app chiusa avvisa solo il calendario.
+- **Registro**: nota di una riga per check-in e «Prossima azione» con la data (le vede solo il PT).
+- **16 messaggi modello** modificabili (check-in, metà scheda, review, mancata risposta a 2, 5, 10 giorni e 3 settimane, recupero, rientro, referral, testimonianza…): WhatsApp si apre con il testo pronto, l’invio resta al PT. Non si invia se restano parti tra [parentesi]; avviso se hai scritto da meno di 2 giorni o se è tardi.
+- Dati: nel cliente `fu`; `link/<codice>` con `ty: 'fu'`, risposte in `link/<codice>/r/ck`; sul dispositivo `spk_fuc`, `spk_fucfg` (cancellati con «Esci e cancella da questo dispositivo»). Nel Cestino il link si chiude; con l’eliminazione definitiva si cancellano link e risposte. **Regole di Firestore invariate.** Chi possiede il link può aprirlo: è personale, non va inoltrato. Soglie indicative, da validare dal Personal Trainer.
+
+## Fase 80: link unico dell’atleta con più schede in contemporanea
 Quando un atleta segue più schede insieme (es. scheda glutei + preparazione judo + un ciclo di sedute), gli si manda **un solo link**: apre la sua pagina, dove sceglie giorno per giorno quale scheda fare.
 - **PT**: pulsante **«🔗 Link unico»** nel dettaglio atleta e nella pagina «Schede allenamento» dell’atleta (viola pieno quando ha 2 o più schede in corso e il link unico non c’è ancora). Nella finestra di condivisione di una scheda, se l’atleta ha più schede in corso, l’avviso propone il link unico.
 - **Finestra**: elenco delle schede in corso (non terminate, non scadute, link non disattivato) da spuntare, più il piano alimentare già inviato; «🔗 Crea il link unico»; poi WhatsApp, Telegram, Altre app, Copia link, Anteprima, «Disattiva / Riattiva», «↻ Aggiorna la pagina dell’atleta» e le **scelte dell’atleta** (ultimi 7 giorni e prossimi 7).

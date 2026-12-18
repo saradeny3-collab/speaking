@@ -1192,7 +1192,7 @@ var Cloud=(function(){
   async function linkR(t,n){if(!user||!F)throw new Error('nocloud');var s=await F.f.getDoc(F.f.doc(fs,'link',String(t),'r',String(n)));if(!s.exists())return null;var x=s.data(),l;try{l=JSON.parse(x.l||'null')}catch(e){l=String(x.l||'')}return {l:l,ts:+x.ts||0}}
   async function linkLog(t){if(!user||!F)throw new Error('nocloud');var s=await F.f.getDoc(logref(t));if(!s.exists())return null;var x=s.data();return {l:JSON.parse(x.l||'{}'),ts:+x.ts||0}}
   function linkSet(t,o){if(!user||!F)return Promise.reject(new Error('nocloud'));return F.f.setDoc(lref(t),Object.assign({},o,{owner:user.uid,t:F.f.serverTimestamp(),ts:Date.now()}))}
-  function linkRm(t){if(!user||!F||!t)return Promise.resolve();F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','bw')).catch(function(){});F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','tst')).catch(function(){});return F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','nq')).catch(function(){}).then(function(){return F.f.deleteDoc(lref(t))}).catch(function(){})}
+  function linkRm(t){if(!user||!F||!t)return Promise.resolve();F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','bw')).catch(function(){});F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','tst')).catch(function(){});F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','ck')).catch(function(){});return F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','nq')).catch(function(){}).then(function(){return F.f.deleteDoc(lref(t))}).catch(function(){})}
   async function linkDrop(sid){if(!user||!F)return;
     try{var s=await F.f.getDocs(F.f.query(F.f.collection(fs,'link'),F.f.where('owner','==',user.uid))),L=[];s.forEach(function(d){if(String((d.data()||{}).sid)===String(sid))L.push(d.id)});
       for(var t of L){try{await F.f.deleteDoc(logref(t))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','fb'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','rt'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','ax'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','axs'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','nq'))}catch(e){}try{await F.f.deleteDoc(F.f.doc(fs,'link',String(t),'r','bw'))}catch(e){}try{await F.f.deleteDoc(lref(t))}catch(e){}}}catch(e){}}
@@ -1290,7 +1290,7 @@ var Cloud=(function(){
         for(var x of U.slice()){try{await Store.ldel('utenti',x.id)}catch(e){}}
         for(var y of SCH.slice()){try{await Store.ldel('schede',y.id)}catch(e){}}
         for(var z of GR.slice()){try{await Store.ldel('gruppi',z.id)}catch(e){}}
-        if(w){lss('spk_q_'+w,null);lss('spk_sync_'+w,null)}lss('spk_owner',null)}
+        if(w){lss('spk_q_'+w,null);lss('spk_sync_'+w,null)}lss('spk_owner',null);lss('spk_fuc',null);lss('spk_fucfg',null)}
       await F.u.signOut(auth);
       if(wipe){try{await F.f.terminate(fs);await F.f.clearIndexedDbPersistence(fs)}catch(e){}}
     }
@@ -8749,8 +8749,10 @@ async function avFile(pdf){if(!AV||!AV.P)return;var b=gid('avfst');if(b)b.textCo
     await saveBlob(f,f.name);if(b)b.textContent=(pdf?'PDF':'File Excel')+' scaricato: '+f.name+(pdf?'':' (con i carichi che hai segnato).')}
   catch(e){if(b)b.textContent='Non riesco a creare il file su questo telefono ('+((e&&e.message)||'errore')+'). Prova da Safari o Chrome.'}}
 function avFail(t){gid('main').innerHTML='<div class="atv"><div class="warn">'+t+'</div></div>'}
+// il link del check-in non sostituisce la scheda che l’icona della schermata Home riapre
+function fuLav(p){if(avHubTok())return;try{if(p)localStorage.setItem('spk_last_av',p)}catch(e){}}
 async function athleteLive(tok){
-  var ck='spk_al_'+tok,cache=null,remote=null,rfb=null,rrt=null,rax=null,rbw=null,off=false,x=null;try{localStorage.setItem('spk_last_av','#a='+(avHubTok()||tok))}catch(e){}try{cache=localStorage.getItem(ck)}catch(e){}
+  var ck='spk_al_'+tok,cache=null,remote=null,rfb=null,rrt=null,rax=null,rbw=null,off=false,x=null,plav=null;try{plav=localStorage.getItem('spk_last_av');localStorage.setItem('spk_last_av','#a='+(avHubTok()||tok))}catch(e){}try{cache=localStorage.getItem(ck)}catch(e){}
   if(tok.length<16)return avFail('<b>Link non valido.</b> Chiedi al tuo Personal Trainer di mandarlo di nuovo (meglio con «Copia link» e incolla nella chat).');
   var to=function(ms){return new Promise(function(_,r){setTimeout(function(){r(new Error('timeout'))},ms)})};
   try{
@@ -8760,6 +8762,7 @@ async function athleteLive(tok){
     if(!d.exists()){try{localStorage.removeItem(ck)}catch(e){}return avFail('<b>Questa scheda non è più disponibile.</b> Chiedi al tuo Personal Trainer il link della scheda nuova.')}
     x=d.data();if(x.on===false)return avFail('<b>Il tuo Personal Trainer ha disattivato questo link.</b> Se ti serve '+(x.ty==='nut'?'il piano alimentare':'la scheda')+', chiediglielo di nuovo.');
     if(x.ty==='tst'){try{localStorage.setItem(ck,JSON.stringify({j:x.j,ty:'tst'}))}catch(e){}var rts=null;try{var rt0=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','tst'));if(rt0.exists())rts={l:JSON.parse(rt0.data().l||'null'),ts:+rt0.data().ts||0}}catch(e){}return avTst(x.j,tok,false,rts)}
+    if(x.ty==='fu'){fuLav(plav);try{localStorage.setItem(ck,JSON.stringify({j:x.j,ty:'fu'}))}catch(e){}var rck=null;try{var rk0=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','ck'));if(rk0.exists())rck=JSON.parse(rk0.data().l||'[]')}catch(e){}return avFu(x.j,tok,false,Array.isArray(rck)?rck:null)}
     if(x.ty==='hub'){try{localStorage.setItem(ck,JSON.stringify({j:x.j,ty:'hub'}))}catch(e){}var rsl=null;try{var rs0=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','sel'));if(rs0.exists())rsl=JSON.parse(rs0.data().l||'{}')}catch(e){}return avHub(x.j,tok,false,rsl)}
     if(x.ty==='nut'){try{localStorage.setItem(ck,JSON.stringify({j:x.j,ty:'nut'}))}catch(e){}var rbn=null;try{var rb0=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','bw'));if(rb0.exists()){rbn=JSON.parse(rb0.data().l||'[]');if(!Array.isArray(rbn))rbn=null}}catch(e){}bwaInit(tok,rbn);return avNut(x.j,tok,false)}
     try{var r=await mm[1].getDoc(mm[1].doc(fs,'link',tok,'r','log'));if(r.exists())remote=JSON.parse(r.data().l||'{}')}catch(e){}
@@ -8777,6 +8780,7 @@ async function athleteLive(tok){
   if(cj&&cj.ty==='tst')return avTst(cj.j,tok,true,null);
   if(cj&&cj.ty==='nut'){bwaInit(tok,null);return avNut(cj.j,tok,true)}
   if(cj&&cj.ty==='hub')return avHub(cj.j,tok,true,null);
+  if(cj&&cj.ty==='fu'){fuLav(plav);return avFu(cj.j,tok,true,null)}
   try{AV=avFix(JSON.parse(x?x.j:cj.j));try{var pp=x?x.p:cj.p;AV.P=pp?JSON.parse(pp):null}catch(e){AV.P=null}}catch(e){return avFail('<b>Non riesco ad aprire questa scheda.</b> Chiedi al tuo Personal Trainer di mandare un link nuovo.')}
   AV.tok=tok;AV.live=true;document.title=AV.n+' · S.peaking';pwaAthleteManifest();
   var sv=null;try{sv=JSON.parse(localStorage.getItem(avKey())||'null')}catch(e){}
@@ -11893,10 +11897,11 @@ var CRM={tab:'sem',f:'all',q:''};
 function renderCrm(){var m=gid('main');if(!isPT()){m.innerHTML='<div class="empty">Area riservata al Personal Trainer.</div>';return}
   if(window.Cloud&&Cloud.user()&&Date.now()-LGT>120000)setTimeout(logScan,0);
   if(window.Cloud&&Cloud.user()&&Date.now()-GXT>180000)setTimeout(gxScan,0);
-  var T=[['sem','🚦 Semafori atleti'],['rt','⚡ Prontezza'],['gx','🏆 Record e classifiche'],['scad','📆 Scadenzario e rinnovi'],['tpl','🧩 Template di mesociclo'],['mac','📅 Stagioni e macrociclo']];
+  if(window.Cloud&&Cloud.user()&&Date.now()-FUS>120000)setTimeout(fuScan,0);
+  var T=[['fu','💬 Follow-up'],['sem','🚦 Semafori atleti'],['rt','⚡ Prontezza'],['gx','🏆 Record e classifiche'],['scad','📆 Scadenzario e rinnovi'],['tpl','🧩 Template di mesociclo'],['mac','📅 Stagioni e macrociclo']];
   m.innerHTML='<div class="kick">Gestione e scaling</div><h2 class="atitle">Cruscotto atleti</h2><div class="crmtabs" role="group" aria-label="Sezioni">'+T.map(function(t){return '<button type="button" class="ctab" data-act="crmtab" data-v="'+t[0]+'" aria-pressed="'+(CRM.tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div><div id="crmb"></div>';
   crmBody()}
-function crmBody(){var b=gid('crmb');if(!b||cur!=='crm')return;b.innerHTML=CRM.tab==='rt'?crmRt():CRM.tab==='gx'?crmGx():CRM.tab==='scad'?crmScad():CRM.tab==='tpl'?crmTpl():CRM.tab==='mac'?crmMac():crmSem();
+function crmBody(){var b=gid('crmb');if(!b||cur!=='crm')return;b.innerHTML=CRM.tab==='fu'?crmFu():CRM.tab==='rt'?crmRt():CRM.tab==='gx'?crmGx():CRM.tab==='scad'?crmScad():CRM.tab==='tpl'?crmTpl():CRM.tab==='mac'?crmMac():crmSem();
   var q=gid('crmq');if(q){q.addEventListener('input',function(){CRM.q=q.value;var l=gid('semlist');if(l)l.innerHTML=semRows()})}}
 function crmSem(){var c=semCounts();
   return '<div class="sem">'+['r','y','g','n'].map(function(k){return '<button type="button" class="semt '+k+'" data-act="semf" data-v="'+k+'" aria-pressed="'+(CRM.f===k)+'"><b>'+c[k]+'</b>'+SEMT[k]+'</button>'}).join('')+'</div>'+
@@ -12005,11 +12010,11 @@ function ntfEnable(){if(!('Notification' in window)){st('crmst','Questo browser 
   if(ntfState()==='on'){try{localStorage.removeItem('spk_ntf')}catch(e){}crmBody();st('crmst','Promemoria disattivati su questo dispositivo.');return}
   Notification.requestPermission().then(function(p){if(p==='granted'){try{localStorage.setItem('spk_ntf','1');localStorage.removeItem('spk_ntf_'+todayIso())}catch(e){}crmBody();ntfCheck(true)}else{crmBody();st('crmst','Notifiche non consentite: usa l’esportazione nel calendario.')}})}
 function ntfCheck(force){try{if(ntfState()!=='on'||!isPT()||!U.length)return;var key='spk_ntf_'+todayIso();if(!force&&localStorage.getItem(key))return;
-  var L=crmItems(1).filter(function(x){return x.l<=0||x.k==='ckp'}),R=U.filter(function(u){return semOf(u).c==='r'}).length;
-  if(!L.length&&!R&&!force)return;localStorage.setItem(key,'1');
+  var L=crmItems(1).filter(function(x){return x.l<=0||x.k==='ckp'}),R=U.filter(function(u){return semOf(u).c==='r'}).length,FN=fuDueN();
+  if(!L.length&&!R&&!FN&&!force)return;localStorage.setItem(key,'1');
   var by={};L.forEach(function(x){by[x.k]=(by[x.k]||0)+1});
-  var body=(L.length?[['abb','abbonamento','abbonamenti'],['ckp','colloquio','colloqui'],['ckn','check-in da prenotare','check-in da prenotare'],['riv','rivalutazione','rivalutazioni'],['sch','scheda da rinnovare','schede da rinnovare'],['cert','certificato','certificati'],['mac','cambio di fase','cambi di fase']].filter(function(x){return by[x[0]]}).map(function(x){return by[x[0]]+' '+(by[x[0]]===1?x[1]:x[2])}).join(', '):'Nessuna scadenza oggi')+(R?' · '+R+(R===1?' atleta in rosso':' atleti in rosso'):'');
-  var o={body:body,tag:'spk-due',icon:undefined},go=function(){window.focus();cur='crm';CRM.tab='scad';render()};
+  var body=(L.length?[['abb','abbonamento','abbonamenti'],['ckp','colloquio','colloqui'],['ckn','check-in da prenotare','check-in da prenotare'],['riv','rivalutazione','rivalutazioni'],['sch','scheda da rinnovare','schede da rinnovare'],['cert','certificato','certificati'],['mac','cambio di fase','cambi di fase'],['fum','feedback di metà scheda','feedback di metà scheda'],['fur','review di fine scheda','review di fine scheda'],['fua','prossima azione','prossime azioni'],['fuw','rientro dalla pausa','rientri dalla pausa']].filter(function(x){return by[x[0]]}).map(function(x){return by[x[0]]+' '+(by[x[0]]===1?x[1]:x[2])}).join(', '):'Nessuna scadenza oggi')+(R?' · '+R+(R===1?' atleta in rosso':' atleti in rosso'):'')+(FN?' · '+FN+' check-in da seguire':'');
+  var o={body:body,tag:'spk-due',icon:undefined},go=function(){window.focus();cur='crm';CRM.tab=L.length||!FN?'scad':'fu';render()};
   try{var n=new Notification('S.peaking · scadenze di oggi',o);n.onclick=go}catch(e){if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.showNotification('S.peaking · scadenze di oggi',o)}).catch(function(){})}}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(ntfCheck,1500)});
 setInterval(function(){ntfCheck()},30*60*1000);
@@ -12024,6 +12029,8 @@ function icsExport(){var L=crmItems(400,true),now=new Date().toISOString().repla
     e.push('SUMMARY:'+icsEsc(tit),'DESCRIPTION:'+icsEsc(x.t+(u.t?'\nTelefono: '+u.t:'')+'\nDa S.peaking · Cruscotto atleti'));
     al.forEach(function(tr){e.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(tit),'TRIGGER:'+tr,'END:VALARM')});e.push('END:VEVENT');ev.push(e.join('\r\n'));
     if(x.k==='sch'){var pd=addDays(x.d,-pavD());if(pd>=todayIso()){var t2='♻ Prepara il rinnovo della scheda · '+u.n+' '+u.c;ev.push(['BEGIN:VEVENT','UID:spk-pav-'+u.id+'-'+icsD(x.d)+'@speaking','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+icsD(pd),'DTEND;VALUE=DATE:'+icsD(addDays(pd,1)),'SUMMARY:'+icsEsc(t2),'DESCRIPTION:'+icsEsc('Cambio scheda il '+fdate(x.d)+' (tra '+pavD()+' giorni): bilancio della scheda, rivalutazione e rinnovo con la progressione.\nDa S.peaking · Pagina iniziale → Cambio scheda in arrivo'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(t2),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].join('\r\n'))}}});
+  // fase 81: check-in settimanale, un solo evento che si ripete nel giorno fisso
+  if(U.some(function(u){return fuSt(u)==='on'})){var fd=fuFrom(todayIso(),fuCfg().dw);ev.push(['BEGIN:VEVENT','UID:spk-followup-settimanale@speaking','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+icsD(fd),'DTEND;VALUE=DATE:'+icsD(addDays(fd,1)),'RRULE:FREQ=WEEKLY','SUMMARY:'+icsEsc('💬 Check-in settimanale degli atleti'),'DESCRIPTION:'+icsEsc('Da S.peaking · Cruscotto atleti → Follow-up'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('💬 Check-in settimanale degli atleti'),'TRIGGER:PT18H','END:VALARM','END:VEVENT'].join('\r\n'))}
   if(!ev.length){st('crmst','Nessuna scadenza futura da esportare.');return}
   var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//S.peaking//Scadenze PT//IT','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:S.peaking · scadenze'].join('\r\n')+'\r\n'+ev.join('\r\n')+'\r\nEND:VCALENDAR\r\n';
   saveBlob(new Blob([ics],{type:'text/calendar'}),'scadenze-speaking-'+todayIso()+'.ics').then(function(){st('crmst','File del calendario creato con '+ev.length+' scadenze: aprilo sul telefono (o importalo in Google Calendar / Calendario di iPhone). Se lo importi di nuovo, le scadenze già presenti si aggiornano.')},function(){st('crmst','Download non riuscito.')})}
@@ -15560,6 +15567,282 @@ if(typeof avNutRender==='function'){var hub80Nr=avNutRender;avNutRender=function
  '.hbds{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin:6px 0}.hbd{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;min-width:62px;min-height:56px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);color:inherit;padding:6px 8px;font:inherit;cursor:pointer}.hbd small{font-size:12px;opacity:.75}.hbd i{font-style:normal;font-size:11px;font-weight:700;color:#4B0082}.hbd[aria-pressed="true"]{background:#4B0082;color:#fff;border-color:#4B0082}.hbd[aria-pressed="true"] i{color:#fff}'+
  '.hbc{border:1px solid var(--line);border-left:5px solid #4B0082;border-radius:12px;padding:12px 14px;margin:0 0 10px;background:var(--surface,#fff)}.hbc.on{box-shadow:0 0 0 2px #4B0082 inset}.hbc.nut{border-left-color:#2e7d32}.hbc h3{margin:2px 0}.hbw{margin:6px 0;font-size:15px}.hbb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.hbb .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}'+
  '.hbback{display:inline-block;margin:0 0 8px;padding:8px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:inherit;font-weight:600;min-height:40px}@media print{.hbback{display:none}}';document.head.appendChild(s)})();
+// ---- Fase 81: follow-up degli atleti (check-in settimanale, semaforo, registro, promemoria, messaggi modello) ----
+// Nel cliente: fu = {st:'on'|'pau'|'sb', da: attivo dal, rt: rientro dalla pausa, tok, off, pr: previsti a settimana (vuoto = dalla scheda),
+//   sv:{sid,d} data di sviluppo della scheda nuova, ck:[check-in], nt:{settimana: nota}, man:{w,lv,c}, az:{t,d}, dn:{'mid|sid':data}, mg:[{k,d}], ref, cfg:{dw,tx,ts}}.
+// link/{tok} con ty:'fu' = nome, giorno e previsti; le risposte dell’atleta in link/{tok}/r/ck = [{w,d,ts,f,p,e,dn,z,i,g,m,b,bt}]. Regole di Firestore invariate.
+// Il semaforo del follow-up guarda come sta l’atleta; quello dei «Semafori atleti» (semOf) guarda scadenze e documenti e resta com’è.
+var FUB=[['noia','Qualcosa mi annoia'],['fast','Un esercizio mi dà fastidio'],['pes','Troppo pesante'],['tempo','Poco tempo'],['stop','Sto pensando di smettere']],
+ FUG=[['inst','Articolazione instabile'],['form','Formicolii'],['deb','Debolezza']],
+ FUL={r:'🔴 Rosso',y:'🟡 Giallo',g:'🟢 Verde',n:'⚪ In attesa'},FUO={r:0,y:1,n:2,g:3};
+function fuN(a,k){var x=a.filter(function(y){return y[0]===k})[0];return x?x[1]:''}
+function fuIso(s){return /^\d{4}-\d\d-\d\d$/.test(String(s||''))&&!isNaN(Date.parse(s))}
+// i dati arrivano dal telefono dell’atleta: si accettano solo valori nei limiti
+function fuClean(x){if(!x||!fuIso(x.w))return null;var n=function(v,a,b){v=Math.round(+v);return isFinite(v)&&v>=a&&v<=b?v:null},o={w:x.w,d:fuIso(x.d)?x.d:x.w,ts:+x.ts||0,f:n(x.f==null?NaN:x.f,0,14),p:n(x.p==null?NaN:x.p,0,14),e:n(x.e,1,10),m:n(x.m,1,10),dn:x.dn?1:0};
+  if(o.f==null||o.e==null||o.m==null)return null;if(o.dn){o.z=INJN[x.z]?x.z:'';o.i=n(x.i,1,10)||1;o.g=(Array.isArray(x.g)?x.g:[]).filter(function(k){return fuN(FUG,k)})}
+  o.b=(Array.isArray(x.b)?x.b:[]).filter(function(k){return fuN(FUB,k)});if(x.bt)o.bt=String(x.bt).slice(0,300);o.src=x.src==='pt'?'pt':'at';return o}
+// una voce per settimana: vale la più recente
+function fuMerge(){var M={};[].slice.call(arguments).forEach(function(L){(Array.isArray(L)?L:[]).forEach(function(x){var c=fuClean(x);if(c&&(!M[c.w]||c.ts>=M[c.w].ts))M[c.w]=c})});return Object.keys(M).sort().map(function(k){return M[k]})}
+function fuNear(d,dw){for(var k=0;k<=3;k++){if(hubGg(addDays(d,-k))===dw)return addDays(d,-k);if(hubGg(addDays(d,k))===dw)return addDays(d,k)}return d}
+function fuFrom(d,dw){for(var k=0;k<7;k++)if(hubGg(addDays(d,k))===dw)return addDays(d,k);return d}
+
+// ---- impostazioni e messaggi: copia sul dispositivo e nei clienti con il follow-up, così arrivano su tutti i dispositivi ----
+function fuCfg(){var b=null;try{b=JSON.parse(localStorage.getItem('spk_fucfg')||'null')}catch(e){}(U||[]).forEach(function(u){var c=u.fu&&u.fu.cfg;if(c&&(!b||(+c.ts||0)>(+b.ts||0)))b=c});b=b||{};return {dw:b.dw>=0&&b.dw<=6?+b.dw:6,tx:b.tx||{},ts:+b.ts||0}}
+async function fuCfgSave(p){var c=Object.assign(fuCfg(),p,{ts:Date.now()});try{localStorage.setItem('spk_fucfg',JSON.stringify(c))}catch(e){}var L=U.filter(function(u){return u.fu&&u.fu.st});for(var i=0;i<L.length;i++)await fuPut(L[i].id,function(f){f.cfg=c})}
+var FUT={
+ ck:['Check-in settimanale','Ciao [nome]! Check-in della settimana 💪\n1. Allenamenti fatti: __ su [previsti]\n2. Energia/recupero 1-10? Dolori nuovi?\n3. Motivazione 1-10? Qualcosa nella scheda che ti blocca?\nRispondi da qui, ci metti un minuto: [link]'],
+ ckc:['Check-in con complimento specifico','Ciao [nome], ho visto che [cosa specifica]. Ottimo, è così che si costruisce. Check-in rapido: allenamenti fatti? Energia 1-10 e dolori? Motivazione 1-10?\nRispondi da qui: [link]'],
+ dif:['Settimana difficile','Ciao [nome], so che è stata una settimana pesante. Niente sensi di colpa: dimmi solo come stai da 1 a 10 e se questa settimana preferisci scheda piena o versione leggera. Adattiamo noi, non molliamo.'],
+ ver:['Risposta: verde','Perfetto [nome], numeri solidi. Questa settimana puntiamo su [una sola cosa]. Ci risentiamo [giorno check-in], tu intanto segna i carichi in app.'],
+ gia:['Risposta: giallo','Grazie per l’onestà [nome], è per questo che facciamo il check-in. Vedo un po’ di calo, è normale. Alleggeriamo così: [una modifica piccola]. Tra qualche giorno dimmi come va.'],
+ dol:['Risposta: dolore','[nome], fermiamoci un attimo su questo dolore. Intanto [modifica immediata]. Se non passa o torna, meglio farlo vedere da un medico o da un fisioterapista: la scheda si adatta, la salute viene prima.'],
+ rec:['Recupero motivazione','Ciao [nome], ho notato che le ultime settimane sono state in salita. Succede a tutti: dimmi cosa sta pesando di più, tempo, fatica o noia? Possiamo fare due settimane leggere, oppure una pausa con una data di rientro.'],
+ mid:['Feedback di metà scheda','Ciao [nome], siamo a metà scheda: è il momento di aggiustare il tiro.\n1. Quale esercizio ti piace di più e quale di meno?\n2. I carichi sono giusti, leggeri o troppo pesanti? Dove?\n3. Tempi e giorni di allenamento funzionano nella tua settimana vera?\n4. Una cosa che vorresti migliorare nelle prossime due settimane?'],
+ rev:['Review di fine scheda','Ciao [nome], chiudiamo questa scheda il [fine scheda]. Guarda cosa hai costruito: [risultato 1], [risultato 2], [risultato 3]. Per la prossima scheda ti propongo [obiettivo in una frase] con [novità principale]. La preparo per il [data di sviluppo] così parti senza buchi. Ti va, o vuoi puntare su altro?'],
+ s2:['Mancata risposta · +2 giorni','Ciao [nome], quando hai un minuto mandami i tre numeri del check-in, anche solo quelli. [link]'],
+ s5:['Mancata risposta · +5 giorni','Ciao [nome], tutto bene? Se è un periodo pieno dimmelo pure, alleggeriamo la scheda o mettiamo in pausa qualche giorno. Preferisco saperlo che perderti.'],
+ s10:['Mancata risposta · +10 giorni','Ciao [nome], ti propongo tre strade: 1) ripartiamo leggeri questa settimana, 2) pausa fino a [data] e ripartiamo insieme, 3) chiudiamo qui senza problemi. Dimmi tu, va bene tutto.'],
+ s21:['Mancata risposta · +3 settimane','[nome], per ora non ti scrivo più. La tua scheda resta in app e la porta è aperta quando vuoi ripartire, anche tra mesi. In bocca al lupo per tutto!'],
+ rie:['Rientro dalla pausa','Ciao [nome], domani si riparte leggeri, ci sei?'],
+ ref:['Referral','Ciao [nome], sono contenta di come sta andando: [risultato]. Sto seguendo poche persone per seguirle bene: se conosci qualcuno che vuole iniziare o rimettersi in forma con una scheda su misura, passagli pure il mio contatto. Nessun impegno, spiego come lavoro e poi si decide con calma.'],
+ tes:['Testimonianza','Ciao [nome], ti andrebbe di scrivermi due righe su come ti stai trovando? Le userei [dove], con il tuo nome solo se sei d’accordo, altrimenti anonima. Se preferisci di no, nessun problema davvero.']};
+function fuTpl(k){var c=fuCfg().tx[k];return c!=null&&c!==''?c:FUT[k][1]}
+function fuUrl(u){var b=siteBase(),f=u.fu||{};return f.tok&&!f.off&&f.st!=='sb'&&b&&window.Cloud&&Cloud.user()?b+'#a='+f.tok:''}
+function fuFill(u,k){var D=fuSchDates(u)[0],url=fuUrl(u),t=fuTpl(k),pr=fuPrev(u);
+  if(!url)t=t.split('\n').map(function(r){if(r.indexOf('[link]')<0)return r;return /:\s*\[link\]\s*$/.test(r)?'':r.replace(/\s*\[link\]/g,'')}).filter(function(r,i){return r||i===0}).join('\n');
+  var R={'nome':u.n||'','link':url,'previsti':pr?String(pr):'__','giorno check-in':GGL[fuCfg().dw],'fine scheda':D?fdate(D.end):null,'data di sviluppo':D&&D.sv?fdate(D.sv):null};
+  return t.replace(/\[([^\]\n]+)\]/g,function(m,x){var v=R[x.toLowerCase()];return v!=null&&v!==''?v:m})}
+
+// ---- stato, schede e date ----
+function fuSt(u){var f=u&&u.fu;if(!f||!f.st)return '';return f.st==='pau'&&f.rt&&f.rt<=todayIso()?'on':f.st}
+function fuDa(u){var f=u.fu||{},d=f.da||todayIso();return f.st==='pau'&&f.rt&&f.rt<=todayIso()&&f.rt>d?f.rt:d}
+function fuSch(u){var t=todayIso(),L=schedeOf(u.id).filter(function(s){return !s.term&&s.data&&!isNaN(Date.parse(s.data))}),A=L.filter(function(s){return s.data<=t&&(s.cambio||addDays(s.data,42))>=t});
+  if(!A.length){var s=scAtt(u);if(s&&s.data&&!isNaN(Date.parse(s.data)))A=[s]}return A}
+function fuSchDates(u){var sv=(u.fu||{}).sv||{};return fuSch(u).map(function(s){var end=s.cambio||addDays(s.data,42),len=Math.round((Date.parse(end)-Date.parse(s.data))/864e5),o={s:s,end:end,mid:len>=14?addDays(s.data,Math.round(len/2)):'',rev:addDays(end,-7)};
+   if(String(sv.sid)===String(s.id)&&fuIso(sv.d)){o.sv=sv.d;if(addDays(sv.d,-2)<o.rev)o.rev=addDays(sv.d,-2)}
+   return o}).sort(function(a,b){return a.end.localeCompare(b.end)})}
+function fuPrev(u){var f=u.fu||{};if(+f.pr)return +f.pr;var n=0;fuSch(u).forEach(function(s){n+=+s.freq||schedaDays(s).filter(function(d){return d.op!=='f'}).length||0});return Math.min(14,n)}
+function fuDone(u,k,d,sid){var f=u.fu||{};return !!(f.dn&&f.dn[k+'|'+sid])||dlArch(u,k,d,sid)}
+// promemoria datati: metà scheda, review, prossima azione scritta dal PT, rientro dalla pausa
+function fuItems(u){var L=[],s=fuSt(u),f=u.fu||{};if(s==='pau'){if(f.rt)L.push({k:'fuw',d:addDays(f.rt,-1),t:'Messaggio di rientro (si riparte il '+fdate(f.rt)+')',m:'rie'});return L}
+  if(s!=='on')return L;var lim=addDays(todayIso(),-10);
+  fuSchDates(u).forEach(function(x){var n=x.s.nome?' «'+x.s.nome+'»':'';
+    if(x.mid&&x.mid>=lim&&x.mid<x.rev&&!fuDone(u,'fum',x.mid,x.s.id))L.push({k:'fum',d:x.mid,sid:x.s.id,t:'Feedback di metà scheda'+n,m:'mid'});
+    if(x.rev>=lim&&!fuDone(u,'fur',x.rev,x.s.id))L.push({k:'fur',d:x.rev,sid:x.s.id,t:'Review di fine scheda'+n+(x.sv?' (sviluppo il '+fdate(x.sv)+')':''),m:'rev'})});
+  if(f.az&&f.az.t&&fuIso(f.az.d)&&!dlArch(u,'fua',f.az.d))L.push({k:'fua',d:f.az.d,t:f.az.t});
+  return L.sort(function(a,b){return a.d.localeCompare(b.d)})}
+
+// ---- risposte lette dal cloud (copia sul dispositivo) ----
+var FUC=null,FUS=0;
+function fuCache(){if(!FUC){try{FUC=JSON.parse(localStorage.getItem('spk_fuc')||'{}')||{}}catch(e){FUC={}}}return FUC}
+function fuAll(u){var f=u.fu||{};return fuMerge(f.ck,f.tok?fuCache()[f.tok]:null)}
+function fuLast(u){var L=fuAll(u);return L.length?L[L.length-1]:null}
+async function fuScan(){if(AV||!window.Cloud||!Cloud.user()||!Cloud.linkR)return false;FUS=Date.now();var ch=false,L=U.filter(function(u){return u.fu&&u.fu.st&&u.fu.st!=='sb'&&u.fu.tok}),C=fuCache();
+  for(var i=0;i<L.length;i+=6)await Promise.all(L.slice(i,i+6).map(function(u){return Cloud.linkR(u.fu.tok,'ck').then(function(r){var l=r&&Array.isArray(r.l)?fuMerge(r.l.map(function(x){return Object.assign({},x,{src:'at'})})):null;if(l&&JSON.stringify(l)!==JSON.stringify(C[u.fu.tok]||null)){C[u.fu.tok]=l;ch=true}return fuSync(u)}).catch(function(){})}));
+  if(ch){try{localStorage.setItem('spk_fuc',JSON.stringify(C))}catch(e){}fuRef()}return ch}
+function fuRef(){if(cur==='crm')crmBody();else if(cur==='start'&&!gid('modal')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render();renderNav()}
+// pagina dell’atleta: solo nome, giorno, previsti e i check-in che il PT ha trascritto per lui (mai note, colore o prossima azione)
+function fuJ(u){return JSON.stringify({n:u.n||'',dw:fuCfg().dw,p:fuPrev(u),h:((u.fu||{}).ck||[]).filter(function(x){return x.src==='pt'}).slice(-30)})}
+var FUJ={};
+async function fuSync(u,force){var f=u&&u.fu;if(!f||!f.tok||!(window.Cloud&&Cloud.user()))return false;var on=!f.off&&!!f.st&&f.st!=='sb',j=fuJ(u),key=(on?1:0)+j;if(!force&&FUJ[f.tok]===key)return true;
+  await Cloud.linkSet(f.tok,{ty:'fu',sid:'fu:'+u.id,on:on,j:j});FUJ[f.tok]=key;return true}
+// salva nel cliente (sempre sull’ultima versione) e porta nel cliente anche le risposte lette dal cloud, così vanno nel backup
+async function fuPut(uid,fn){var u=find(uid);if(!u)return null;var f=JSON.parse(JSON.stringify(u.fu||{}));fn(f);f.ck=fuMerge(f.ck,f.tok?fuCache()[f.tok]:null).slice(-160);if(!f.cfg){var c=fuCfg();if(c.ts)f.cfg=c}
+  var nu=Object.assign({},u,{fu:f});await Store.put('utenti',nu);var k=U.findIndex(function(x){return String(x.id)===String(uid)});if(k>-1)U[k]=nu;try{await fuSync(nu)}catch(e){}return nu}
+
+// ---- semaforo ----
+function fuEval(x,pv){var R=[],Y=[],gap=pv?Math.round((Date.parse(x.w)-Date.parse(pv.w))/864e5):99;
+  if(x.dn){var z=x.z?INJN[x.z].toLowerCase():'zona non indicata',t='Dolore '+x.i+'/10 · '+z;
+    if(x.i>=4)R.push({k:'dol',t:t});else if(pv&&pv.dn&&pv.z===x.z&&x.i>pv.i)R.push({k:'dol',t:t+' (in aumento, era '+pv.i+')'});else Y.push({k:'dol',t:t});
+    (x.g||[]).forEach(function(k){R.push({k:'dol',t:fuN(FUG,k)})})}
+  if((x.b||[]).indexOf('stop')>-1)R.push({k:'mot',t:'Sta pensando di smettere'});
+  if(x.m<=3)R.push({k:'mot',t:'Motivazione '+x.m});else if(x.m<=6)Y.push({k:'mot',t:'Motivazione '+x.m});
+  if(x.e<=3)R.push({k:'ene',t:'Energia '+x.e});else if(x.e<=6)Y.push({k:'ene',t:'Energia '+x.e});
+  if(x.p>0){var q=x.f/x.p;if(x.f===0&&pv&&pv.f===0&&pv.p>0&&gap<=10)R.push({k:'all',t:'Nessun allenamento da 2 settimane'});else if(!(q>=0.8||(x.p-x.f===1&&q>0.5)))Y.push({k:'all',t:'Allenamenti '+x.f+' su '+x.p})}
+  (x.b||[]).forEach(function(k){if(k!=='stop')Y.push({k:'blo',t:fuN(FUB,k)})});
+  return {c:R.length?'r':Y.length?'y':'g',R:R,Y:Y,gap:gap}}
+function fuHist(u){var L=fuAll(u);return L.map(function(x,i){var E=fuEval(x,L[i-1]);E.x=x;return E}).map(function(E,i,A){if(E.c==='y'&&i&&A[i-1].c==='y'&&E.gap<=10)return Object.assign({},E,{c:'r',lt:1,R:[{k:'due',t:'Due gialli di fila'}]});return E})}
+function fuLight(u){var t=todayIso(),dw=fuCfg().dw,H=fuHist(u),E=H[H.length-1],last=E&&E.x,f=u.fu||{},da=fuDa(u),b=last?addDays(last.w,4):da;if(da>b)b=da;
+  var due=fuFrom(b,dw),sil=Math.round((Date.parse(t)-Date.parse(due))/864e5),lv=sil>=21?4:sil>=10?3:sil>=5?2:sil>=2?1:0,
+   o={c:E?E.c:'n',lt:E&&E.lt,R:E?E.R.slice():[],Y:E?E.Y.slice():[],last:last,due:due,sil:sil,lv:lv};
+  // un check-in più vecchio della riattivazione non conta per il colore
+  if(last&&last.w<addDays(da,-3)&&f.st==='pau'){o.c='n';o.lt=0;o.R=[];o.Y=[]}
+  if(lv>=3){o.R.unshift({k:'sil',t:'Non risponde da '+sil+' giorni'});o.c='r'}else if(lv===2){o.Y.unshift({k:'sil',t:'Non risponde da '+sil+' giorni'});if(o.c!=='r')o.c='y'}
+  o.auto=o.c;var m=f.man;if(m&&m.c&&m.w===(last?last.w:'')&&(+m.lv||0)>=lv){o.man=1;o.c=m.c}
+  return o}
+function fuSent(u,ks,d){return ((u.fu||{}).mg||[]).some(function(x){return ks.indexOf(x.k)>-1&&x.d>=d})}
+// cosa fare adesso: t testo, d data, m messaggio modello
+function fuNext(u,S){var t=todayIso(),I=fuItems(u),now=I.filter(function(x){return x.d<=t&&x.k!=='fua'})[0],A=null,h=function(k){return S.R.some(function(x){return x.k===k})};S=S||fuLight(u);
+  var f=u.fu||{};if(f.az&&f.az.t&&!dlArch(u,'fua',f.az.d||''))return {t:f.az.t,d:f.az.d||'',m:S.c==='r'||S.c==='y'?fuAuto(u,S).m:now?now.m:'ck',man:1};
+  if(S.c==='r'||S.c==='y')A=fuAuto(u,S);
+  if(A)return A;if(now)return {t:now.t,d:now.d,m:now.m};
+  if(S.sil>=0){if(S.lv===1)return fuSent(u,['s2'],S.due)?{t:'Promemoria mandato: aspetta la risposta',d:addDays(S.due,5),m:'s5'}:{t:'Promemoria leggero, senza colpa',d:t,m:'s2'};
+    return fuSent(u,['ck','ckc','dif'],addDays(S.due,-1))?{t:'Check-in mandato: aspetta la risposta',d:addDays(S.due,2),m:'s2'}:{t:'Manda il check-in',d:S.due,m:'ck'}}
+  var n=I[0];return n&&n.d<S.due?{t:n.t,d:n.d,m:n.m}:{t:'Prossimo check-in',d:S.due,m:S.last?'ver':'ck'}}
+function fuAuto(u,S){var t=todayIso(),h=function(k){return S.R.some(function(x){return x.k===k})},ld=S.last?S.last.d:t;
+  if(S.c==='r'){if(h('dol'))return {t:'Sospendi o sostituisci l’esercizio; se il dolore persiste, medico o fisioterapista',d:t,m:'dol'};
+    if(S.lv>=4)return {t:'Ultimo messaggio gentile, poi metti in pausa',d:t,m:'s21'};
+    if(S.lv===3)return {t:'Proponi tre strade: leggero, pausa con data o chiusura',d:t,m:'s10'};
+    if(S.lt)return {t:'Chiama o manda un vocale, non un altro messaggio uguale',d:t,m:'rec'};
+    return {t:'Messaggio umano entro 24 ore: versione minima o pausa con data',d:addDays(ld,1),m:'rec'}}
+  if(S.lv===2)return {t:'Messaggio umano: tutto bene?',d:t,m:'s5'};
+  return {t:'Una modifica piccola (volume −20/30% o sostituzione), poi ricontrolla',d:addDays(ld,3),m:'gia'}}
+function fuOver(d){return d&&d<=todayIso()}
+function fuWhen(d){return d?fdate(d)+' ('+(d<todayIso()?'da '+ago(d)+(ago(d)===1?' giorno':' giorni'):leftTxt(-ago(d)))+')':''}
+function fuVals(x){return 'Allenamenti '+x.f+(x.p?' su '+x.p:'')+' · energia '+x.e+' · motivazione '+x.m+(x.dn?' · dolore '+x.i+'/10'+(x.z?' '+INJN[x.z].toLowerCase():''):' · nessun dolore')}
+function fuChips(S){return S.R.map(function(r){return '<i class="wchip r">'+esc(r.t)+'</i>'}).concat(S.Y.map(function(r){return '<i class="wchip y">'+esc(r.t)+'</i>'})).join('')}
+
+// ---- Cruscotto atleti → «💬 Follow-up» ----
+var FUF='all';
+function crmFu(){var A=U.filter(function(u){return fuSt(u)==='on'}).map(function(u){var S=fuLight(u);return {u:u,S:S,N:fuNext(u,S)}}),P=U.filter(function(u){var s=fuSt(u);return s==='pau'||s==='sb'}),O=U.filter(function(u){return !fuSt(u)}),c={r:0,y:0,g:0,n:0},C=fuCfg(),cl=!!(window.Cloud&&Cloud.user());
+  A.forEach(function(x){c[x.S.c]++});var by=function(a,b){return String(a.c||'').localeCompare(String(b.c||''))};
+  A.sort(function(a,b){return FUO[a.S.c]-FUO[b.S.c]||String(a.N.d||'9').localeCompare(String(b.N.d||'9'))||by(a.u,b.u)});
+  var V=A.filter(function(x){return FUF==='all'||x.S.c===FUF});
+  return '<div class="sem">'+['r','y','g','n'].map(function(k){return '<button type="button" class="semt '+k+'" data-fu="f" data-v="'+k+'" aria-pressed="'+(FUF===k)+'"><b>'+c[k]+'</b>'+FUL[k]+'</button>'}).join('')+'</div>'+
+   '<div class="mact fubar"><label class="fl">Giorno del check-in<select id="fu_dw">'+GGL.map(function(g,i){return '<option value="'+i+'"'+(i===C.dw?' selected':'')+'>'+g+'</option>'}).join('')+'</select></label><button type="button" class="btn sm" data-fu="tpl">✏ Messaggi modello</button>'+(cl?'<button type="button" class="btn sm" data-fu="rel">↻ Leggi le risposte</button>':'')+'</div>'+
+   (cl?'':'<p class="status">Senza accesso al cloud gli atleti non hanno il link: i check-in si registrano a mano.</p>')+
+   '<details class="furul"><summary>Come si calcola il colore</summary><div class="xwrap"><table class="stab"><thead><tr><th></th><th>🟢 Verde</th><th>🟡 Giallo</th><th>🔴 Rosso</th></tr></thead><tbody>'+
+    [['Allenamenti','almeno 80%, o uno solo saltato sopra il 50%','sotto questa soglia','zero per 2 settimane'],['Energia','7–10','4–6','1–3'],['Motivazione','7–10','4–6','1–3'],['Dolore','nessuno','1–3','4 o più, in aumento, instabilità, formicolii, debolezza'],['Blocco nella scheda','niente','segnalato','«sto pensando di smettere»'],['Silenzio','fino a 4 giorni (promemoria a +2)','da 5 giorni','da 10 giorni; a 21 proposta di pausa']].map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</tbody></table></div><p class="status">Vale il segnale più grave. Due gialli di fila diventano rosso leggero: chiama o manda un vocale. Il colore si può cambiare a mano dalla scheda dell’atleta. Soglie indicative, da validare dal Personal Trainer.</p></details>'+
+   '<div class="status" id="crmst" role="status"></div>'+
+   (A.length?V.length?V.map(fuRow).join(''):'<div class="empty">Nessun atleta con questo colore. <button type="button" class="btn sm" data-fu="f" data-v="all">Mostra tutti</button></div>':'<div class="empty">Nessun atleta nel follow-up: attivalo qui sotto per chi vuoi seguire.</div>')+
+   (P.length?'<h3 class="crmh">In pausa e stand-by</h3>'+P.sort(by).map(function(u){var f=u.fu;return '<div class="srow" data-fu="open" data-u="'+esc(u.id)+'"><i class="sdot"></i><div class="sm1"><b>'+esc(u.n+' '+u.c)+'</b><div class="status">'+(f.st==='sb'?'Stand-by: nessun follow-up finché non lo riattivi':f.rt?'In pausa, rientro il '+fdate(f.rt):'In pausa senza data: scrivi la data di rientro')+'</div></div><div class="mact"><button type="button" class="btn sm" data-fu="on" data-u="'+esc(u.id)+'">▶ Riattiva</button></div></div>'}).join(''):'')+
+   (O.length?'<details class="furul"'+(A.length?'':' open')+'><summary>Atleti senza follow-up</summary>'+O.sort(by).map(function(u){return '<div class="srow"><div class="sm1"><b>'+esc(u.n+' '+u.c)+'</b></div><div class="mact"><button type="button" class="btn sm" data-fu="on" data-u="'+esc(u.id)+'">▶ Attiva</button></div></div>'}).join('')+'</details>':'')}
+function fuRow(x){var u=x.u,S=x.S,N=x.N,D=fuSchDates(u)[0],id=esc(u.id),nt=S.last&&((u.fu||{}).nt||{})[S.last.w];
+  return '<div class="srow '+(S.c==='n'?'':S.c)+'" data-fu="open" data-u="'+id+'"><i class="sdot '+S.c+'" aria-label="'+FUL[S.c]+'"></i><div class="sm1"><b>'+esc(u.n+' '+u.c)+'</b>'+(S.man?' <i class="wchip">colore scelto da te</i>':'')+
+   (S.R.length+S.Y.length?'<div class="why">'+fuChips(S)+'</div>':'')+
+   '<div class="status fuln">'+(S.last?'Ultimo check-in '+fdate(S.last.d)+': '+fuVals(S.last).replace(/^A/,'a'):'Nessun check-in ancora')+'</div><div class="status">'+(D?'Fine scheda '+fuWhen(D.end):'Nessuna scheda in corso')+'</div>'+
+   (nt?'<div class="status">📝 '+esc(nt)+'</div>':'')+'<div class="funx'+(fuOver(N.d)?' due':'')+'">➡ <b>'+esc(N.t)+'</b>'+(N.d?' · '+fuWhen(N.d):'')+'</div></div>'+
+   '<div class="mact"><button type="button" class="btn sm pri" data-fu="msg" data-u="'+id+'" data-k="'+(N.m||'ck')+'">💬 Messaggio</button><button type="button" class="btn sm" data-fu="add" data-u="'+id+'">✍ Registra check-in</button></div></div>'}
+
+// ---- scheda follow-up dell’atleta ----
+function fuOpen(uid,msg){var u=find(uid);if(!u)return;var f=u.fu||{},s=fuSt(u),S=fuLight(u),N=s==='on'?fuNext(u,S):null,H=fuHist(u).reverse(),D=fuSchDates(u)[0],id=esc(u.id),lb=lastFb(u),url=fuUrl(u),I=fuItems(u).filter(function(x){return (x.k==='fum'||x.k==='fur')&&x.d<=addDays(todayIso(),7)});
+  modal('<div class="lhd"><h3>💬 Follow-up · '+esc(u.n+' '+u.c)+'</h3><button type="button" class="xr" data-act="mclose" aria-label="Chiudi">×</button></div>'+
+   (s==='on'?'<div class="fuhd '+S.c+'"><b>'+FUL[S.c]+'</b>'+(S.man?' <small>(scelto da te; calcolato: '+FUL[S.auto].slice(3)+')</small>':'')+(S.R.length+S.Y.length?'<div class="why">'+fuChips(S)+'</div>':'')+'<div class="funx">➡ <b>'+esc(N.t)+'</b>'+(N.d?' · '+fuWhen(N.d):'')+'</div></div>':'')+
+   '<div class="mact">'+(s==='on'||s==='pau'?'<button type="button" class="btn sm pri" data-fu="msg" data-u="'+id+'" data-k="'+(N?N.m||'ck':'rie')+'">💬 Messaggio</button>':'')+'<button type="button" class="btn sm" data-fu="add" data-u="'+id+'">✍ Registra check-in</button>'+(f.az&&f.az.t?'<button type="button" class="btn sm" data-fu="azok" data-u="'+id+'">✓ Azione fatta</button>':'')+I.map(function(x){return '<button type="button" class="btn sm" data-fu="dn" data-u="'+id+'" data-k="'+x.k+'" data-sid="'+esc(x.sid)+'">✓ '+(x.k==='fum'?'Metà scheda':'Review')+' fatta</button>'}).join('')+(S.R.some(function(x){return x.k==='dol'})?'<button type="button" class="btn sm" data-act="anam" data-id="'+id+'">Anamnesi · infortuni</button>':'')+'</div>'+
+   '<div class="fg fufg"><label class="fl">Stato<select id="fu_st">'+[['','Non attivo'],['on','Attivo'],['pau','In pausa'],['sb','Stand-by']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===s?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
+    fld('fu_rt','Rientro dalla pausa',f.st==='pau'?f.rt||'':'','date')+'<label class="fl">Colore<select id="fu_c"><option value="">Automatico</option>'+['g','y','r'].map(function(k){return '<option value="'+k+'"'+(S.man&&S.c===k?' selected':'')+'>'+FUL[k]+'</option>'}).join('')+'</select></label>'+
+    fld('fu_pr','Allenamenti previsti a settimana',f.pr||'','number',' min="0" max="14" placeholder="dalla scheda: '+(fuPrev(Object.assign({},u,{fu:{}}))||'—')+'"')+
+    (D?fld('fu_sv','Sviluppo della prossima scheda',D.sv||'','date'):'')+'</div>'+
+    (D?'<p class="status" style="margin:0">Scheda «'+esc(D.s.nome||'Scheda')+'»: fine '+fdate(D.end)+(D.mid?' · metà scheda '+fdate(D.mid):'')+' · review '+fdate(D.rev)+(D.sv&&D.rev===addDays(D.sv,-2)?' (anticipata a 2 giorni prima dello sviluppo)':'')+'.</p>':'')+
+   '<div class="fg fufg">'+fld('fu_az','Prossima azione',f.az&&f.az.t||'','text',' maxlength="120" placeholder="Es. Sostituire le trazioni"')+fld('fu_azd','Entro il',f.az&&f.az.d||'','date')+'</div>'+
+   '<h4 class="fuh">Registro dei check-in</h4><p class="status" style="margin:0">'+(lb.ts?'Ultimo segnale dall’atleta: '+(lb.days===0?'oggi':lb.days===1?'ieri':lb.days+' giorni fa')+' ('+esc(lb.src)+').':'Nessun carico o segnalazione dal link.')+'</p>'+
+   (H.length?'<div class="fureg">'+H.slice(0,20).map(function(E){var x=E.x;return '<div class="furg"><i class="sdot '+E.c+'" aria-label="'+FUL[E.c]+'"></i><div><b>'+fdate(x.d)+'</b> <small>'+(x.src==='pt'?'registrato da te':'dal telefono')+'</small><br>'+esc(fuVals(x))+((x.g||[]).length?'<br>'+esc(x.g.map(function(k){return fuN(FUG,k)}).join(', ')):'')+((x.b||[]).length?'<br>Blocco: '+esc(x.b.map(function(k){return fuN(FUB,k)}).join(', ')):'')+(x.bt?'<br>«'+esc(x.bt)+'»':'')+'<input class="fu_nt" data-w="'+x.w+'" maxlength="140" value="'+esc((f.nt||{})[x.w]||'')+'" placeholder="Nota breve (la vedi solo tu)" aria-label="Nota del '+fdate(x.d)+'"></div></div>'}).join('')+'</div>':'<p class="status">Ancora nessun check-in.</p>')+
+   (f.tok?'<h4 class="fuh">Link del check-in</h4>'+(url?'<div class="shb"><button type="button" class="shx" data-fu="cp" data-u="'+id+'">Copia link</button><a class="shx" href="'+esc(url)+'" target="_blank" rel="noopener">Anteprima</a><button type="button" class="shx" data-fu="off" data-u="'+id+'">Disattiva link</button></div><textarea id="shlink" class="shl" readonly rows="2" aria-label="Link del check-in">'+esc(url)+'</textarea>':f.off?'<p class="status">Link disattivato. <button type="button" class="btn sm" data-fu="off" data-u="'+id+'">Riattiva</button></p>':'<p class="status">'+(f.st==='sb'?'In stand-by il link è chiuso.':'Per usarlo servono l’accesso al cloud e l’indirizzo del sito pubblicato.')+'</p>'):'')+
+   '<p class="status" id="fust" role="status">'+esc(msg||'')+'</p><div class="mrow"><button data-act="mclose">Chiudi</button><button class="pri" data-fu="save" data-u="'+id+'">Salva</button></div>');wideModal()}
+async function fuSave(uid){var u=find(uid);if(!u)return;var v=function(i){var e=gid(i);return e?e.value.trim():''},s=v('fu_st'),rt=v('fu_rt'),S=fuLight(u),D=fuSchDates(u)[0],was=fuSt(u),t=todayIso();
+  if(s==='pau'&&(!rt||rt<=t)){st('fust','Scrivi la data di rientro, da domani in poi: una pausa senza data è un abbandono lento.');return}
+  if(v('fu_azd')&&!v('fu_az')){st('fust','Scrivi anche la prossima azione, oppure togli la data.');return}
+  var nt={};[].forEach.call(document.querySelectorAll('.fu_nt'),function(i){nt[i.getAttribute('data-w')]=i.value.trim()});
+  try{await fuPut(uid,function(f){if(s!==was){if(s==='on')f.da=t}f.st=s;if(s==='pau')f.rt=rt;else delete f.rt;if(s&&!f.tok)f.tok=newTok();if(s&&!f.da)f.da=t;
+    var pr=Math.round(+v('fu_pr'));if(pr>0&&pr<=14)f.pr=pr;else delete f.pr;if(D){var sv=v('fu_sv');if(sv)f.sv={sid:D.s.id,d:sv};else if(f.sv&&String(f.sv.sid)===String(D.s.id))delete f.sv}
+    var c=v('fu_c');if(c){if(!(S.man&&S.c===c))f.man={w:S.last?S.last.w:'',lv:S.lv,c:c}}else delete f.man;
+    if(v('fu_az'))f.az={t:v('fu_az').slice(0,120),d:v('fu_azd')};else delete f.az;
+    f.nt=f.nt||{};Object.keys(nt).forEach(function(w){if(nt[w])f.nt[w]=nt[w];else delete f.nt[w]})})}catch(e){st('fust',saveErr());return}
+  fuRef();fuOpen(uid,'✓ Salvato.')}
+async function fuOn(uid){try{await fuPut(uid,function(f){f.st='on';f.da=todayIso();delete f.rt;if(!f.tok)f.tok=newTok()})}catch(e){st('crmst',saveErr());return}
+  var u=find(uid);fuRef();st('crmst','Follow-up attivo per '+u.n+': primo check-in '+GGL[fuCfg().dw]+' '+fdate(fuLight(u).due)+'.')}
+
+// ---- messaggi modello ----
+function fuMsg(uid,k){var u=find(uid);if(!u)return;if(!FUT[k])k='ck';var ph=waPhone(u.t),mg=((u.fu||{}).mg||[]).slice(-1)[0],h=new Date().getHours(),w=[];
+  if(mg&&ago(mg.d)<2)w.push('Ultimo messaggio '+(ago(mg.d)?'ieri':'oggi')+': meglio non scrivere più di una volta ogni 2–3 giorni.');if(h>=22||h<7)w.push('È tardi: meglio mandarlo domani.');
+  if(k==='ref'||k==='tes'){var S=fuLight(u);if(S.c!=='g')w.push('Si chiede solo a un atleta verde, dopo un risultato visibile.');if((u.fu||{})[k])w.push('Già chiesto il '+fdate(u.fu[k])+': si chiede una volta sola.')}
+  modal('<h3>💬 Messaggio a '+esc(u.n+' '+u.c)+'</h3><label class="fl full">Modello<select id="fu_mk" data-u="'+esc(u.id)+'">'+Object.keys(FUT).map(function(x){return '<option value="'+x+'"'+(x===k?' selected':'')+'>'+esc(FUT[x][0])+'</option>'}).join('')+'</select></label>'+
+   '<label class="fl full">Testo<textarea id="fu_tx" rows="9">'+esc(fuFill(u,k))+'</textarea></label>'+(w.length?'<div class="warn" style="margin:0">'+w.map(esc).join('<br>')+'</div>':'')+'<p class="status" id="fust" role="status">'+(/\[[^\]]+\]/.test(fuFill(u,k))?'Completa le parti tra [parentesi] prima di inviare.':'')+'</p>'+
+   '<div class="mrow"><button data-fu="open" data-u="'+esc(u.id)+'">← Follow-up</button><button data-fu="mcp" data-u="'+esc(u.id)+'">Copia</button><button class="pri" data-fu="mwa" data-u="'+esc(u.id)+'">💬 WhatsApp'+(ph?'':' (scegli la chat)')+'</button></div>')}
+async function fuSend(uid,cp){var u=find(uid),e=gid('fu_tx'),k=gid('fu_mk').value;if(!u||!e)return;var m=/\[[^\]\n]+\]/.exec(e.value);
+  if(m){e.focus();e.setSelectionRange(m.index,m.index+m[0].length);st('fust','Completa '+m[0]+' prima di inviare.');return}
+  if(cp){try{await navigator.clipboard.writeText(e.value)}catch(x){e.select();st('fust','Testo selezionato: copialo a mano.');return}}else crmWa(u,e.value);
+  try{await fuPut(uid,function(f){f.mg=(f.mg||[]).concat([{k:k,d:todayIso()}]).slice(-40);if(k==='ref'||k==='tes')f[k]=todayIso()})}catch(x){st('fust',saveErr());return}
+  fuRef();st('fust',cp?'✓ Copiato: incollalo nella chat.':'WhatsApp aperto: premi Invia nella chat.')}
+function fuTplModal(){modal('<h3>✏ Messaggi modello</h3><p class="status" style="margin:0">Si compilano da soli: [nome], [link], [previsti], [giorno check-in], [fine scheda], [data di sviluppo]. Le altre parti tra parentesi le completi tu prima di inviare. Svuota un testo per tornare a quello iniziale.</p>'+
+   Object.keys(FUT).map(function(k){return '<label class="fl full">'+esc(FUT[k][0])+'<textarea class="fu_tp" data-k="'+k+'" rows="4">'+esc(fuTpl(k))+'</textarea></label>'}).join('')+'<p class="status" id="fust" role="status"></p><div class="mrow"><button data-act="mclose">Chiudi</button><button class="pri" data-fu="tpsave">Salva</button></div>');wideModal()}
+
+// ---- modulo del check-in: lo stesso sul telefono dell’atleta e per il PT ----
+var FUX=null; // {v: valori, pt: id del cliente se lo compila il PT}
+function fuNew(w,p,old){var o=old?JSON.parse(JSON.stringify(old)):{};return Object.assign({f:null,p:p||0,e:null,dn:null,z:'',i:null,g:[],m:null,b:[],bt:''},o,{w:w})}
+function fuScale(k,a,b,v,lo,hi){var h='';for(var i=a;i<=b;i++)h+='<button type="button" data-fx="'+k+'" data-v="'+i+'" aria-pressed="'+(v===i)+'">'+i+'</button>';return '<div class="fusc'+(b-a<8?' s':'')+'" role="group">'+h+'</div>'+(lo?'<div class="fulh"><span>'+lo+'</span><span>'+hi+'</span></div>':'')}
+function fuForm(){var v=FUX.v,tg=function(k,L,S){return '<div class="futg" role="group">'+L.map(function(x){return '<button type="button" data-fx="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(Array.isArray(S)?S.indexOf(x[0])>-1:S===x[0])+'">'+esc(x[1])+'</button>'}).join('')+'</div>'};
+  return '<div class="fuq"><h4>1 · Allenamenti</h4><p>Quanti ne hai fatti questa settimana?</p>'+fuScale('f',0,Math.max(6,v.p||0,v.f||0),v.f)+'<div class="fupv">Previsti <button type="button" data-fx="p-" aria-label="Un allenamento previsto in meno">−</button><b>'+(v.p||'—')+'</b><button type="button" data-fx="p+" aria-label="Un allenamento previsto in più">+</button></div></div>'+
+   '<div class="fuq"><h4>2 · Corpo</h4><p>Energia e recupero</p>'+fuScale('e',1,10,v.e,'a terra','al massimo')+'<p>Dolori nuovi, o che continuano?</p>'+tg('dn',[['0','No'],['1','Sì']],v.dn==null?'':String(v.dn))+
+    (v.dn?'<p>Dove?</p>'+tg('z',INJZ,v.z)+'<p>Quanto è forte?</p>'+fuScale('i',1,10,v.i,'appena','fortissimo')+'<p>Senti anche? <small>(se sì)</small></p>'+tg('g',FUG,v.g):'')+'</div>'+
+   '<div class="fuq"><h4>3 · Testa</h4><p>Motivazione</p>'+fuScale('m',1,10,v.m,'a zero','altissima')+'<p>C’è qualcosa nella scheda che ti blocca? <small>(se sì)</small></p>'+tg('b',FUB,v.b)+'<textarea id="fu_bt" rows="2" maxlength="300" placeholder="Vuoi aggiungere qualcosa? (facoltativo)" aria-label="Aggiungi qualcosa">'+esc(v.bt||'')+'</textarea></div>'}
+function fuDraw(){var w=gid('fuform');if(w)w.innerHTML=fuForm()}
+function fuErr(v){return v.f==null?'Segna quanti allenamenti hai fatto.':v.e==null?'Segna l’energia da 1 a 10.':v.dn==null?'Dolori: scegli Sì o No.':v.dn&&!v.z?'Indica dove senti il dolore.':v.dn&&!v.i?'Indica quanto è forte il dolore.':v.m==null?'Segna la motivazione da 1 a 10.':''}
+document.addEventListener('click',function(e){var a=FUX&&e.target.closest&&e.target.closest('[data-fx]');if(!a)return;var k=a.getAttribute('data-fx'),x=a.getAttribute('data-v'),v=FUX.v;
+  if(k==='p-')v.p=Math.max(0,(v.p||0)-1);else if(k==='p+')v.p=Math.min(14,(v.p||0)+1);else if(k==='g'||k==='b'){var i=v[k].indexOf(x);if(i>-1)v[k].splice(i,1);else v[k].push(x)}else if(k==='z')v.z=x;else v[k]=+x;
+  var f=a.getAttribute('data-fx'),vv=x;fuDraw();var n=document.querySelector('#fuform [data-fx="'+f+'"]'+(vv!=null?'[data-v="'+vv+'"]':''));if(n)n.focus({preventScroll:true});var s=gid('fuxst');if(s)s.textContent=''});
+document.addEventListener('input',function(e){if(FUX&&e.target.id==='fu_bt')FUX.v.bt=e.target.value});
+function fuAdd(uid){var u=find(uid);if(!u)return;var w=fuNear(todayIso(),fuCfg().dw),old=fuAll(u).filter(function(x){return x.w===w})[0];FUX={pt:u.id,v:fuNew(w,fuPrev(u),old)};
+  modal('<h3>✍ Check-in di '+esc(u.n+' '+u.c)+'</h3><p class="status" style="margin:0">Settimana di '+GGL[hubGg(w)]+' '+fdate(w)+'. Per chi risponde in chat o a voce'+(old?'. C’è già un check-in per questa settimana: salvando lo sostituisci':'')+'.</p><div id="fuform" class="fup">'+fuForm()+'</div><p class="status" id="fuxst" role="status"></p><div class="mrow"><button data-fu="open" data-u="'+esc(u.id)+'">Annulla</button><button class="pri" data-fu="addok" data-u="'+esc(u.id)+'">Salva check-in</button></div>')}
+async function fuAddOk(uid){if(!FUX)return;var v=FUX.v,er=fuErr(v);if(er){st('fuxst',er);return}var x=fuClean(Object.assign({},v,{d:todayIso(),ts:Date.now(),src:'pt'}));
+  try{await fuPut(uid,function(f){f.ck=(f.ck||[]).filter(function(y){return y.w!==x.w}).concat([x])})}catch(e){st('fuxst',saveErr());return}FUX=null;fuRef();fuOpen(uid,'✓ Check-in registrato.')}
+
+document.addEventListener('click',async function(e){var a=!AV&&!AVU&&e.target.closest&&e.target.closest('[data-fu],[data-act]');if(!a||!a.hasAttribute('data-fu'))return;var k=a.getAttribute('data-fu'),uid=a.getAttribute('data-u'),u=uid?find(uid):null;
+  if(k==='tab'){cur='crm';CRM.tab='fu';closeModal();render();window.scrollTo(0,0);return}
+  if(k==='f'){var v=a.getAttribute('data-v');FUF=FUF===v?'all':v;crmBody();return}
+  if(k==='rel'){a.textContent='Leggo le risposte…';await fuScan();crmBody();st('crmst','✓ Risposte aggiornate.');return}
+  if(k==='tpl'){fuTplModal();return}
+  if(k==='tpsave'){var tx={};[].forEach.call(document.querySelectorAll('.fu_tp'),function(t){var q=t.getAttribute('data-k'),z=t.value.trim();if(z&&z!==FUT[q][1])tx[q]=z});try{await fuCfgSave({tx:tx});closeModal();st('crmst','✓ Messaggi salvati.')}catch(x){st('fust',saveErr())}return}
+  if(!u)return;
+  if(k==='open')fuOpen(uid);else if(k==='on')fuOn(uid);else if(k==='msg')fuMsg(uid,a.getAttribute('data-k'));else if(k==='add')fuAdd(uid);else if(k==='addok')fuAddOk(uid);else if(k==='save')fuSave(uid);else if(k==='mwa')fuSend(uid);else if(k==='mcp')fuSend(uid,1);else if(k==='cp')copyText(fuUrl(u),'fust');
+  else if(k==='azok'||k==='dn'||k==='off'){var sid=a.getAttribute('data-sid'),kk=a.getAttribute('data-k');try{await fuPut(uid,function(f){if(k==='azok')delete f.az;else if(k==='off')f.off=!f.off;else{f.dn=f.dn||{};f.dn[kk+'|'+sid]=todayIso()}})}catch(x){st('fust',saveErr());return}fuRef();if(a.closest('#modal'))fuOpen(uid,'✓ Fatto.')}});
+document.addEventListener('change',async function(e){var t=e.target;if(t.id==='fu_mk')fuMsg(t.getAttribute('data-u'),t.value);else if(t.id==='fu_dw'){try{await fuCfgSave({dw:+t.value})}catch(x){st('crmst',saveErr());return}crmBody();st('crmst','Check-in spostato a '+GGL[+t.value]+': avvisa gli atleti una volta sola.')}});
+
+// ---- agganci: Pagina iniziale, dettaglio atleta, scadenzario, notifica, calendario, feedback, Cestino ----
+function fuHome(){var A=U.filter(function(u){return fuSt(u)==='on'}).map(function(u){var S=fuLight(u);return {u:u,S:S,N:fuNext(u,S)}});if(!A.length)return '';
+  var L=A.filter(function(x){return x.S.c==='r'||x.S.c==='y'||fuOver(x.N.d)}).sort(function(a,b){return FUO[a.S.c]-FUO[b.S.c]||String(a.N.d||'').localeCompare(String(b.N.d||''))});
+  return '<section class="dcard"><h3>'+IC.flag+'Follow-up atleti</h3>'+(L.length?'<ul class="dl">'+L.slice(0,5).map(function(x){return '<li><button type="button" class="dr" data-fu="open" data-u="'+esc(x.u.id)+'"><span><b>'+esc(x.u.n+' '+x.u.c)+'</b><small>'+esc((x.S.R[0]||x.S.Y[0]||{t:''}).t)+(x.S.R.length+x.S.Y.length?' · ':'')+esc(x.N.t)+'</small></span><i class="sdot '+x.S.c+'" aria-label="'+FUL[x.S.c]+'"></i>'+CHV+'</button></li>'}).join('')+'</ul>':'<p class="dempty">Nessuno da sentire oggi. Prossimo check-in: '+GGL[fuCfg().dw]+'.</p>')+
+   '<div class="dfoot"><button type="button" class="b sm ghost" data-fu="tab">'+(L.length>5?'Tutti i '+L.length+' nel Follow-up':'Apri il Follow-up')+CHV+'</button></div></section>'}
+var fu81Td=dToday;dToday=function(){var h=fu81Td.apply(this,arguments);try{return fuHome()+h}catch(e){return h}};
+var fu81Mo=modal;modal=function(){fu81Mo.apply(this,arguments);try{var ck=document.querySelector('#modal [data-act="ckin"][data-id]');if(ck&&!document.querySelector('#modal [data-fu="open"]'))ck.insertAdjacentHTML('afterend','<button data-fu="open" data-u="'+esc(ck.getAttribute('data-id'))+'">💬 Follow-up</button>')}catch(e){}};
+Object.assign(CRMI,{fum:'💬',fur:'🏁',fua:'➡',fuw:'▶'});
+var fu81It=crmItems;crmItems=function(H,fut){var L=fu81It.apply(this,arguments);U.forEach(function(u){try{fuItems(u).forEach(function(x){var l=-ago(x.d);if(l>H||(fut&&l<0)||dlArch(u,x.k,x.d,x.sid))return;L.push({u:u,k:x.k,d:x.d,l:l,t:x.t,sid:x.sid,fm:x.m})})}catch(e){}});return L.sort(function(a,b){return a.l-b.l||String(a.u.c||'').localeCompare(String(b.u.c||''))})};
+var fu81Ac=crmAct0;crmAct0=function(x){if(!/^fu/.test(x.k))return fu81Ac.apply(this,arguments);return '<button type="button" class="btn sm" data-fu="msg" data-u="'+esc(x.u.id)+'" data-k="'+(x.fm||'ck')+'">💬 Messaggio</button><button type="button" class="btn sm" data-fu="open" data-u="'+esc(x.u.id)+'">Follow-up</button>'};
+function fuDueN(){return U.filter(function(u){if(fuSt(u)!=='on')return false;var S=fuLight(u);return S.sil>=0||S.c==='r'}).length}
+var fu81Lf=lastFb;lastFb=function(u){var r=fu81Lf.apply(this,arguments);try{var x=u&&u.fu&&u.fu.st?fuLast(u):null;if(x){var t=x.ts||Date.parse(x.d+'T12:00:00');if(t>r.ts)return {ts:t,src:'check-in settimanale',days:Math.max(0,Math.floor((Date.now()-t)/864e5))}}}catch(e){}return r};
+// Cestino: il link del check-in segue l’atleta (chiuso nel Cestino, riaperto con il ripristino, cancellato con le risposte all’eliminazione definitiva)
+var fu81Tu=trUser;trUser=async function(u){var r=await fu81Tu.apply(this,arguments),f=u&&u.fu;if(f&&f.tok&&window.Cloud&&Cloud.user()){delete FUJ[f.tok];Cloud.linkSet(f.tok,{ty:'fu',sid:'fu:'+u.id,on:false,j:fuJ(u)}).catch(function(){})}return r};
+var fu81Tr=trRestore;trRestore=async function(k,id){var r0=k==='u'?SCH.filter(function(z){return String(z.id)===String(id)})[0]:null,uid=r0&&r0.ud&&r0.ud.id,r=await fu81Tr.apply(this,arguments);if(!r&&uid)fuSync(find(uid),1).catch(function(){});return r};
+var fu81Tk=trKill;trKill=async function(k,id){var r0=k==='u'?SCH.filter(function(z){return String(z.id)===String(id)})[0]:null,f=r0&&r0.ud&&r0.ud.fu,r=await fu81Tk.apply(this,arguments);if(f&&f.tok){delete fuCache()[f.tok];try{localStorage.setItem('spk_fuc',JSON.stringify(FUC))}catch(e){}if(window.Cloud&&Cloud.user())Cloud.linkRm(f.tok)}return r};
+setTimeout(function(){fuScan().catch(function(){})},9000);
+setInterval(function(){try{if(!AV&&!AVU&&!document.hidden&&Date.now()-FUS>10*6e4)fuScan().catch(function(){})}catch(e){}},60000);
+
+// ---- pagina dell’atleta (#a=<codice del check-in>) ----
+var AVU=null;
+function avFuKey(t){return 'spk_fu_'+t}
+function avFu(j,tok,off,rem){var D;try{D=JSON.parse(j)}catch(e){return avFail('<b>Non riesco ad aprire il check-in.</b> Chiedi al tuo Personal Trainer di mandare di nuovo il link.')}
+  var loc=null;try{loc=JSON.parse(localStorage.getItem(avFuKey(tok))||'null')}catch(e){}
+  var dw=D.dw>=0&&D.dw<=6?+D.dw:6,w=fuNear(todayIso(),dw);AVU={D:D,tok:tok,off:off,L:fuMerge(rem,loc),P:rem?JSON.stringify(fuMerge(rem)):'',w:w,msg:''};
+  document.title='Check-in · S.peaking';avFuStart();if(AVU.L.length&&JSON.stringify(AVU.L)!==AVU.P)avFuPush()}
+function avFuAll(){return fuMerge((AVU.D.h||[]).map(function(x){return Object.assign({},x,{src:'pt'})}),AVU.L)}
+function avFuStart(ed){var old=avFuAll().filter(function(x){return x.w===AVU.w})[0];AVU.done=!!old&&!ed;FUX=AVU.done?null:{v:fuNew(AVU.w,+AVU.D.p||0,old)};avFuRender()}
+function avFuRender(){var D=AVU.D,L=avFuAll().reverse(),x=AVU.done?L.filter(function(y){return y.w===AVU.w})[0]:null,al=x&&x.dn&&(x.i>=4||(x.g||[]).length);
+  gid('main').innerHTML='<div class="atv fup"><div class="avh"><div class="kick">'+(D.n?'Ciao '+esc(D.n):'Il tuo check-in')+'</div><h2>Check-in della settimana</h2><p class="avd">'+(AVU.done?'Fatto per '+GGL[hubGg(AVU.w)]+' '+fdate(AVU.w)+'.':'Tre domande, un minuto. Settimana di '+GGL[hubGg(AVU.w)]+' '+fdate(AVU.w)+'.')+'</p></div>'+
+   (AVU.off?'<div class="warn">Senza connessione: puoi rispondere lo stesso, il check-in parte quando riapri il link con internet.</div>':'')+
+   (x?'<div class="fuq"><h4>✓ Grazie, check-in salvato</h4><p>'+esc(fuVals(x))+'</p><p class="status" id="fuxst" role="status">'+esc(AVU.msg)+'</p><button type="button" class="btn sm" data-fa="ed">Modifica le risposte</button></div>'+(al?'<div class="warn"><b>Per il dolore:</b> sospendi l’esercizio che lo provoca e scrivi al tuo PT. Se persiste, peggiora o l’articolazione è instabile, fatti vedere da un medico o da un fisioterapista.</div>':''):
+    '<div id="fuform">'+fuForm()+'</div><p class="status" id="fuxst" role="status"></p><button type="button" class="btn pri fugo" data-fa="ok">Invia al mio PT</button>')+
+   (L.length?'<details class="fuq fuhi"><summary>I tuoi check-in</summary>'+L.slice(0,30).map(function(y){return '<p><b>'+fdate(y.d)+'</b><br>'+esc(fuVals(y))+'</p>'}).join('')+'</details>':'')+
+   '<p class="status" style="font-size:12px;margin-top:14px">Le risposte servono solo a te e al tuo PT. Questo link è personale: non inoltrarlo.</p></div>';hubBack()}
+function avFuPush(){if(!AVU||!AVC)return;var js=JSON.stringify(AVU.L);if(js===AVU.P)return;
+  AVC.f.setDoc(AVC.f.doc(AVC.fs,'link',AVU.tok,'r','ck'),{l:js,t:AVC.f.serverTimestamp(),ts:Date.now()}).then(function(){AVU.P=js;AVU.msg='✓ Inviato al tuo PT.';st('fuxst',AVU.msg)},function(){AVU.msg='⚠ Non inviato: resta su questo telefono e parte quando riapri il link con internet.';st('fuxst',AVU.msg)})}
+window.addEventListener('online',function(){if(AVU)avFuPush()});
+document.addEventListener('click',function(e){var a=AVU&&e.target.closest&&e.target.closest('[data-fa]');if(!a)return;if(a.getAttribute('data-fa')==='ed'){avFuStart(1);return}
+  var er=fuErr(FUX.v);if(er){st('fuxst',er);return}var x=fuClean(Object.assign({},FUX.v,{d:todayIso(),ts:Date.now(),src:'at'}));AVU.L=fuMerge(AVU.L,[x]).slice(-120);
+  try{localStorage.setItem(avFuKey(AVU.tok),JSON.stringify(AVU.L))}catch(z){}AVU.msg=AVC?'Invio al tuo PT…':'Salvato su questo telefono: parte quando riapri il link con internet.';avFuStart();window.scrollTo(0,0);avFuPush()});
+// nel link unico: la card del check-in
+var fu81Hd=hubData;hubData=function(u){var d=fu81Hd.apply(this,arguments),f=u.fu;if(f&&f.tok&&!f.off&&f.st&&f.st!=='sb')d.F={k:f.tok,dw:fuCfg().dw};return d};
+var fu81Hr=avHubRender;avHubRender=function(){fu81Hr.apply(this,arguments);try{var F=AVH.D.F;if(!F||!F.k)return;var w=fuNear(todayIso(),F.dw),L=[];try{L=JSON.parse(localStorage.getItem(avFuKey(F.k))||'[]')||[]}catch(e){}var ok=L.some(function(x){return x.w===w}),now=!ok&&Math.abs(ago(w))<=2,
+   h='<div class="hbc fuc"><div class="kick">💬 Check-in</div><h3>'+(ok?'✓ Check-in fatto':'Check-in della settimana')+'</h3><p class="status" style="margin:0">'+(ok?'Puoi rivederlo o modificarlo.':'Tre domande, un minuto · '+GGL[hubGg(w)]+' '+fdate(w).slice(0,5))+'</p><div class="hbb"><a class="btn sm" href="#a='+esc(F.k)+'&h='+esc(AVH.tok)+'">'+(ok?'Apri':'Fai il check-in')+' ›</a></div></div>',
+   d=document.querySelector('#main .hbds'),c=document.querySelectorAll('#main .hbc');if(now&&d)d.insertAdjacentHTML('afterend',h);else if(c.length)c[c.length-1].insertAdjacentHTML('afterend',h);else if(d)d.insertAdjacentHTML('afterend',h)}catch(e){}};
+(function(){var s=document.createElement('style');s.textContent='.fubar{align-items:flex-end;margin:0 0 12px}.furul{margin:0 0 14px}.furul summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.fuln{margin-top:6px}.funx{margin-top:6px;font-size:14px}.funx.due b{color:var(--t-amb)}'+
+ '.fuhd{border:1px solid var(--line);border-left:5px solid #bdbdbd;border-radius:12px;padding:12px 14px}.fuhd.r{border-left-color:#d62828}.fuhd.y{border-left-color:#f2b705}.fuhd.g{border-left-color:#2e9b55}.fuhd .why{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.fuh{margin:6px 0 0;font-size:16px}'+
+ '.fureg{display:grid;gap:8px}.furg{display:flex;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}.furg>div{flex:1;min-width:0;overflow-wrap:anywhere}.furg input{width:100%;box-sizing:border-box;margin-top:6px}'+
+ '.srow .sdot.n,.dr .sdot{align-self:center}.srow .sdot.n{align-self:flex-start}.wchip{max-width:100%;overflow:hidden;text-overflow:ellipsis}'+
+ '.fuq{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px;margin:0 0 12px}.fuq h4{margin:0 0 4px;font-size:17px}.fuq p{margin:10px 0 6px}.fuq summary{cursor:pointer;font-weight:600;min-height:32px}'+
+ '.fusc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.fusc.s{grid-template-columns:repeat(4,1fr)}.fusc button,.futg button,.fupv button{font:inherit;font-weight:600;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}'+
+ '.futg{display:flex;flex-wrap:wrap;gap:6px}.futg button{padding:8px 14px;font-size:15px}.fusc button[aria-pressed="true"],.futg button[aria-pressed="true"]{background:#4B0082;border-color:#4B0082;color:#fff}.fulh{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px}'+
+ '.fupv{display:flex;align-items:center;gap:10px;margin-top:10px}.fupv button{width:44px;font-size:20px}.fupv b{min-width:22px;text-align:center}.fuq textarea{width:100%;box-sizing:border-box;margin-top:10px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}'+
+ 'body.athm .fup .kick,body.athm .fuc .kick{color:#4B0082}.fugo{width:100%;margin:4px 0 14px}.fup .warn{margin:0 0 12px}.furul>summary::before{content:"▸";margin-right:8px}.furul[open]>summary::before{content:"▾"}.furul>summary{list-style:none}.furul>summary::-webkit-details-marker{display:none}';document.head.appendChild(s)})();
 </script>
 </body>
 </html>
